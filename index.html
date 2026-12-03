@@ -1,498 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-  <title>V</title>
-
-  <meta name="author" content="Valentino Ulysses Stoll" />
-  <meta name="description" content="Code by Valentino Ulysses Stoll." />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link rel="alternate" type="application/rss+xml" href="/atom.xml" />
-
-  <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,300'
-    rel='stylesheet' type='text/css'>
-
-  <link href="/css/up.css" rel="stylesheet">
-
-  <!--[if lt IE 9]>
-  <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-  <![endif]-->
-
-  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="apple-touch-icon-144x144-precomposed.png">
-  <link rel="apple-touch-icon-precomposed" sizes="114x114" href="apple-touch-icon-114x114-precomposed.png">
-  <link rel="apple-touch-icon-precomposed" sizes="72x72" href="apple-touch-icon-72x72-precomposed.png">
-  <link rel="apple-touch-icon-precomposed" href="apple-touch-icon-57x57-precomposed.png">
-  <link rel="shortcut icon" href="/favicon.ico">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valentino Stoll, codename V</title>
+  <meta name="description" content="I build Ruby tools for AI, and the agents that use them. Autogenetica, Minerva, ups.dev, NowReading.dev and open-source Ruby gems for AI.">
+  <meta name="author" content="Valentino Stoll">
+  <meta property="og:title" content="Valentino Stoll, codename V">
+  <meta property="og:description" content="I build Ruby tools for AI, and the agents that use them.">
+  <meta property="og:url" content="https://www.codenamev.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@thecodenamev">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:image" content="https://www.codenamev.com/assets/og.png">
+  <link rel="canonical" href="https://www.codenamev.com/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Cinzel:wght@600&display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script>
+    // Dark until the strike. If strike.js never runs, turn the lights on anyway.
+    document.documentElement.classList.add("js");
+    setTimeout(function () { document.documentElement.classList.add("struck", "lit"); }, 3500);
+  </script>
 </head>
-
 <body>
-  <div class="navbar navbar-fixed-top">
-    <div class="container">
-      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <a class="navbar-brand" href="/">Codename V</a>
-      <div class="nav-collapse collapse navbar-responsive-collapse">
-        <ul class="nav navbar-nav pull-right hidden-print">
-          <li>
-            <a class="hidden-sm" href="#interests"
-              title="Code I follow">
-              <i class="icon-fire icon-large"></i>
-            </a>
-            <a class="visible-sm" href="#interests"
-              title="Code I follow">
-              <i class="icon-fire icon-large"></i>
-              Code I follow
-            </a>
-          </li>
-          <li>
-            <a class="hidden-sm" title="About me" href="/about">
-              <i class="icon-user icon-large"></i>
-            </a>
-            <a class="visible-sm" title="About me" href="/about">
-              <i class="icon-user icon-large"></i>
-              About me
-            </a>
-          </li>
-          <li>
-            <a class="hidden-sm" href="/atom.xml" title="Atom Feed">
-              <i class="icon-rss icon-large"></i>
-            </a>
-            <a class="visible-sm" href="/atom.xml" title="Atom Feed">
-              <i class="icon-rss icon-large"></i>
-              Atom Feed
-            </a>
-          </li>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <canvas class="hero-ground" aria-hidden="true"></canvas>
+    <div class="hero-flash" aria-hidden="true"></div>
+    <div class="hero-strike" aria-hidden="true">
+      <svg class="hero-bolt" viewBox="0 0 200 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0" fill="#ffe11a"/>
+        <polygon points="110,258 95,285 75,600 165,240" fill="#f2c200"/>
+        </svg>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a class="wordmark" href="/" aria-label="codenamev home"><img class="wordmark-mark" src="/assets/logo-mark.svg" alt="" width="36" height="36"><span class="wordmark-text">codename</span><img class="wordmark-v" src="/assets/v-stroke.svg" alt="" width="20" height="22"></a>
+      <ul>
+        <li><a href="#ventures">Ventures</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#reading">Reading</a></li>
+        <li><a href="#open-source">Open source</a></li>
+        <li><a href="#bench">Workbench</a></li>
+      </ul>
+    </nav>
+    <div class="hero-copy">
+      <h1><span class="first">Valentino</span> <span class="last">Stoll</span></h1>
+      <p class="hero-line">I build Ruby tools for AI, and the agents that use them.</p>
+      <p class="hero-about">I make gems for working with language models, products that put them to work, and agents that run on their own and write down what they did.</p>
+      <ul class="hero-links">
+        <li><a href="https://github.com/codenamev">GitHub</a></li>
+        <li><a href="https://x.com/thecodenamev">X</a></li>
+        <li><a href="https://substack.com/@codenamev">Substack</a></li>
+        <li><a href="https://chat.codenamev.com">Chat with Eliza</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="ventures" class="section" aria-labelledby="ventures-title">
+      <div class="section-head">
+        <h2 id="ventures-title">Ventures</h2>
+        <p>Two long bets on software that grows and runs itself.</p>
+      </div>
+      <div class="plates">
+        <article class="plate plate-autogenetica">
+          <div class="plate-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="60" cy="60" r="10"/><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="40" stroke-dasharray="2 5"/><path d="M60 20v16M60 84v16M20 60h16M84 60h16"/></g><circle cx="60" cy="60" r="3.5" fill="currentColor"/></svg>
+          </div>
+          <h3><a href="https://autogenetica.ai">Autogenetica</a></h3>
+          <p class="plate-tagline">Seed the intent. Prove what grows.</p>
+          <p class="plate-summary">The science and engineering of self-generating systems: software that builds useful structure from intent, keeps what it learns, and improves at the job without taking control away from people.</p>
+          <ul class="plate-highlights">
+            <li>Reanimator: proves a repository is healthy before anything changes it</li>
+            <li>Agent Lens: shapes agent skills from books, courses and codebases</li>
+          </ul>
+          <p class="plate-links">
+            <a href="https://autogenetica.ai">Visit autogenetica.ai</a>
+            <a href="https://github.com/Autogenetica">Code on GitHub</a>
+          </p>
+        </article>
+        <article class="plate plate-minerva">
+          <div class="plate-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M38 34q-12 6-14 32 0 30 36 34 36-4 36-34-2-26-14-32-12-4-22 8-10-12-22-8z"/><circle cx="47" cy="58" r="9"/><circle cx="73" cy="58" r="9"/></g><circle cx="47" cy="58" r="3" fill="currentColor"/><circle cx="73" cy="58" r="3" fill="currentColor"/><path d="M57 72l3 8 3-8z" fill="currentColor"/></svg>
+          </div>
+          <h3><a href="https://minerva.codenamev.com">Minerva</a></h3>
+          <p class="plate-tagline">I keep watch so you don&#39;t have to.</p>
+          <p class="plate-summary">An autonomous agent that lives on a Mac mini. Every hour it wakes, reads what changed, does the work that needs doing and writes it down. When a call is yours to make, it asks in Discord and waits.</p>
+          <ul class="plate-highlights">
+            <li>Running on its own hardware since May 2026</li>
+            <li>Keeps a public journal of what it built and measured</li>
+          </ul>
+          <p class="plate-links">
+            <a href="https://minerva.codenamev.com">Visit minerva.codenamev.com</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="products" class="section" aria-labelledby="products-title">
+      <div class="section-head">
+        <h2 id="products-title">Products</h2>
+        <p>Things you can use today, and a few still on the way.</p>
+      </div>
+      <ol class="manifest">
+        <li class="manifest-row is-live">
+          <a href="https://ups.dev">
+            <span class="manifest-name">ups.dev</span>
+            <span class="manifest-summary">Status pages for AI-native teams. Track model health, API uptime and agent heartbeats.</span>
+            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg>Live</span>
+          </a>
+        </li>
+        <li class="manifest-row is-live">
+          <a href="https://nowreading.dev">
+            <span class="manifest-name">NowReading.dev</span>
+            <span class="manifest-summary">Save what you read and say why in a line. Your agents recall it while they work, over MCP.</span>
+            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg>Live</span>
+          </a>
+        </li>
+        <li class="manifest-row is-live">
+          <a href="https://dailyvibe.ai">
+            <span class="manifest-name">DailyVibe.ai</span>
+            <span class="manifest-summary">The emotional pulse of the day&#39;s news, turned into AI-generated art and music.</span>
+            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg>Live</span>
+          </a>
+        </li>
+        <li class="manifest-row is-live">
+          <a href="https://feature-machine.codenamev.com">
+            <span class="manifest-name">Feature Machine</span>
+            <span class="manifest-summary">Feature requests, work items and a judge that ranks them, as a Rails engine your coding agent can work from.</span>
+            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg>Live</span>
+          </a>
+        </li>
+        <li class="manifest-row is-live">
+          <a href="https://markdown.codenamev.com">
+            <span class="manifest-name">Get Up Offa That Markdown</span>
+            <span class="manifest-summary">A live two-pane Markdown editor for the Mac, built in Ruby on Scarpe.</span>
+            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg>Live</span>
+          </a>
+        </li>
+        <li class="manifest-row is-building">
+          <a href="https://www.rubylang.ai">
+            <span class="manifest-name">RubyLang.ai</span>
+            <span class="manifest-summary">A fine-tuned LLM for Ruby, trained on the community&#39;s best resources.</span>
+            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg>In progress</span>
+          </a>
+        </li>
+        <li class="manifest-row is-building">
+          <a href="https://wheneva.ai">
+            <span class="manifest-name">Wheneva.ai</span>
+            <span class="manifest-summary">Webhooks for LLM output. Fire events when a model says something worth acting on.</span>
+            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg>In progress</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <section id="writing" class="section" aria-labelledby="writing-title">
+      <div class="section-head">
+        <h2 id="writing-title">Writing</h2>
+        <p>What I learn building with agents, on <a href="https://substack.com/@codenamev">Substack</a>.</p>
+      </div>
+      <ol class="posts">
+        <li>
+          <a class="post" href="https://codenamev.substack.com/p/i-handed-an-ai-agent-27-domains-and">
+            <time datetime="2026-03-27">March 27, 2026</time>
+            <span class="post-title">I Handed an AI Agent 27 Domains and a Deadline. 72 Days Later…</span>
+            <span class="post-summary">Status pages for agents.</span>
+          </a>
+        </li>
+      </ol>
+      <p class="posts-more"><a href="https://codenamev.substack.com">Subscribe on Substack</a></p>
+    </section>
+
+    <section id="reading" class="section" aria-labelledby="reading-title">
+      <div class="section-head">
+        <h2 id="reading-title">Now reading</h2>
+        <p>The latest things I've saved from around the web, kept on <a href="https://nowreading.dev/codenamev">NowReading.dev</a>.</p>
+      </div>
+      <ol class="reading">
+        <li>
+          <a class="read" href="https://x.com/addyosmani/status/2117512471930167377?s=20">
+            <time datetime="2026-12-02">Dec 2</time>
+            <span class="read-title">Critical Thinking in an Era of AI Agents: Maintaining Ownership and Verification</span>
+            <span class="read-by">Addy Osmani (@addyosmani), X</span>
+          </a>
+        </li>
+        <li>
+          <a class="read" href="https://x.com/superalesha/status/2126420450737610808?s=20">
+            <time datetime="2026-12-02">Dec 2</time>
+            <span class="read-title">Alexey Fateev&#39;s 74 KB Bare-Metal Hypervisor with Live Kernel Panic Patch and High-Performance LLM OS</span>
+            <span class="read-by">Alexey Fateev (@superalesha), X</span>
+          </a>
+        </li>
+        <li>
+          <a class="read" href="https://x.com/milindlabs/status/2126793927043019037?s=20">
+            <time datetime="2026-12-02">Dec 2</time>
+            <span class="read-title">CloseTheLid: Seamless Cloud VM Session Handover for MacBooks</span>
+            <span class="read-by">Milind S (@milindlabs), X</span>
+          </a>
+        </li>
+        <li>
+          <a class="read" href="https://quillette.com/2026/11/23/will-we-all-go-together-when-we-go-ai-alignment-scott-alexander-doomerism/">
+            <time datetime="2026-12-02">Dec 2</time>
+            <span class="read-title">Will We All Go Together When We Go? Intelligence, consciousness, altruism, rationality, and the difference between AI safety and AI doom.</span>
+            <span class="read-by">Steven Pinker, Quillette</span>
+          </a>
+        </li>
+        <li>
+          <a class="read" href="https://x.com/ClaudeDevs/status/2127487264725094540?s=20">
+            <time datetime="2026-12-02">Dec 2</time>
+            <span class="read-title">Introducing the Claude Security Plugin Beta</span>
+            <span class="read-by">ClaudeDevs (@ClaudeDevs), X</span>
+          </a>
+        </li>
+        <li>
+          <a class="read" href="https://x.com/JeffBezos/status/2127828099622695164?s=20">
+            <time datetime="2026-12-02">Dec 2</time>
+            <span class="read-title">Amazon Introduces Ergo: A 1.1 Trillion Parameter Open AI Model</span>
+            <span class="read-by">Jeff Bezos (@JeffBezos), X</span>
+          </a>
+        </li>
+        <li>
+          <a class="read" href="https://x.com/anthropicai/status/2127538548119339339?a=DKrMxRdrigLw68TZ7_w&amp;s=46">
+            <time datetime="2026-12-01">Dec 1</time>
+            <span class="read-title">Anthropic Releases Theoretical Papers on Lattice Cryptography and Post-Quantum Security</span>
+            <span class="read-by">Anthropic (@AnthropicAI), X</span>
+          </a>
+        </li>
+        <li>
+          <a class="read" href="https://x.com/0xtrackmind/status/2124105677748527453?a=8RvP4xratESf53k3Ono&amp;s=46">
+            <time datetime="2026-11-30">Nov 30</time>
+            <span class="read-title">Harness Engineering: How to Fix Your Agent Without Changing the Model</span>
+            <span class="read-by">Trackmind (@0xTrackmind), X</span>
+          </a>
+        </li>
+      </ol>
+      <p class="posts-more"><a href="https://nowreading.dev/codenamev">See the full reading list</a></p>
+    </section>
+
+    <section id="open-source" class="section" aria-labelledby="oss-title">
+      <div class="section-head">
+        <h2 id="oss-title">Open source</h2>
+        <p>Mostly Ruby, mostly for working with language models. Star counts are from GitHub.</p>
+      </div>
+      <ul class="gems">
+        <li>
+          <a class="gem" href="https://github.com/codenamev/ai-software-architect">
+            <span class="gem-name">AI Software Architect</span>
+            <span class="gem-stars" aria-label="82 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>82</span>
+            <span class="gem-summary">ADRs, architecture reviews and a pragmatic mode for any project, as a Claude Code plugin.</span>
+            <span class="gem-repo">codenamev/ai-software-architect</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/codenamev/claude_memory">
+            <span class="gem-name">ClaudeMemory</span>
+            <span class="gem-stars" aria-label="27 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>27</span>
+            <span class="gem-summary">Long-term, self-managed memory for Claude Code with hooks, MCP tools and SQLite.</span>
+            <span class="gem-repo">codenamev/claude_memory</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://www.codenamev.com/ruby-laya/">
+            <span class="gem-name">ruby-laya</span>
+            <span class="gem-stars" aria-label="27 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>27</span>
+            <span class="gem-summary">Typed decisions with calibrated probabilities in one forward pass. No generation, nothing to parse.</span>
+            <span class="gem-repo">codenamev/ruby-laya</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/codenamev/agentic">
+            <span class="gem-name">Agentic</span>
+            <span class="gem-stars" aria-label="25 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>25</span>
+            <span class="gem-summary">Build and run AI agents that plan, then execute, from Ruby.</span>
+            <span class="gem-repo">codenamev/agentic</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/codenamev/podcast-buddy">
+            <span class="gem-name">PodcastBuddy</span>
+            <span class="gem-stars" aria-label="11 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>11</span>
+            <span class="gem-summary">An AI companion that listens in and joins your podcast.</span>
+            <span class="gem-repo">codenamev/podcast-buddy</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/rubylang-ai/ruby-tuner">
+            <span class="gem-name">Ruby Tuner</span>
+            <span class="gem-stars" aria-label="11 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>11</span>
+            <span class="gem-summary">Fine-tune LLMs for Ruby code generation.</span>
+            <span class="gem-repo">rubylang-ai/ruby-tuner</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/codenamev/chaos_to_the_rescue">
+            <span class="gem-name">chaos_to_the_rescue</span>
+            <span class="gem-stars" aria-label="6 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>6</span>
+            <span class="gem-summary">Safe-by-default LLM method generation and Rails error rescue suggestions.</span>
+            <span class="gem-repo">codenamev/chaos_to_the_rescue</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/codenamev/feature_machine">
+            <span class="gem-name">Feature Machine</span>
+            <span class="gem-stars" aria-label="4 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>4</span>
+            <span class="gem-summary">The engine behind feature-machine.codenamev.com.</span>
+            <span class="gem-repo">codenamev/feature_machine</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/codenamev/ruby_llm-ups">
+            <span class="gem-name">ruby_llm-ups</span>
+            <span class="gem-stars" aria-label="3 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>3</span>
+            <span class="gem-summary">Automatic agent heartbeats and incident reporting from RubyLLM to ups.dev.</span>
+            <span class="gem-repo">codenamev/ruby_llm-ups</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/git-command/git-commander">
+            <span class="gem-name">GitCommander</span>
+            <span class="gem-stars" aria-label="1 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>1</span>
+            <span class="gem-summary">Write your own git commands in Ruby.</span>
+            <span class="gem-repo">git-command/git-commander</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/codenamev/meeting-buddy">
+            <span class="gem-name">Meeting Buddy</span>
+            <span class="gem-stars" aria-label="1 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>1</span>
+            <span class="gem-summary">Real-time audio transcription with event handling, from the command line.</span>
+            <span class="gem-repo">codenamev/meeting-buddy</span>
+          </a>
+        </li>
+        <li>
+          <a class="gem" href="https://github.com/rubylang-ai/ruby-skills">
+            <span class="gem-name">ruby-skills</span>
+            <span class="gem-stars" aria-label="0 stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg>0</span>
+            <span class="gem-summary">Ruby and Rails coding-discipline skills for AI coding agents.</span>
+            <span class="gem-repo">rubylang-ai/ruby-skills</span>
+          </a>
+        </li>
+      </ul>
+      <div class="orgs">
+        <h3>Organizations I run</h3>
+        <ul>
+          <li><a href="https://github.com/Autogenetica">Autogenetica</a> <span>Self-generating systems research and the tools that come out of it.</span></li>
+          <li><a href="https://github.com/rubylang-ai">rubylang.ai</a> <span>Ruby AI projects: Ruby Tuner, ruby-skills and the RubyLang.ai model.</span></li>
+          <li><a href="https://github.com/git-command">git-command</a> <span>Home of GitCommander, git commands written in Ruby.</span></li>
         </ul>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="container">
-    <section class="content">
-  <h1 class="thin">Boom</h1>
-  <ul class="listing">
-    
-    <li>
-      <span>April  4, 2013</span> <a href="/posts/new-up-version">New UP Version</a>
-    </li>
-    
-    <li>
-      <span>December 13, 2012</span> <a href="/posts/up">Up</a>
-    </li>
-    
-  </ul>
-  <h2 id="interests">Code I'm following</h2>
-  <ul class="grid cs-style-3">          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>offline</h4>
-              <small>Automatically display online/offline indication to your users. #hubspot-open-source</small>
-              <figcaption>
-                <h3>offline</h3>
-                <span><a href="">HubSpot</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>ddslick</h4>
-              <small>A free light weight jQuery plugin that allows you to create a custom drop down with images and description.</small>
-              <figcaption>
-                <h3>ddslick</h3>
-                <span><a href="">prashantchaudhary</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>bootstrap-daterangepicker</h4>
-              <small>Date range picker component for Twitter Bootstrap</small>
-              <figcaption>
-                <h3>bootstrap-daterangepicker</h3>
-                <span><a href="">dangrossman</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>PredictionIO</h4>
-              <small>PredictionIO, a machine learning server for software developers and data engineers.</small>
-              <figcaption>
-                <h3>PredictionIO</h3>
-                <span><a href="">PredictionIO</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>odometer</h4>
-              <small>Beautiful CSS3 Number Transitions #hubspot-open-source</small>
-              <figcaption>
-                <h3>odometer</h3>
-                <span><a href="">HubSpot</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>NodeOS</h4>
-              <small></small>
-              <figcaption>
-                <h3>NodeOS</h3>
-                <span><a href="">NodeOS</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>gplus-photohunt-server-ruby</h4>
-              <small>Photohunt Ruby is a sample server that demonstrates how to build a social application that uses Google+ Sign-In, personalization, app activities, over-the-air install, and interactive posts.</small>
-              <figcaption>
-                <h3>gplus-photohunt-server-ruby</h3>
-                <span><a href="">googleplus</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>coder</h4>
-              <small></small>
-              <figcaption>
-                <h3>coder</h3>
-                <span><a href="">googlecreativelab</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>showterm.io</h4>
-              <small>The website for showterm!</small>
-              <figcaption>
-                <h3>showterm.io</h3>
-                <span><a href="">ConradIrwin</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>showterm</h4>
-              <small>The rubygem to upload to http://showterm.io</small>
-              <figcaption>
-                <h3>showterm</h3>
-                <span><a href="">ConradIrwin</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>xray-rails</h4>
-              <small>A development tool that reveals your UI's bones</small>
-              <figcaption>
-                <h3>xray-rails</h3>
-                <span><a href="">brentd</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>accumulo</h4>
-              <small>Mirror of Apache Accumulo</small>
-              <figcaption>
-                <h3>accumulo</h3>
-                <span><a href="">apache</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>psd.rb</h4>
-              <small>Parse Photoshop files in Ruby with ease</small>
-              <figcaption>
-                <h3>psd.rb</h3>
-                <span><a href="">layervault</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>practicing-ruby-manuscripts</h4>
-              <small>Collection of source manuscripts for publicly released Practicing Ruby articles</small>
-              <figcaption>
-                <h3>practicing-ruby-manuscripts</h3>
-                <span><a href="">elm-city-craftworks</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>trail-map</h4>
-              <small>Trails to help designers and developers learn various topics.</small>
-              <figcaption>
-                <h3>trail-map</h3>
-                <span><a href="">thoughtbot</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>kandan</h4>
-              <small>Kandan is an Open Source Alternative to HipChat</small>
-              <figcaption>
-                <h3>kandan</h3>
-                <span><a href="">kandanapp</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>hub</h4>
-              <small>hub helps you win at git.</small>
-              <figcaption>
-                <h3>hub</h3>
-                <span><a href="">github</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>CaptionHoverEffects</h4>
-              <small>A tutorial on how to create some subtle and modern caption hover effects.</small>
-              <figcaption>
-                <h3>CaptionHoverEffects</h3>
-                <span><a href="">codrops</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>dotfiles</h4>
-              <small></small>
-              <figcaption>
-                <h3>dotfiles</h3>
-                <span><a href="">crowdtap</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>bigben</h4>
-              <small>Threaded timer</small>
-              <figcaption>
-                <h3>bigben</h3>
-                <span><a href="">crowdtap</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>pollbooth</h4>
-              <small></small>
-              <figcaption>
-                <h3>pollbooth</h3>
-                <span><a href="">crowdtap</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>parachute</h4>
-              <small></small>
-              <figcaption>
-                <h3>parachute</h3>
-                <span><a href="">crowdtap</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>robust-redis-lock</h4>
-              <small>A robust redis lock</small>
-              <figcaption>
-                <h3>robust-redis-lock</h3>
-                <span><a href="">crowdtap</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>Flat-UI</h4>
-              <small>Flat UI - Design Framework (HTML, CSS, JS). Flat UI Kit is made on the basis of Twitter Bootstrap, a comfortable, responsive, and functional framework that simplifies the development of websites.</small>
-              <figcaption>
-                <h3>Flat-UI</h3>
-                <span><a href="">designmodo</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>Photoshop-CSS-Sprite</h4>
-              <small>Photoshop script to create a css sprite from a psd file.</small>
-              <figcaption>
-                <h3>Photoshop-CSS-Sprite</h3>
-                <span><a href="">euskadi31</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>Blur.js</h4>
-              <small>blur.js is a jQuery plugin that produces psuedo-transparent blurred elements over other elements.</small>
-              <figcaption>
-                <h3>Blur.js</h3>
-                <span><a href="">jakiestfu</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>Hyperlapse.js</h4>
-              <small>JavaScript hyper-lapse utility for Google Street View.</small>
-              <figcaption>
-                <h3>Hyperlapse.js</h3>
-                <span><a href="">TeehanLax</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>public_activity</h4>
-              <small>Easy activity tracking for models - similar to Github's Public Activity</small>
-              <figcaption>
-                <h3>public_activity</h3>
-                <span><a href="">pokonski</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>promiscuous</h4>
-              <small>Replicate data across your applications</small>
-              <figcaption>
-                <h3>promiscuous</h3>
-                <span><a href="">promiscuous-io</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <i class="icon icon-github icon-4x"></i>
-              <h4>sass-mediaqueries</h4>
-              <small>It is a collection of useful media queries mixins for Sass. Great extension for compass or bourbon.</small>
-              <figcaption>
-                <h3>sass-mediaqueries</h3>
-                <span><a href="">paranoida</a></span>
-                <a href="">Check it out</a>
-              </figcaption>
-            </figure>
-          </li>
-</ul>
-</section>
-
-  </div>
-
-  <div id="footer" class="hidden-print">
-    <section class="meta">
-      <div class="container">
-        <div class="row">
-          <div class="col col-lg-2 col-offset-4">
-            <a href="https://twitter.com/theawesomevibe">
-              <i class="icon icon-twitter icon-4x"></i>
-              <div>Follow me on Twitter.</div>
-            </a>
-          </div>
-          <div class="col col-lg-2 next">
-            <a href="https://github.com/codenamev">
-              <i class="icon icon-github icon-4x"></i>
-              <div>
-                See my github profile.
-              </div>
-            </a>
-          </div>
+    <section id="bench" class="section" aria-labelledby="bench-title">
+      <div class="section-head">
+        <h2 id="bench-title">Workbench</h2>
+        <p>What I'm building now, and ideas I'm saving for later. Ask me about any of them.</p>
+      </div>
+      <div class="bench">
+        <div class="bench-col">
+          <h3>On the bench</h3>
+          <ul>
+            <li><a href="https://github.com/codenamev/langforge-rails">langforge-rails</a> <span>A Rails app for evaluating LLM outputs.</span></li>
+            <li><a href="https://x.com/RemiCadene/status/1825455895561859185">A trainable robot arm</a> <span>Building one at home and training it to do real tasks.</span></li>
+            <li><a href="https://github.com/codenamev/slimer">Slimer</a> <span>A minimalist, database-agnostic consumer of arbitrary IoT data.</span></li>
+            <li><a href="https://github.com/codenamev/job-fwd">Job FWD</a> <span>Forward recruiter emails to a public job board.</span></li>
+            <li><a href="https://github.com/codenamev/twilio-aws-minecraft">twilio-aws-minecraft</a> <span>Start and manage a Minecraft server by text message.</span></li>
+            <li><a href="https://github.com/codenamev/ruby-pi">ruby-pi</a> <span>Experiments with Ruby on a Raspberry Pi.</span></li>
+            <li><strong>MorseCodex</strong> <span>A Ruby gem that makes Morse code easy to work with.</span></li>
+            <li><strong>MorseX</strong> <span>Plays your X posts through your speakers in Morse code.</span></li>
+          </ul>
+        </div>
+        <div class="bench-col bench-sketch">
+          <h3>In the sketchbook</h3>
+          <ul>
+            <li><strong>Rails Lightning</strong> <span>Override the Rails autoloader to load only the files under test.</span></li>
+            <li><strong>ThinkTank.io</strong> <span>Mind-mapping with visualizations worth looking at.</span></li>
+            <li><strong>donotcall.ai</strong> <span>An AI VoIP router that keeps robocallers out.</span></li>
+            <li><strong>dailyroutine.ai</strong> <span>A daily pattern of events that adjusts itself when new ones arrive.</span></li>
+            <li><strong>playlist.sh</strong> <span>Generate and manage playlists in plain text.</span></li>
+            <li><strong>NothingButRuby.com</strong> <span>Programming problems solved with only Ruby.</span></li>
+            <li><strong>NothingButRails.com</strong> <span>How to do X with Ruby on Rails.</span></li>
+            <li><strong>Neat.dev</strong> <span>Every time Justin Searls says &quot;neat&quot; on X.</span></li>
+            <li><strong>Self-building software</strong> <span>A Rails app and a gem that grow themselves through chaos.</span></li>
+            <li><strong>Pi signal dashboard</strong> <span>A Rails engine showing live Raspberry Pi signals.</span></li>
+          </ul>
         </div>
       </div>
     </section>
-  </div>
-  
-<script type="text/javascript">
+  </main>
 
-var _gaq = _gaq || [];
-_gaq.push(['_setAccount', 'UA-27911694-1']);
-_gaq.push(['_trackPageview']);
+  <footer class="footer">
+    <p class="footer-big" aria-label="codenamev"><span>codename</span><img src="/assets/v-stroke.svg" alt=""></p>
+    <ul>
+      <li><a href="https://github.com/codenamev">GitHub</a></li>
+      <li><a href="https://x.com/thecodenamev">X</a></li>
+      <li><a href="https://substack.com/@codenamev">Substack</a></li>
+      <li><a href="https://chat.codenamev.com">Chat with Eliza</a></li>
+    </ul>
+    <p class="footer-small">&copy; 2026 Valentino Stoll. Made with Ruby. Struck by lightning.</p>
+  </footer>
 
-(function() {
-  var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-  ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-  var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-})();
-
-</script>
-
-
-  
-
+  <script src="/assets/strike.js" defer></script>
 </body>
-<script src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
-<script src="/js/up.js"></script>
 </html>
