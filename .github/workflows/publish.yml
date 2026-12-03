@@ -1,0 +1,50 @@
+# Rebuilds www.codenamev.com and publishes public/ to the gh-pages branch, which GitHub Pages serves.
+# Runs daily so GitHub stars, Substack posts and the NowReading list stay fresh, on every push to
+# the source branch, and on demand from the Actions tab.
+name: Build and publish
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 11:17 UTC daily
+  push:
+    branches: [source]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - name: Build
+        run: ruby build.rb
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish to gh-pages
+        run: |
+          git fetch --depth 1 origin gh-pages
+          git worktree add --detach ../site origin/gh-pages
+          # No --delete: keeps the old site's posts/, about.html and atom.xml, and anything else on gh-pages.
+          rsync -a --exclude .git public/ ../site/
+          cd ../site
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Rebuild $(date -u +%F)"
+          git push origin HEAD:gh-pages

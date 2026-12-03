@@ -1,0 +1,130 @@
+# Everything on www.codenamev.com comes from this file.
+# Add a product, gem or idea here, then run `ruby build.rb`.
+#
+# repo:  "owner/name" on GitHub. build.rb refreshes star counts when it can
+#        reach the GitHub API; `stars` is the fallback.
+
+person:
+  name: Valentino Stoll
+  handle: codenamev
+  line: I build Ruby tools for AI, and the agents that use them.
+  about: >-
+    I make gems for working with
+    language models, products that put them to work, and agents that run
+    on their own and write down what they did.
+  links:
+    - { label: GitHub, url: "https://github.com/codenamev" }
+    - { label: X, url: "https://x.com/thecodenamev" }
+    - { label: Substack, url: "https://substack.com/@codenamev" }
+    - { label: Chat with Eliza, url: "https://chat.codenamev.com" }
+
+ventures:
+  - name: Autogenetica
+    kind: autogenetica
+    url: "https://autogenetica.ai"
+    github: "https://github.com/Autogenetica"
+    tagline: Seed the intent. Prove what grows.
+    summary: >-
+      The science and engineering of self-generating systems: software that
+      builds useful structure from intent, keeps what it learns, and improves
+      at the job without taking control away from people.
+    highlights:
+      - "Reanimator: proves a repository is healthy before anything changes it"
+      - "Agent Lens: shapes agent skills from books, courses and codebases"
+  - name: Minerva
+    kind: minerva
+    url: "https://minerva.codenamev.com"
+    tagline: I keep watch so you don't have to.
+    summary: >-
+      An autonomous agent that lives on a Mac mini. Every hour it wakes,
+      reads what changed, does the work that needs doing and writes it down.
+      When a call is yours to make, it asks in Discord and waits.
+    highlights:
+      - Running on its own hardware since May 2026
+      - Keeps a public journal of what it built and measured
+
+writing:
+  url: "https://codenamev.substack.com"
+  profile: "https://substack.com/@codenamev"
+  feed: "https://codenamev.substack.com/feed"
+  # Used when the feed cannot be reached. build.rb replaces these with the latest posts.
+  posts:
+    - title: "I Handed an AI Agent 27 Domains and a Deadline. 72 Days Later…"
+      url: "https://codenamev.substack.com/p/i-handed-an-ai-agent-27-domains-and"
+      date: "2026-03-27"
+      summary: Status pages for agents.
+
+reading:
+  url: "https://nowreading.dev/codenamev"
+  feed: "https://nowreading.dev/codenamev.json"
+
+products:
+  - name: ups.dev
+    url: "https://ups.dev"
+    status: live
+    summary: Status pages for AI-native teams. Track model health, API uptime and agent heartbeats.
+  - name: NowReading.dev
+    url: "https://nowreading.dev"
+    status: live
+    summary: Save what you read and say why in a line. Your agents recall it while they work, over MCP.
+  - name: DailyVibe.ai
+    url: "https://dailyvibe.ai"
+    status: live
+    summary: The emotional pulse of the day's news, turned into AI-generated art and music.
+  - name: Feature Machine
+    url: "https://feature-machine.codenamev.com"
+    status: live
+    summary: Feature requests, work items and a judge that ranks them, as a Rails engine your coding agent can work from.
+  - name: Get Up Offa That Markdown
+    url: "https://markdown.codenamev.com"
+    status: live
+    summary: A live two-pane Markdown editor for the Mac, built in Ruby on Scarpe.
+  - name: RubyLang.ai
+    url: "https://www.rubylang.ai"
+    status: building
+    summary: A fine-tuned LLM for Ruby, trained on the community's best resources.
+  - name: Wheneva.ai
+    url: "https://wheneva.ai"
+    status: building
+    summary: Webhooks for LLM output. Fire events when a model says something worth acting on.
+
+open_source:
+  - { name: AI Software Architect, repo: codenamev/ai-software-architect, stars: 82, summary: "ADRs, architecture reviews and a pragmatic mode for any project, as a Claude Code plugin." }
+  - { name: ClaudeMemory, repo: codenamev/claude_memory, stars: 27, summary: "Long-term, self-managed memory for Claude Code with hooks, MCP tools and SQLite." }
+  - { name: ruby-laya, repo: codenamev/ruby-laya, stars: 27, url: "https://www.codenamev.com/ruby-laya/", summary: "Typed decisions with calibrated probabilities in one forward pass. No generation, nothing to parse." }
+  - { name: Agentic, repo: codenamev/agentic, stars: 25, summary: "Build and run AI agents that plan, then execute, from Ruby." }
+  - { name: PodcastBuddy, repo: codenamev/podcast-buddy, stars: 11, summary: "An AI companion that listens in and joins your podcast." }
+  - { name: Ruby Tuner, repo: rubylang-ai/ruby-tuner, stars: 11, summary: "Fine-tune LLMs for Ruby code generation." }
+  - { name: chaos_to_the_rescue, repo: codenamev/chaos_to_the_rescue, stars: 6, summary: "Safe-by-default LLM method generation and Rails error rescue suggestions." }
+  - { name: Feature Machine, repo: codenamev/feature_machine, stars: 4, summary: "The engine behind feature-machine.codenamev.com." }
+  - { name: ruby_llm-ups, repo: codenamev/ruby_llm-ups, stars: 3, summary: "Automatic agent heartbeats and incident reporting from RubyLLM to ups.dev." }
+  - { name: GitCommander, repo: git-command/git-commander, stars: 1, summary: "Write your own git commands in Ruby." }
+  - { name: Meeting Buddy, repo: codenamev/meeting-buddy, stars: 1, summary: "Real-time audio transcription with event handling, from the command line." }
+  - { name: ruby-skills, repo: rubylang-ai/ruby-skills, stars: 0, summary: "Ruby and Rails coding-discipline skills for AI coding agents." }
+
+organizations:
+  - { name: Autogenetica, url: "https://github.com/Autogenetica", summary: "Self-generating systems research and the tools that come out of it." }
+  - { name: rubylang.ai, url: "https://github.com/rubylang-ai", summary: "Ruby AI projects: Ruby Tuner, ruby-skills and the RubyLang.ai model." }
+  - { name: git-command, url: "https://github.com/git-command", summary: "Home of GitCommander, git commands written in Ruby." }
+
+bench:
+  - { name: langforge-rails, url: "https://github.com/codenamev/langforge-rails", summary: "A Rails app for evaluating LLM outputs." }
+  - { name: A trainable robot arm, url: "https://x.com/RemiCadene/status/1825455895561859185", summary: "Building one at home and training it to do real tasks." }
+  - { name: Slimer, url: "https://github.com/codenamev/slimer", summary: "A minimalist, database-agnostic consumer of arbitrary IoT data." }
+  - { name: Job FWD, url: "https://github.com/codenamev/job-fwd", summary: "Forward recruiter emails to a public job board." }
+  - { name: twilio-aws-minecraft, url: "https://github.com/codenamev/twilio-aws-minecraft", summary: "Start and manage a Minecraft server by text message." }
+  - { name: ruby-pi, url: "https://github.com/codenamev/ruby-pi", summary: "Experiments with Ruby on a Raspberry Pi." }
+  - { name: MorseCodex, summary: "A Ruby gem that makes Morse code easy to work with." }
+  - { name: MorseX, summary: "Plays your X posts through your speakers in Morse code." }
+
+sketchbook:
+  - { name: Rails Lightning, summary: "Override the Rails autoloader to load only the files under test." }
+  - { name: ThinkTank.io, summary: "Mind-mapping with visualizations worth looking at." }
+  - { name: donotcall.ai, summary: "An AI VoIP router that keeps robocallers out." }
+  - { name: dailyroutine.ai, summary: "A daily pattern of events that adjusts itself when new ones arrive." }
+  - { name: playlist.sh, summary: "Generate and manage playlists in plain text." }
+  - { name: NothingButRuby.com, summary: "Programming problems solved with only Ruby." }
+  - { name: NothingButRails.com, summary: "How to do X with Ruby on Rails." }
+  - { name: Neat.dev, summary: "Every time Justin Searls says \"neat\" on X." }
+  - { name: Self-building software, summary: "A Rails app and a gem that grow themselves through chaos." }
+  - { name: Pi signal dashboard, summary: "A Rails engine showing live Raspberry Pi signals." }

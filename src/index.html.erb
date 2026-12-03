@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= h data["person"]["name"] %>, codename V</title>
+  <meta name="description" content="<%= h data["person"]["line"] %> Autogenetica, Minerva, ups.dev, NowReading.dev and open-source Ruby gems for AI.">
+  <meta name="author" content="<%= h data["person"]["name"] %>">
+  <meta property="og:title" content="<%= h data["person"]["name"] %>, codename V">
+  <meta property="og:description" content="<%= h data["person"]["line"] %>">
+  <meta property="og:url" content="https://www.codenamev.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@thecodenamev">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:image" content="https://www.codenamev.com/assets/og.png">
+  <link rel="canonical" href="https://www.codenamev.com/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Cinzel:wght@600&display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script>
+    // Dark until the strike. If strike.js never runs, turn the lights on anyway.
+    document.documentElement.classList.add("js");
+    setTimeout(function () { document.documentElement.classList.add("struck", "lit"); }, 3500);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <canvas class="hero-ground" aria-hidden="true"></canvas>
+    <div class="hero-flash" aria-hidden="true"></div>
+    <div class="hero-strike" aria-hidden="true">
+      <svg class="hero-bolt" viewBox="0 0 200 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0" fill="#ffe11a"/>
+        <polygon points="110,258 95,285 75,600 165,240" fill="#f2c200"/>
+        </svg>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a class="wordmark" href="/" aria-label="codenamev home"><img class="wordmark-mark" src="/assets/logo-mark.svg" alt="" width="36" height="36"><span class="wordmark-text">codename</span><img class="wordmark-v" src="/assets/v-stroke.svg" alt="" width="20" height="22"></a>
+      <ul>
+        <li><a href="#ventures">Ventures</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#reading">Reading</a></li>
+        <li><a href="#open-source">Open source</a></li>
+        <li><a href="#bench">Workbench</a></li>
+      </ul>
+    </nav>
+    <div class="hero-copy">
+      <h1><span class="first">Valentino</span> <span class="last">Stoll</span></h1>
+      <p class="hero-line"><%= h data["person"]["line"] %></p>
+      <p class="hero-about"><%= h data["person"]["about"] %></p>
+      <ul class="hero-links">
+<% data["person"]["links"].each do |link| -%>
+        <li><a href="<%= h link["url"] %>"><%= h link["label"] %></a></li>
+<% end -%>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="ventures" class="section" aria-labelledby="ventures-title">
+      <div class="section-head">
+        <h2 id="ventures-title">Ventures</h2>
+        <p>Two long bets on software that grows and runs itself.</p>
+      </div>
+      <div class="plates">
+<% data["ventures"].each do |v| -%>
+        <article class="plate plate-<%= h v["kind"] %>">
+          <div class="plate-art" aria-hidden="true">
+<% if v["kind"] == "autogenetica" -%>
+            <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="60" cy="60" r="10"/><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="40" stroke-dasharray="2 5"/><path d="M60 20v16M60 84v16M20 60h16M84 60h16"/></g><circle cx="60" cy="60" r="3.5" fill="currentColor"/></svg>
+<% else -%>
+            <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M38 34q-12 6-14 32 0 30 36 34 36-4 36-34-2-26-14-32-12-4-22 8-10-12-22-8z"/><circle cx="47" cy="58" r="9"/><circle cx="73" cy="58" r="9"/></g><circle cx="47" cy="58" r="3" fill="currentColor"/><circle cx="73" cy="58" r="3" fill="currentColor"/><path d="M57 72l3 8 3-8z" fill="currentColor"/></svg>
+<% end -%>
+          </div>
+          <h3><a href="<%= h v["url"] %>"><%= h v["name"] %></a></h3>
+          <p class="plate-tagline"><%= h v["tagline"] %></p>
+          <p class="plate-summary"><%= h v["summary"] %></p>
+          <ul class="plate-highlights">
+<% v["highlights"].each do |item| -%>
+            <li><%= h item %></li>
+<% end -%>
+          </ul>
+          <p class="plate-links">
+            <a href="<%= h v["url"] %>">Visit <%= h host(v["url"]) %></a>
+<% if v["github"] -%>
+            <a href="<%= h v["github"] %>">Code on GitHub</a>
+<% end -%>
+          </p>
+        </article>
+<% end -%>
+      </div>
+    </section>
+
+    <section id="products" class="section" aria-labelledby="products-title">
+      <div class="section-head">
+        <h2 id="products-title">Products</h2>
+        <p>Things you can use today, and a few still on the way.</p>
+      </div>
+      <ol class="manifest">
+<% data["products"].each do |p| -%>
+        <li class="manifest-row is-<%= h p["status"] %>">
+          <a href="<%= h p["url"] %>">
+            <span class="manifest-name"><%= h p["name"] %></span>
+            <span class="manifest-summary"><%= h p["summary"] %></span>
+            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg><%= p["status"] == "live" ? "Live" : "In progress" %></span>
+          </a>
+        </li>
+<% end -%>
+      </ol>
+    </section>
+
+    <section id="writing" class="section" aria-labelledby="writing-title">
+      <div class="section-head">
+        <h2 id="writing-title">Writing</h2>
+        <p>What I learn building with agents, on <a href="<%= h data["writing"]["profile"] %>">Substack</a>.</p>
+      </div>
+      <ol class="posts">
+<% data["writing"]["posts"].each do |post| -%>
+        <li>
+          <a class="post" href="<%= h post["url"] %>">
+            <time datetime="<%= h post["date"] %>"><%= h pretty_date(post["date"]) %></time>
+            <span class="post-title"><%= h post["title"] %></span>
+            <span class="post-summary"><%= h post["summary"] %></span>
+          </a>
+        </li>
+<% end -%>
+      </ol>
+      <p class="posts-more"><a href="<%= h data["writing"]["url"] %>">Subscribe on Substack</a></p>
+    </section>
+
+<% if data["reading"]["items"].any? -%>
+    <section id="reading" class="section" aria-labelledby="reading-title">
+      <div class="section-head">
+        <h2 id="reading-title">Now reading</h2>
+        <p>The latest things I've saved from around the web, kept on <a href="<%= h data["reading"]["url"] %>">NowReading.dev</a>.</p>
+      </div>
+      <ol class="reading">
+<% data["reading"]["items"].each do |item| -%>
+        <li>
+          <a class="read" href="<%= h item["url"] %>">
+            <time datetime="<%= h item["date"] %>"><%= h short_date(item["date"]) %></time>
+            <span class="read-title"><%= h item["title"] %></span>
+            <span class="read-by"><%= h [item["by"], item["source"]].compact.uniq.join(", ") %></span>
+          </a>
+        </li>
+<% end -%>
+      </ol>
+      <p class="posts-more"><a href="<%= h data["reading"]["url"] %>">See the full reading list</a></p>
+    </section>
+<% end -%>
+
+    <section id="open-source" class="section" aria-labelledby="oss-title">
+      <div class="section-head">
+        <h2 id="oss-title">Open source</h2>
+        <p>Mostly Ruby, mostly for working with language models. Star counts are from GitHub.</p>
+      </div>
+      <ul class="gems">
+<% data["open_source"].each do |g| -%>
+        <li>
+          <a class="gem" href="<%= h repo_url(g) %>">
+            <span class="gem-name"><%= h g["name"] %></span>
+            <span class="gem-stars" aria-label="<%= g["stars"].to_i %> stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2l-4 2.3 1-4.4-3.4-3 4.5-.5z"/></svg><%= g["stars"].to_i %></span>
+            <span class="gem-summary"><%= h g["summary"] %></span>
+            <span class="gem-repo"><%= h g["repo"] %></span>
+          </a>
+        </li>
+<% end -%>
+      </ul>
+      <div class="orgs">
+        <h3>Organizations I run</h3>
+        <ul>
+<% data["organizations"].each do |o| -%>
+          <li><a href="<%= h o["url"] %>"><%= h o["name"] %></a> <span><%= h o["summary"] %></span></li>
+<% end -%>
+        </ul>
+      </div>
+    </section>
+
+    <section id="bench" class="section" aria-labelledby="bench-title">
+      <div class="section-head">
+        <h2 id="bench-title">Workbench</h2>
+        <p>What I'm building now, and ideas I'm saving for later. Ask me about any of them.</p>
+      </div>
+      <div class="bench">
+        <div class="bench-col">
+          <h3>On the bench</h3>
+          <ul>
+<% data["bench"].each do |b| -%>
+            <li><% if b["url"] %><a href="<%= h b["url"] %>"><%= h b["name"] %></a><% else %><strong><%= h b["name"] %></strong><% end %> <span><%= h b["summary"] %></span></li>
+<% end -%>
+          </ul>
+        </div>
+        <div class="bench-col bench-sketch">
+          <h3>In the sketchbook</h3>
+          <ul>
+<% data["sketchbook"].each do |s| -%>
+            <li><strong><%= h s["name"] %></strong> <span><%= h s["summary"] %></span></li>
+<% end -%>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-big" aria-label="codenamev"><span>codename</span><img src="/assets/v-stroke.svg" alt=""></p>
+    <ul>
+<% data["person"]["links"].each do |link| -%>
+      <li><a href="<%= h link["url"] %>"><%= h link["label"] %></a></li>
+<% end -%>
+    </ul>
+    <p class="footer-small">&copy; <%= year %> <%= h data["person"]["name"] %>. Made with Ruby. Struck by lightning.</p>
+  </footer>
+
+  <script src="/assets/strike.js" defer></script>
+</body>
+</html>
