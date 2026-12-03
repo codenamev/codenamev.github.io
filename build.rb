@@ -54,9 +54,14 @@ rescue StandardError => e
 end
 
 unless OFFLINE
-  posts = latest_posts(DATA.dig("writing", "feed"))
+  posts = latest_posts(DATA.dig("writing", "feed"), limit: 20)
   DATA["writing"]["posts"] = posts if posts&.any?
 end
+
+# Substack posts and articles published elsewhere, newest first. Undated articles lead.
+substack = DATA["writing"]["posts"].map { |p| p.merge("publication" => "Substack") }
+DATA["writing"]["all"] = (substack + DATA["writing"].fetch("articles", []))
+  .sort_by { |a| a["date"] ? a["date"].to_s : "9999" }.reverse
 
 # Latest saves from nowreading.dev. Online builds refresh src/reading.json; offline builds read it.
 READING_CACHE = File.join(ROOT, "src/reading.json")
@@ -85,7 +90,7 @@ DATA["reading"]["items"] = reading
 
 def short_date(iso) = Date.parse(iso.to_s).strftime("%b %-d")
 
-def pretty_date(iso) = Date.parse(iso.to_s).strftime("%B %-d, %Y")
+def pretty_date(iso) = iso ? Date.parse(iso.to_s).strftime("%B %-d, %Y") : ""
 
 
 def h(text) = CGI.escapeHTML(text.to_s)
@@ -122,6 +127,19 @@ def json_ld
   ]
   # Escape "</" so the JSON cannot close the <script> tag.
   JSON.generate({ "@context" => "https://schema.org", "@graph" => graph }).gsub("</", "<\/")
+end
+
+def render_post(post)
+  meta = [pretty_date(post["date"]), post["publication"]].reject { |s| s.to_s.empty? }.join(", ")
+  summary = post["summary"].to_s.empty? ? "" : %(\n      <span class="post-summary">#{h post["summary"]}</span>)
+  <<~HTML.strip
+    <li>
+      <a class="post" href="#{h post["url"]}">
+        <span class="post-meta">#{post["date"] ? %(<time datetime="#{h post["date"]}">) : ""}#{h meta}#{post["date"] ? "</time>" : ""}</span>
+        <span class="post-title">#{h post["title"]}</span>#{summary}
+      </a>
+    </li>
+  HTML
 end
 
 template = ERB.new(File.read(File.join(ROOT, "src/index.html.erb")), trim_mode: "-")

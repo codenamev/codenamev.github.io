@@ -69,6 +69,62 @@ writing:
       url: "https://codenamev.substack.com/p/i-handed-an-ai-agent-27-domains-and"
       date: "2026-03-27"
       summary: Status pages for agents.
+  # Articles published elsewhere. Mixed in with the Substack posts, newest first.
+  # Leave out `date` if you don't know it yet; undated articles sort first.
+  articles:
+    - title: "Taste Over Tooling: Craftsmanship in the Post-Execution Era"
+      url: "https://medium.com/gusto-engineering/taste-over-tooling-craftsmanship-in-the-post-execution-era-891fbdcd5fe3"
+      publication: Gusto Engineering
+    - title: Ruby Delights Built Into The Language
+      url: "https://technology.doximity.com/articles/ruby-delights-built-into-the-language"
+      publication: Doximity Technology
+      date: "2022-12-20"
+      summary: A tour of the example scripts that ship with Ruby, and the language features they show off.
+    - title: The Hidden Gems of Ruby's IRB
+      url: "https://technology.doximity.com/articles/the-hidden-gems-of-ruby-s-irb"
+      publication: Doximity Technology
+      date: "2021-02-18"
+      summary: A dive into IRB's source, from multiple sessions and tracing to the features added in Ruby 2.7 and 3.0.
+    - title: How to Make Colors With Ruby and Bitwise Operations
+      url: "https://blog.codenamev.com/a-simple-ruby-guessing-game/"
+      publication: codenamev blog
+      date: "2019-10-11"
+      summary: Pulse width modulation on multiple channels to mix colors on an RGB LED, from Ruby.
+    - title: The Great Breathing Ruby LED
+      url: "https://blog.codenamev.com/the-great-glowing-ruby-led/"
+      publication: codenamev blog
+      date: "2019-09-27"
+      summary: Making an LED breathe with pulse width modulation on a Raspberry Pi.
+    - title: Ruby Driven LED Arrays
+      url: "https://blog.codenamev.com/ruby-driven-led-arrays/"
+      publication: codenamev blog
+      date: "2019-09-20"
+      summary: Driving a whole row of LEDs from Ruby. A real test of patience with the breadboard.
+    - title: Ruby driven Raspberry Pi buttons
+      url: "https://blog.codenamev.com/ruby-driven-raspberry-pi-buttons/"
+      publication: codenamev blog
+      date: "2019-09-13"
+      summary: Wiring a button to a Raspberry Pi and making it do something from Ruby.
+    - title: Setting up a Raspberry Pi For Ruby
+      url: "https://blog.codenamev.com/setting-up-a-raspberry-pi-for-ruby/"
+      publication: codenamev blog
+      date: "2019-09-04"
+      summary: Raspbian ships an old Ruby. Here's how to get a current one running.
+    - title: The code behind GitHub's new Code Navigation
+      url: "https://blog.codenamev.com/the-code-behind-github-code-navigation/"
+      publication: codenamev blog
+      date: "2019-08-22"
+      summary: The open-source code that powers GitHub's jump-to-definition.
+    - title: "[Fixed] \"Failed to build gem native extension\" in OS X"
+      url: "https://blog.codenamev.com/how-to-fix-failed-to-build-gem-native-extension-error-os-x/"
+      publication: codenamev blog
+      date: "2019-07-11"
+      summary: The missing macOS SDK headers behind a common gem install error, and how to restore them.
+    - title: Custom Automated Git Workflows
+      url: "https://blog.codenamev.com/git-reflow-workflows/"
+      publication: codenamev blog
+      date: "2018-11-10"
+      summary: The git-reflow release that lets you customize the workflow to suit your team.
 
 reading:
   url: "https://nowreading.dev/codenamev"

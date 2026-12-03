@@ -373,7 +373,7 @@ a:hover { color: var(--bolt); }
   transition: background-color 0.25s, padding 0.25s;
 }
 .post:hover { background: var(--char); padding-left: 1rem; color: inherit; }
-.post time { grid-row: span 2; color: var(--grey); font-size: 0.95rem; padding-top: 0.45rem; font-variant-numeric: tabular-nums; }
+.post-meta { grid-row: span 2; color: var(--grey); font-size: 0.9rem; line-height: 1.4; padding-top: 0.45rem; font-variant-numeric: tabular-nums; }
 .post-title { font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 700; font-stretch: 90%; line-height: 1.1; letter-spacing: -0.01em; max-width: 30ch; transition: color 0.2s; }
 .post:hover .post-title { color: var(--bolt); }
 .post-summary { color: var(--grey); max-width: 60ch; }
@@ -381,7 +381,7 @@ a:hover { color: var(--bolt); }
 .posts-more a { color: var(--bolt); }
 @media (max-width: 760px) {
   .post { grid-template-columns: 1fr; }
-  .post time { grid-row: auto; padding-top: 0; }
+  .post-meta { grid-row: auto; padding-top: 0; }
 }
 
 /* ---------- Now reading: a dense two-column log ---------- */
@@ -408,3 +408,16 @@ a:hover { color: var(--bolt); }
 @media (max-width: 760px) {
   .reading { grid-template-columns: 1fr; }
 }
+
+.posts-older { margin-top: 0.5rem; }
+.posts-older summary {
+  cursor: pointer;
+  padding: 1rem 0.25rem;
+  font-weight: 600;
+  color: var(--bolt);
+  list-style: none;
+}
+.posts-older summary::-webkit-details-marker { display: none; }
+.posts-older summary::before { content: "+"; display: inline-block; width: 1.2em; font-weight: 400; }
+.posts-older[open] summary::before { content: "\2212"; }
+.posts-older .post-title { font-size: clamp(1.2rem, 2.2vw, 1.6rem); }

@@ -149,19 +149,24 @@
     <section id="writing" class="section" aria-labelledby="writing-title">
       <div class="section-head">
         <h2 id="writing-title">Writing</h2>
-        <p>What I learn building with agents, on <a href="<%= h data["writing"]["profile"] %>">Substack</a>.</p>
+        <p>Building with agents, Ruby and hardware. New posts go out on <a href="<%= h data["writing"]["profile"] %>">Substack</a>.</p>
       </div>
-      <ol class="posts">
-<% data["writing"]["posts"].each do |post| -%>
-        <li>
-          <a class="post" href="<%= h post["url"] %>">
-            <time datetime="<%= h post["date"] %>"><%= h pretty_date(post["date"]) %></time>
-            <span class="post-title"><%= h post["title"] %></span>
-            <span class="post-summary"><%= h post["summary"] %></span>
-          </a>
-        </li>
+<% featured, older = data["writing"]["all"].partition.with_index { |_, i| i < 5 } -%>
+<ol class="posts">
+<% featured.each do |post| -%>
+  <%= render_post(post) %>
 <% end -%>
-      </ol>
+</ol>
+<% if older.any? -%>
+<details class="posts-older">
+  <summary>Show <%= older.size %> older articles</summary>
+  <ol class="posts">
+  <% older.each do |post| -%>
+    <%= render_post(post) %>
+  <% end -%>
+  </ol>
+</details>
+<% end -%>
       <p class="posts-more"><a href="<%= h data["writing"]["url"] %>">Subscribe on Substack</a></p>
     </section>
 
