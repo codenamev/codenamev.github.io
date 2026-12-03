@@ -94,7 +94,56 @@ def repo_url(item) = item["url"] || "https://github.com/#{item.fetch("repo")}"
 
 def host(url) = URI(url).host.sub(/\Awww\./, "")
 
+# schema.org data: who this is, what they make, where else they are.
+def json_ld
+  site, person = DATA.fetch("site"), DATA.fetch("person")
+  me = {
+    "@type" => "Person",
+    "@id" => "#{site["url"]}#person",
+    "name" => person["name"],
+    "alternateName" => "codenamev",
+    "url" => site["url"],
+    "image" => "#{site["url"]}assets/logo-mark.svg",
+    "description" => person["line"],
+    "sameAs" => site["same_as"],
+    "knowsAbout" => ["Ruby", "Ruby on Rails", "Artificial intelligence", "Large language models", "AI agents"],
+    "founder" => DATA["ventures"].map { |v| { "@type" => "Organization", "name" => v["name"], "url" => v["url"] } },
+  }
+  graph = [
+    { "@type" => "WebSite", "@id" => "#{site["url"]}#website", "url" => site["url"], "name" => "codenamev",
+      "description" => site["description"], "publisher" => { "@id" => me["@id"] } },
+    { "@type" => "ProfilePage", "@id" => "#{site["url"]}#page", "url" => site["url"], "name" => site["title"],
+      "mainEntity" => { "@id" => me["@id"] }, "dateModified" => Date.today.iso8601 },
+    me,
+    *DATA["products"].map { |p|
+      { "@type" => "SoftwareApplication", "name" => p["name"], "url" => p["url"], "description" => p["summary"],
+        "applicationCategory" => "DeveloperApplication", "author" => { "@id" => me["@id"] } }
+    },
+  ]
+  # Escape "</" so the JSON cannot close the <script> tag.
+  JSON.generate({ "@context" => "https://schema.org", "@graph" => graph }).gsub("</", "<\/")
+end
+
 template = ERB.new(File.read(File.join(ROOT, "src/index.html.erb")), trim_mode: "-")
 html = template.result_with_hash(data: DATA, year: Time.now.year)
 File.write(File.join(ROOT, "public/index.html"), html)
 puts "Wrote public/index.html"
+
+site_url = DATA.dig("site", "url")
+File.write(File.join(ROOT, "public/sitemap.xml"), <<~XML)
+  <?xml version="1.0" encoding="UTF-8"?>
+  <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+      <loc>#{site_url}</loc>
+      <lastmod>#{Date.today.iso8601}</lastmod>
+      <changefreq>daily</changefreq>
+    </url>
+  </urlset>
+XML
+File.write(File.join(ROOT, "public/robots.txt"), <<~TXT)
+  User-agent: *
+  Allow: /
+
+  Sitemap: #{site_url}sitemap.xml
+TXT
+puts "Wrote public/sitemap.xml and public/robots.txt"

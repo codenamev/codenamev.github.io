@@ -3,18 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= h data["person"]["name"] %>, codename V</title>
-  <meta name="description" content="<%= h data["person"]["line"] %> Autogenetica, Minerva, ups.dev, NowReading.dev and open-source Ruby gems for AI.">
-  <meta name="author" content="<%= h data["person"]["name"] %>">
-  <meta property="og:title" content="<%= h data["person"]["name"] %>, codename V">
-  <meta property="og:description" content="<%= h data["person"]["line"] %>">
-  <meta property="og:url" content="https://www.codenamev.com/">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@thecodenamev">
-  <meta name="theme-color" content="#000000">
-  <meta property="og:image" content="https://www.codenamev.com/assets/og.png">
-  <link rel="canonical" href="https://www.codenamev.com/">
+    <title><%= h data["site"]["title"] %></title>
+    <meta name="description" content="<%= h data["site"]["description"] %>">
+    <meta name="author" content="<%= h data["person"]["name"] %>">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="<%= h data["site"]["url"] %>">
+    <meta name="theme-color" content="#000000">
+  
+    <!-- Link previews: Open Graph (Slack, iMessage, LinkedIn, Discord, Facebook) -->
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="codenamev">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="<%= h data["site"]["url"] %>">
+    <meta property="og:title" content="<%= h data["person"]["name"] %>, codename V">
+    <meta property="og:description" content="<%= h data["person"]["line"] %>">
+    <meta property="og:image" content="<%= h data["site"]["image"] %>">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="<%= h data["site"]["image_alt"] %>">
+    <meta property="profile:first_name" content="Valentino">
+    <meta property="profile:last_name" content="Stoll">
+    <meta property="profile:username" content="codenamev">
+  
+    <!-- Link previews: X / Twitter cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="<%= h data["site"]["x_handle"] %>">
+    <meta name="twitter:creator" content="<%= h data["site"]["x_handle"] %>">
+    <meta name="twitter:title" content="<%= h data["person"]["name"] %>, codename V">
+    <meta name="twitter:description" content="<%= h data["person"]["line"] %>">
+    <meta name="twitter:image" content="<%= h data["site"]["image"] %>">
+    <meta name="twitter:image:alt" content="<%= h data["site"]["image_alt"] %>">
+  
+    <!-- Identity and feeds -->
+  <% data["site"]["same_as"].each do |url| -%>
+    <link rel="me" href="<%= h url %>">
+  <% end -%>
+    <link rel="alternate" type="application/rss+xml" title="Valentino Stoll on Substack" href="<%= h data["writing"]["feed"] %>">
+    <link rel="alternate" type="application/feed+json" title="What Valentino is reading" href="<%= h data["reading"]["feed"] %>">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json"><%= json_ld %></script>
+  
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +87,7 @@
       <p class="hero-about"><%= h data["person"]["about"] %></p>
       <ul class="hero-links">
 <% data["person"]["links"].each do |link| -%>
-        <li><a href="<%= h link["url"] %>"><%= h link["label"] %></a></li>
+        <li><a href="<%= h link["url"] %>"<%= ' rel="me"' if data["site"]["same_as"].include?(link["url"]) %>><%= h link["label"] %></a></li>
 <% end -%>
       </ul>
     </div>
@@ -212,7 +243,7 @@
     <p class="footer-big" aria-label="codenamev"><span>codename</span><img src="/assets/v-stroke.svg" alt=""></p>
     <ul>
 <% data["person"]["links"].each do |link| -%>
-      <li><a href="<%= h link["url"] %>"><%= h link["label"] %></a></li>
+      <li><a href="<%= h link["url"] %>"<%= ' rel="me"' if data["site"]["same_as"].include?(link["url"]) %>><%= h link["label"] %></a></li>
 <% end -%>
     </ul>
     <p class="footer-small">&copy; <%= year %> <%= h data["person"]["name"] %>. Made with Ruby. Struck by lightning.</p>

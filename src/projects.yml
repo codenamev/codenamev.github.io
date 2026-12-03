@@ -4,6 +4,22 @@
 # repo:  "owner/name" on GitHub. build.rb refreshes star counts when it can
 #        reach the GitHub API; `stars` is the fallback.
 
+site:
+  url: "https://www.codenamev.com/"
+  title: "Valentino Stoll (codenamev): Ruby tools for AI, and the agents that use them"
+  description: >-
+    Valentino Stoll builds Ruby tools for AI and the agents that use them: Autogenetica,
+    the Minerva agent, ups.dev, NowReading.dev and open-source Ruby gems for LLMs.
+  image: "https://www.codenamev.com/assets/og.png"
+  image_alt: "codenamev: Valentino Stoll, with a yellow lightning bolt on black"
+  x_handle: "@thecodenamev"
+  # Profiles that are you. Rendered as rel="me" links and schema.org sameAs.
+  same_as:
+    - "https://github.com/codenamev"
+    - "https://x.com/thecodenamev"
+    - "https://substack.com/@codenamev"
+    - "https://nowreading.dev/codenamev"
+
 person:
   name: Valentino Stoll
   handle: codenamev
