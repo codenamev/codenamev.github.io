@@ -255,5 +255,18 @@
   </footer>
 
   <script src="/assets/strike.js" defer></script>
+  <script>
+    // Turn on the eyes: a prototype that only appears at /?eyes for now.
+    if (/[?&]eyes\b/.test(location.search)) {
+      var eyesCss = document.createElement("link");
+      eyesCss.rel = "stylesheet";
+      eyesCss.href = "/assets/eyes/eyes.css";
+      document.head.appendChild(eyesCss);
+      var eyesJs = document.createElement("script");
+      eyesJs.type = "module";
+      eyesJs.src = "/assets/eyes/eyes.js";
+      document.body.appendChild(eyesJs);
+    }
+  </script>
 </body>
 </html>

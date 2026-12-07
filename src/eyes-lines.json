@@ -1,0 +1,19 @@
+{
+  "voice": "am_michael",
+  "speed": 0.95,
+  "lines": {
+    "hello": "Want to browse with your eyes? | I only look. I never record.",
+    "askCamera": "Your browser is asking to use your camera. | Choose Allow.",
+    "blocked": "Your camera is blocked for this site. | Allow it from the camera icon in the address bar, then try again.",
+    "follow": "Follow the light.",
+    "retry": "Let's try that again. | Follow the light.",
+    "ready": "Got it. | Look at anything to light it up. Hold your gaze to open it.",
+    "noCamera": "No camera? No problem. | I'll follow your pointer instead.",
+    "broken": "My eyes don't work here. | I'll follow your pointer instead.",
+    "readyPointer": "Point at anything to light it up. Hold still to open it.",
+    "welcomeBack": "Welcome back. | Look at me.",
+    "popupBlocked": "Your browser stopped the new tab. | Click the link to open it.",
+    "off": "Lights back on.",
+    "goodnight": "Goodnight."
+  }
+}

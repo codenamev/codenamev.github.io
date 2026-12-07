@@ -1,0 +1,572 @@
+{
+  "voice": "am_michael",
+  "lines": {
+    "hello": {
+      "text": "Want to browse with your eyes? I only look. I never record.",
+      "src": "hello.mp3",
+      "duration": 5.775,
+      "words": [
+        {
+          "text": "Want",
+          "start": 0.4
+        },
+        {
+          "text": "to",
+          "start": 0.588
+        },
+        {
+          "text": "browse",
+          "start": 0.713
+        },
+        {
+          "text": "with",
+          "start": 1.2
+        },
+        {
+          "text": "your",
+          "start": 1.375
+        },
+        {
+          "text": "eyes?",
+          "start": 1.562
+        },
+        {
+          "text": "I",
+          "start": 3.25
+        },
+        {
+          "text": "only",
+          "start": 3.4
+        },
+        {
+          "text": "look.",
+          "start": 3.713
+        },
+        {
+          "text": "I",
+          "start": 4.1
+        },
+        {
+          "text": "never",
+          "start": 4.25
+        },
+        {
+          "text": "record.",
+          "start": 4.525
+        }
+      ]
+    },
+    "askCamera": {
+      "text": "Your browser is asking to use your camera. Choose Allow.",
+      "src": "askCamera.mp3",
+      "duration": 5.6,
+      "words": [
+        {
+          "text": "Your",
+          "start": 0.4
+        },
+        {
+          "text": "browser",
+          "start": 0.562
+        },
+        {
+          "text": "is",
+          "start": 1.125
+        },
+        {
+          "text": "asking",
+          "start": 1.337
+        },
+        {
+          "text": "to",
+          "start": 1.85
+        },
+        {
+          "text": "use",
+          "start": 1.988
+        },
+        {
+          "text": "your",
+          "start": 2.263
+        },
+        {
+          "text": "camera.",
+          "start": 2.413
+        },
+        {
+          "text": "Choose",
+          "start": 4.2
+        },
+        {
+          "text": "Allow.",
+          "start": 4.538
+        }
+      ]
+    },
+    "blocked": {
+      "text": "Your camera is blocked for this site. Allow it from the camera icon in the address bar, then try again.",
+      "src": "blocked.mp3",
+      "duration": 8.325,
+      "words": [
+        {
+          "text": "Your",
+          "start": 0.4
+        },
+        {
+          "text": "camera",
+          "start": 0.562
+        },
+        {
+          "text": "is",
+          "start": 1.113
+        },
+        {
+          "text": "blocked",
+          "start": 1.288
+        },
+        {
+          "text": "for",
+          "start": 1.675
+        },
+        {
+          "text": "this",
+          "start": 1.8
+        },
+        {
+          "text": "site.",
+          "start": 1.988
+        },
+        {
+          "text": "Allow",
+          "start": 3.55
+        },
+        {
+          "text": "it",
+          "start": 3.85
+        },
+        {
+          "text": "from",
+          "start": 3.95
+        },
+        {
+          "text": "the",
+          "start": 4.088
+        },
+        {
+          "text": "camera",
+          "start": 4.188
+        },
+        {
+          "text": "icon",
+          "start": 4.662
+        },
+        {
+          "text": "in",
+          "start": 5.213
+        },
+        {
+          "text": "the",
+          "start": 5.287
+        },
+        {
+          "text": "address",
+          "start": 5.4
+        },
+        {
+          "text": "bar,",
+          "start": 5.838
+        },
+        {
+          "text": "then",
+          "start": 6.612
+        },
+        {
+          "text": "try",
+          "start": 6.888
+        },
+        {
+          "text": "again.",
+          "start": 7.2
+        }
+      ]
+    },
+    "follow": {
+      "text": "Follow the light.",
+      "src": "follow.mp3",
+      "duration": 1.85,
+      "words": [
+        {
+          "text": "Follow",
+          "start": 0.425
+        },
+        {
+          "text": "the",
+          "start": 0.75
+        },
+        {
+          "text": "light.",
+          "start": 0.875
+        }
+      ]
+    },
+    "retry": {
+      "text": "Let's try that again. Follow the light.",
+      "src": "retry.mp3",
+      "duration": 4.325,
+      "words": [
+        {
+          "text": "Let's",
+          "start": 0.4
+        },
+        {
+          "text": "try",
+          "start": 0.688
+        },
+        {
+          "text": "that",
+          "start": 1.025
+        },
+        {
+          "text": "again.",
+          "start": 1.25
+        },
+        {
+          "text": "Follow",
+          "start": 2.9
+        },
+        {
+          "text": "the",
+          "start": 3.225
+        },
+        {
+          "text": "light.",
+          "start": 3.35
+        }
+      ]
+    },
+    "ready": {
+      "text": "Got it. Look at anything to light it up. Hold your gaze to open it.",
+      "src": "ready.mp3",
+      "duration": 6.225,
+      "words": [
+        {
+          "text": "Got",
+          "start": 0.425
+        },
+        {
+          "text": "it.",
+          "start": 0.75
+        },
+        {
+          "text": "Look",
+          "start": 2.125
+        },
+        {
+          "text": "at",
+          "start": 2.325
+        },
+        {
+          "text": "anything",
+          "start": 2.487
+        },
+        {
+          "text": "to",
+          "start": 3.025
+        },
+        {
+          "text": "light",
+          "start": 3.15
+        },
+        {
+          "text": "it",
+          "start": 3.388
+        },
+        {
+          "text": "up.",
+          "start": 3.475
+        },
+        {
+          "text": "Hold",
+          "start": 4.062
+        },
+        {
+          "text": "your",
+          "start": 4.375
+        },
+        {
+          "text": "gaze",
+          "start": 4.525
+        },
+        {
+          "text": "to",
+          "start": 4.925
+        },
+        {
+          "text": "open",
+          "start": 5.062
+        },
+        {
+          "text": "it.",
+          "start": 5.475
+        }
+      ]
+    },
+    "noCamera": {
+      "text": "No camera? No problem. I'll follow your pointer instead.",
+      "src": "noCamera.mp3",
+      "duration": 5.725,
+      "words": [
+        {
+          "text": "No",
+          "start": 0.425
+        },
+        {
+          "text": "camera?",
+          "start": 0.637
+        },
+        {
+          "text": "No",
+          "start": 1.363
+        },
+        {
+          "text": "problem.",
+          "start": 1.613
+        },
+        {
+          "text": "I'll",
+          "start": 3.375
+        },
+        {
+          "text": "follow",
+          "start": 3.562
+        },
+        {
+          "text": "your",
+          "start": 3.925
+        },
+        {
+          "text": "pointer",
+          "start": 4.075
+        },
+        {
+          "text": "instead.",
+          "start": 4.525
+        }
+      ]
+    },
+    "broken": {
+      "text": "My eyes don't work here. I'll follow your pointer instead.",
+      "src": "broken.mp3",
+      "duration": 5.325,
+      "words": [
+        {
+          "text": "My",
+          "start": 0.4
+        },
+        {
+          "text": "eyes",
+          "start": 0.625
+        },
+        {
+          "text": "don't",
+          "start": 1.025
+        },
+        {
+          "text": "work",
+          "start": 1.275
+        },
+        {
+          "text": "here.",
+          "start": 1.525
+        },
+        {
+          "text": "I'll",
+          "start": 2.975
+        },
+        {
+          "text": "follow",
+          "start": 3.163
+        },
+        {
+          "text": "your",
+          "start": 3.525
+        },
+        {
+          "text": "pointer",
+          "start": 3.675
+        },
+        {
+          "text": "instead.",
+          "start": 4.125
+        }
+      ]
+    },
+    "readyPointer": {
+      "text": "Point at anything to light it up. Hold still to open it.",
+      "src": "readyPointer.mp3",
+      "duration": 4.35,
+      "words": [
+        {
+          "text": "Point",
+          "start": 0.375
+        },
+        {
+          "text": "at",
+          "start": 0.65
+        },
+        {
+          "text": "anything",
+          "start": 0.787
+        },
+        {
+          "text": "to",
+          "start": 1.325
+        },
+        {
+          "text": "light",
+          "start": 1.45
+        },
+        {
+          "text": "it",
+          "start": 1.688
+        },
+        {
+          "text": "up.",
+          "start": 1.775
+        },
+        {
+          "text": "Hold",
+          "start": 2.362
+        },
+        {
+          "text": "still",
+          "start": 2.688
+        },
+        {
+          "text": "to",
+          "start": 3.05
+        },
+        {
+          "text": "open",
+          "start": 3.188
+        },
+        {
+          "text": "it.",
+          "start": 3.6
+        }
+      ]
+    },
+    "welcomeBack": {
+      "text": "Welcome back. Look at me.",
+      "src": "welcomeBack.mp3",
+      "duration": 3.7,
+      "words": [
+        {
+          "text": "Welcome",
+          "start": 0.425
+        },
+        {
+          "text": "back.",
+          "start": 0.85
+        },
+        {
+          "text": "Look",
+          "start": 2.45
+        },
+        {
+          "text": "at",
+          "start": 2.688
+        },
+        {
+          "text": "me.",
+          "start": 2.85
+        }
+      ]
+    },
+    "popupBlocked": {
+      "text": "Your browser stopped the new tab. Click the link to open it.",
+      "src": "popupBlocked.mp3",
+      "duration": 5.225,
+      "words": [
+        {
+          "text": "Your",
+          "start": 0.375
+        },
+        {
+          "text": "browser",
+          "start": 0.525
+        },
+        {
+          "text": "stopped",
+          "start": 0.975
+        },
+        {
+          "text": "the",
+          "start": 1.312
+        },
+        {
+          "text": "new",
+          "start": 1.4
+        },
+        {
+          "text": "tab.",
+          "start": 1.613
+        },
+        {
+          "text": "Click",
+          "start": 3.275
+        },
+        {
+          "text": "the",
+          "start": 3.5
+        },
+        {
+          "text": "link",
+          "start": 3.625
+        },
+        {
+          "text": "to",
+          "start": 3.925
+        },
+        {
+          "text": "open",
+          "start": 4.088
+        },
+        {
+          "text": "it.",
+          "start": 4.475
+        }
+      ]
+    },
+    "off": {
+      "text": "Lights back on.",
+      "src": "off.mp3",
+      "duration": 1.95,
+      "words": [
+        {
+          "text": "Lights",
+          "start": 0.425
+        },
+        {
+          "text": "back",
+          "start": 0.7
+        },
+        {
+          "text": "on.",
+          "start": 1.025
+        }
+      ]
+    },
+    "goodnight": {
+      "text": "Goodnight.",
+      "src": "goodnight.mp3",
+      "duration": 1.55,
+      "words": [
+        {
+          "text": "Goodnight.",
+          "start": 0.4
+        }
+      ]
+    }
+  }
+}

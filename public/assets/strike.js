@@ -356,6 +356,20 @@ function drawRipples(now) {
     if (visible && struckAt !== null) start();
   });
 
+  // Hooks for the eyes (assets/eyes/eyes.js). All coordinates are viewport pixels.
+  window.codenamevHero = {
+    onWater(cx, cy) {
+      const r = hero.getBoundingClientRect();
+      return struckAt !== null && cy < r.bottom && cy - r.top > impact.y + 6;
+    },
+    ripple(cx, cy, amp = 0.4) {
+      const r = hero.getBoundingClientRect();
+      addRipple(cx - r.left, cy - r.top, amp, 0.06, 1800);
+      start();
+    },
+    strike() { strike(false); },
+  };
+
   if (!reduceMotion) {
     hero.addEventListener("pointermove", (e) => {
       if (struckAt === null) return;
