@@ -1,7 +1,6 @@
-// Turn on the eyes. A corner bot that, once woken, lets you browse the page by looking:
-// a pool of light follows your gaze, links open when you hold your gaze on them, and the
-// page scrolls when you look toward an edge. Face tracking runs in the browser; no video
-// or gaze data leaves the device. Without a camera, the pointer stands in for gaze.
+// Turn on the eyes. A quiet observer: a pool of light follows attention, and resting on a
+// link prefetches it and offers a short written note. Gaze never clicks, navigates, or scrolls.
+// Face tracking runs in the browser; no video or gaze data leaves the device.
 
 const VENDOR = "/assets/eyes/vendor/";
 const root = document.documentElement;
@@ -10,11 +9,10 @@ const hero = () => window.codenamevHero;
 
 const LINES = Object.fromEntries(["hello", "askCamera", "blocked", "follow", "retry", "ready", "noCamera", "broken", "readyPointer", "welcomeBack", "off", "goodnight", "peek"].map((k) => [k, k]));
 
-const DWELL_MS = { camera: 1500, pointer: 1600 }; // after the gaze settles
+const DWELL_MS = { camera: 1100, pointer: 900 }; // after the gaze settles
 const SETTLE_MS = 300;
 const CORNER_MS = 600; // calibration: how long the light rests at each corner of the bolt
 const SNAP_PX = { camera: 80, pointer: 14 };
-const SCROLL_MAX = 900; // px per second
 
 // ---------- The bot ----------
 
@@ -50,10 +48,10 @@ function el(tag, attrs = {}, html = "") {
   return node;
 }
 
-const bot = el("button", { class: "eyes-bot", type: "button", "aria-label": "Turn on the eyes: browse this page by looking" }, BOT_SVG);
+const bot = el("button", { class: "eyes-bot", type: "button", "aria-label": "Turn on the observer" }, BOT_SVG);
 const controls = el("div", { class: "eyes-controls" }, `
   <button type="button" class="eyes-recal">Recalibrate</button>
-  <button type="button" class="eyes-mute">Mute</button>
+  <button type="button" class="eyes-mute">Pause notes</button>
   <button type="button" class="eyes-off">Turn off</button>`);
 const light = el("div", { class: "eyes-light", "aria-hidden": "true" });
 const fx = el("canvas", { class: "eyes-fx", "aria-hidden": "true" });
@@ -65,23 +63,29 @@ cone.setAttribute("aria-hidden", "true");
 cone.innerHTML = `<defs><radialGradient id="eb-beam" gradientUnits="userSpaceOnUse" r="1"><stop offset="0" stop-color="#ffe11a" stop-opacity=".22"/><stop offset="1" stop-color="#ffe11a" stop-opacity="0"/></radialGradient><filter id="eb-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter></defs><polygon fill="url(#eb-beam)" filter="url(#eb-soft)"/>`;
 const caption = el("p", { class: "eyes-caption", "aria-live": "polite" });
 const choices = el("div", { class: "eyes-choices" });
+const note = el("aside", { class: "eyes-note", "aria-live": "polite", "aria-label": "About this link" });
 const video = el("video", { class: "eyes-video", playsinline: "", muted: "", "aria-hidden": "true" });
 video.muted = true;
-document.body.append(light, fx, waveTop, waveBottom, cone, caption, choices, controls, bot, video);
+document.body.append(light, fx, waveTop, waveBottom, cone, caption, choices, note, controls, bot, video);
 const pupil = bot.querySelector(".pupil");
 
-// ---------- Speech: pre-recorded clips, with the words lit as they're spoken ----------
-// The clips and their word timings come from tools/voice.py (see src/eyes-lines.json).
+// ---------- Written voice: words arrive with a conversational beat, never audio ----------
 
-const VOICE = "/assets/eyes/voice/";
-let voice = null;
-fetch(VOICE + "voice.json").then((r) => r.json()).then((v) => { voice = v; }).catch(() => {});
-const clip = new Audio();
-clip.preload = "auto";
-let muted = localStorage.getItem("eyes-muted") === "1";
+const WRITTEN = {
+  hello: "Want to see what holds your attention? I only look. I never record.",
+  askCamera: "Your browser is asking to use your camera. Choose Allow.",
+  blocked: "Your camera is blocked here. Allow it from the address bar, then try again.",
+  follow: "Follow the light.", retry: "Let's try that once more. Follow the light.",
+  ready: "Got it. Look around. Stay on a link and I'll tell you what's there.",
+  noCamera: "No camera? No problem. I'll follow your pointer instead.",
+  broken: "My eyes don't work here. I'll follow your pointer instead.",
+  readyPointer: "Point around. Stay on a link and I'll tell you what's there.",
+  welcomeBack: "Welcome back. Look at me.", off: "Lights back on.", goodnight: "Goodnight.",
+};
+let muted = localStorage.getItem("eyes-notes-paused") === "1";
 let speechToken = 0;
 const muteButton = controls.querySelector(".eyes-mute");
-muteButton.textContent = muted ? "Unmute" : "Mute";
+muteButton.textContent = muted ? "Show notes" : "Pause notes";
 
 function placeCone() {
   const c = caption.getBoundingClientRect(), b = bot.getBoundingClientRect();
@@ -96,29 +100,22 @@ function placeCone() {
 
 function say(key) {
   const token = ++speechToken;
-  const line = voice?.lines?.[key];
-  clip.pause();
-  if (!line) return Promise.resolve();
-  const words = line.words.length ? line.words : line.text.split(" ").map((text, i) => ({ text, start: i * 0.3 }));
-  const duration = line.duration || words.length * 0.3 + 0.3;
+  const text = WRITTEN[key];
+  if (!text) return Promise.resolve();
+  const words = text.split(" ").map((word, i) => ({ text: word, start: i * 0.11 }));
+  const duration = words.length * 0.11 + 0.5;
   caption.innerHTML = words.map((w) => `<span>${w.text}</span>`).join(" ");
   const spans = [...caption.children];
   root.classList.add("eyes-speaking");
   bot.classList.add("talking");
   placeCone();
 
-  // The clip's own clock drives the words. Muted, or if the clip can't play, a timer keeps the same beat.
-  let audible = !muted;
-  if (audible) {
-    clip.src = VOICE + line.src;
-    clip.currentTime = 0;
-    clip.play().catch(() => { audible = false; });
-  }
+  // Written voice only. Timing keeps the line conversational without playing audio.
   const began = performance.now();
   return new Promise((resolve) => {
     const step = () => {
       if (token !== speechToken) return resolve();
-      const t = audible && !clip.paused ? clip.currentTime : (performance.now() - began) / 1000;
+      const t = (performance.now() - began) / 1000;
       spans.forEach((s, i) => s.classList.toggle("on", words[i].start <= t + 0.05));
       if (t < duration && (performance.now() - began) / 1000 < duration + 2) return requestAnimationFrame(step);
       spans.forEach((s) => s.classList.add("on"));
@@ -212,22 +209,6 @@ let ringR = 17;
 function drawFx(dt, now) {
   fctx.clearRect(0, 0, innerWidth, innerHeight);
   if (state === "calibrating") drawTarget(now);
-  if (!reduced && view.charge > 0.02 && state === "browsing") {
-    // Static gathering around the rim of the light as the charge builds.
-    const n = Math.ceil(view.charge * 6), rr = view.r * 0.36;
-    fctx.lineWidth = 1.3;
-    fctx.strokeStyle = `rgba(255, 236, 120, ${0.25 + 0.65 * view.charge})`;
-    for (let i = 0; i < n; i++) {
-      const a0 = Math.random() * Math.PI * 2, span = 0.35 + Math.random() * 0.5;
-      fctx.beginPath();
-      for (let k = 0; k <= 5; k++) {
-        const a = a0 + (span * k) / 5, j = rr + (Math.random() - 0.5) * 10 * view.charge;
-        const px = view.x + Math.cos(a) * j, py = view.y + Math.sin(a) * j;
-        k ? fctx.lineTo(px, py) : fctx.moveTo(px, py);
-      }
-      fctx.stroke();
-    }
-  }
   bolts = bolts.filter((b) => now - b.born < 280);
   for (const b of bolts) {
     const t = (now - b.born) / 280;
@@ -383,8 +364,7 @@ let filterX, filterY;
 const gaze = { x: innerWidth / 2, y: innerHeight / 2, valid: false, lastSeen: 0, closedSince: 0, blinkUntil: 0 };
 const view = { x: innerWidth / 2, y: innerHeight / 2, r: 260, dark: 0.9, tint: 0, charge: 0 };
 const pointer = { x: innerWidth / 2, y: innerHeight / 2 };
-let target = null, targetSince = 0, spent = null, cooldownUntil = 0, holdScrollUntil = 0;
-let scroll = { v: 0, zone: 0, zoneTime: 0, carry: 0 };
+let target = null, targetSince = 0, spent = null, cooldownUntil = 0;
 let calib = null, anchor = null, spot = null;
 let lastRipple = { t: 0, x: 0, y: 0 };
 let neon = null;
@@ -479,15 +459,15 @@ function finishAnchor() {
   done();
 }
 
-// ---------- Targets, dwell and actions ----------
+// ---------- Targets, dwell and observations ----------
 
-const TARGETS = "a[href], summary, .eyes-controls button, .hero-strike";
+const TARGETS = "a[href]";
 
 function nearestTarget(x, y) {
   const snap = SNAP_PX[mode];
   let best = null, bestD = Infinity;
   document.querySelectorAll(TARGETS).forEach((node) => {
-    if (node.closest(".eyes-choices")) return; // those need a real click
+    if (node.closest(".eyes-choices, .eyes-note, .eyes-controls")) return;
     const r = node.getBoundingClientRect();
     if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) return;
     const cx = Math.max(r.left, Math.min(x, r.right)), cy = Math.max(r.top, Math.min(y, r.bottom));
@@ -498,30 +478,70 @@ function nearestTarget(x, y) {
   return best;
 }
 
+function cleanText(value, max = 220) {
+  const text = (value || "").trim().replace(/\s+/g, " ");
+  return text.length > max ? `${text.slice(0, max - 1).trim()}…` : text;
+}
+
 function linkLabel(node) {
-  return (node.querySelector(".post-title, h3, strong")?.textContent || node.textContent).trim().replace(/\s+/g, " ").slice(0, 40);
+  return cleanText(node.querySelector(".manifest-name, .post-title, .read-title, .gem-name, h3, strong")?.textContent || node.textContent, 64);
 }
 
-// Links open in this tab. Browsers only allow a new tab when a real click or keypress asks
-// for one, and a gaze isn't either. So the eyes doze first (camera off, lights on), and when
-// Back brings you here again, the bot is waiting with one-click "welcome back".
-function openLink(node) {
-  sessionStorage.setItem("eyes-left", "1");
-  sleep(null);
-  setTimeout(() => { location.href = node.href; }, reduced ? 0 : 260);
-}
-
-function activate(node) {
-  if (node.matches(".hero-strike")) return hero()?.strike();
-  if (node.matches(".eyes-controls button, summary")) return node.click();
-  const href = node.getAttribute("href");
+function linkSummary(node) {
+  const href = node.getAttribute("href") || "";
   if (href.startsWith("#")) {
-    holdScrollUntil = performance.now() + 1500; // let the jump finish before edge scrolling resumes
-    scroll.v = 0;
-    document.querySelector(href)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-    return;
+    const section = document.querySelector(href);
+    return cleanText(section?.querySelector(".section-head p")?.textContent) || `A quick way to the ${linkLabel(node).toLowerCase()} section.`;
   }
-  openLink(node);
+  const scope = node.closest("article, .manifest-row, .post, .reading li, .gems li, .orgs li, .bench li");
+  const selectors = ".plate-summary, .manifest-summary, .post-summary, .read-by, .gem-summary, :scope > span";
+  const summary = [...(scope?.querySelectorAll(selectors) || [])]
+    .map((item) => cleanText(item.textContent)).find((text) => text && text !== linkLabel(node));
+  if (summary) return summary;
+
+  const known = {
+    "GitHub": "The code, experiments and open-source work live here.",
+    "LinkedIn": "The professional timeline, without pretending a timeline is the whole story.",
+    "X": "Short notes, work in progress and the occasional lightning strike.",
+    "Substack": "Longer notes on agents, Ruby and what happens when software starts doing the work.",
+    "Chat with Eliza": "A conversation with Eliza, an AI presence built to meet you on the other side.",
+  };
+  const label = linkLabel(node);
+  if (known[label]) return known[label];
+  try {
+    const host = new URL(node.href).hostname.replace(/^www\./, "");
+    return `${label}. A path out to ${host}, if you want to follow it.`;
+  } catch { return `${label}. There is more on the other side.`; }
+}
+
+function prefetch(node) {
+  if (!node.href || node.dataset.eyesPrefetched) return;
+  node.dataset.eyesPrefetched = "true";
+  const hint = el("link", { rel: "prefetch", href: node.href, as: "document" });
+  document.head.appendChild(hint);
+}
+
+function explain(node) {
+  if (muted) return;
+  const href = node.getAttribute("href") || "";
+  const external = !href.startsWith("#") && new URL(node.href, location.href).origin !== location.origin;
+  note.innerHTML = `
+    <p class="eyes-note-kicker">You stayed here</p>
+    <h2>${escapeHtml(linkLabel(node))}</h2>
+    <p>${escapeHtml(linkSummary(node))}</p>
+    <div><a href="${escapeHtml(node.href)}"${external ? ' target="_blank" rel="noopener"' : ""}>Open when ready</a><button type="button">Not now</button></div>`;
+  root.classList.add("eyes-explaining");
+  note.querySelector("button").addEventListener("click", hideNote, { once: true });
+}
+
+function escapeHtml(value) {
+  const span = document.createElement("span");
+  span.textContent = value;
+  return span.innerHTML;
+}
+
+function hideNote() {
+  root.classList.remove("eyes-explaining");
 }
 
 function setTarget(node) {
@@ -627,27 +647,27 @@ function tick(now) {
     if (anchor.samples.length >= 24 || now > anchor.end) finishAnchor();
   }
 
-  // 5. Browsing: light, dwell, scroll, and the hero.
+  // 5. Observing: illuminate attention. A dwell may explain, but never acts for you.
   if (state === "browsing") {
     const W = innerWidth, H = innerHeight;
     const baseR = Math.min(260, Math.max(170, W * 0.22));
     let fxp = gaze.x, fyp = gaze.y;
     const hit = gaze.valid && !away ? nearestTarget(gaze.x, gaze.y) : null;
     if (hit) { fxp += (hit.x - fxp) * 0.7; fyp += (hit.y - fyp) * 0.7; }
-    if (spent && hit?.node !== spent) spent = null; // a link opens once until you look away from it
-    setTarget(hit && hit.node !== spent && now > cooldownUntil && !scroll.zone ? hit.node : null); // the edges scroll; they never click
+    if (spent && hit?.node !== spent) spent = null;
+    setTarget(hit && hit.node !== spent && now > cooldownUntil ? hit.node : null);
 
-    // Dwell builds a charge once the gaze has settled; looking away drains it.
-    if (target && now - targetSince > SETTLE_MS) view.charge = Math.min(1, view.charge + dt / DWELL_MS[mode]);
+    // A settled gaze starts loading early. The note arrives only after a deliberate dwell.
+    if (target && now - targetSince > SETTLE_MS) {
+      prefetch(target);
+      view.charge = Math.min(1, view.charge + dt / DWELL_MS[mode]);
+    }
     if (target && view.charge >= 1) {
-      const node = target, r = node.getBoundingClientRect();
-      const tx = Math.max(r.left, Math.min(view.x, r.right)), ty = Math.max(r.top, Math.min(view.y, r.bottom));
-      strikeAt(tx, ty, Math.max(0, ty - view.r * 1.1));
-      view.tint = 0.55;
+      const node = target;
       spent = node;
       setTarget(null);
-      cooldownUntil = now + 900;
-      setTimeout(() => activate(node), reduced ? 0 : 170);
+      cooldownUntil = now + 500;
+      explain(node);
     }
 
     const ease = 1 - Math.exp(-dt / (mode === "camera" ? 90 : 40));
@@ -659,36 +679,8 @@ function tick(now) {
     view.tint += (0.06 + 0.2 * view.charge - view.tint) * (1 - Math.exp(-dt / 180));
     if (!target) view.charge = Math.max(0, view.charge - dt / 400);
 
-    // Pupils follow the gaze; when a charge starts, the bot glances back at you ("this one?").
-    if (view.charge > 0.15) lookAt(null); else lookAt(view.x, view.y);
-
-    // Scrolling: look toward an edge. Speed eases in the longer you stay, and decays when you look back.
-    const maxY = document.documentElement.scrollHeight - H;
-    const y = gaze.y;
-    const nearControls = gaze.x > W - 380 && y > H - 130; // looking at the bot or its buttons is not a request to scroll
-    const inBottom = gaze.valid && !away && !nearControls && y > H * (scroll.zone === 1 ? 0.75 : 0.82) && scrollY < maxY - 1;
-    const inTop = gaze.valid && !away && y < H * (scroll.zone === -1 ? 0.25 : 0.18) && scrollY > 0;
-    const zone = now < holdScrollUntil ? 0 : inBottom ? 1 : inTop ? -1 : 0;
-    if (zone !== scroll.zone) scroll.zoneTime = 0;
-    scroll.zone = zone;
-    if (zone) {
-      scroll.zoneTime += dt;
-      const depth = zone === 1 ? (y - H * 0.75) / (H * 0.25) : (H * 0.25 - y) / (H * 0.25);
-      const ramp = Math.min(1, scroll.zoneTime / 2400) ** 2;
-      const want = zone * SCROLL_MAX * (0.15 + 0.85 * ramp) * (0.35 + 0.65 * Math.max(0, Math.min(1, depth)));
-      scroll.v += (want - scroll.v) * (1 - Math.exp(-dt / 200));
-    } else {
-      scroll.v *= Math.pow(0.5, dt / 250);
-    }
-    if (Math.abs(scroll.v) > 2) {
-      // Browsers drop sub-pixel scrolls, so carry the remainder to the next frame.
-      scroll.carry += (scroll.v * dt) / 1000;
-      const whole = Math.trunc(scroll.carry);
-      if (whole) { window.scrollBy({ top: whole, behavior: "instant" }); scroll.carry -= whole; }
-    } else scroll.v = 0;
-    const speed = Math.abs(scroll.v) / SCROLL_MAX;
-    waveBottom.style.opacity = (zone === 1 ? 0.3 : 0) + (scroll.v > 0 ? speed * 0.7 : 0);
-    waveTop.style.opacity = (zone === -1 ? 0.3 : 0) + (scroll.v < 0 ? speed * 0.7 : 0);
+    // The bot shares attention without asking "this one?" or implying a click.
+    lookAt(view.x, view.y);
 
     // The hero answers: ripples where you look on the water, neon that buzzes under your gaze.
     const h = hero();
@@ -904,7 +896,7 @@ function sleep(line) {
   hideChoices();
   setTarget(null);
   spent = null;
-  scroll = { v: 0, zone: 0, zoneTime: 0, carry: 0 };
+  hideNote();
   waveTop.style.opacity = waveBottom.style.opacity = 0;
   if (neon) neon.style.filter = "";
   gaze.valid = false; gaze.closedSince = 0;
@@ -919,7 +911,7 @@ function sleep(line) {
 function markDozing() {
   const ready = localStorage.getItem("eyes-mode") === "camera" && loadCalibration();
   bot.classList.toggle("dozing", !!ready);
-  bot.setAttribute("aria-label", ready ? "Turn the eyes back on" : "Turn on the eyes: browse this page by looking");
+  bot.setAttribute("aria-label", ready ? "Turn the observer back on" : "Turn on the observer");
 }
 
 // Back from another tab: a sleepy peek, and a quiet reminder that one click picks up again.
@@ -947,9 +939,13 @@ controls.querySelector(".eyes-recal").addEventListener("click", async () => {
 });
 muteButton.addEventListener("click", () => {
   muted = !muted;
-  localStorage.setItem("eyes-muted", muted ? "1" : "0");
-  muteButton.textContent = muted ? "Unmute" : "Mute";
-  if (muted) clip.pause();
+  localStorage.setItem("eyes-notes-paused", muted ? "1" : "0");
+  muteButton.textContent = muted ? "Show notes" : "Pause notes";
+  if (muted) hideNote();
 });
-addEventListener("keydown", (e) => { if (e.key === "Escape" && state !== "off") sleep(LINES.off); });
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (root.classList.contains("eyes-explaining")) hideNote();
+  else if (state !== "off") sleep(LINES.off);
+});
 addEventListener("pagehide", stopCamera);

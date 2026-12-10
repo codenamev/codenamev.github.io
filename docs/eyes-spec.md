@@ -1,96 +1,66 @@
-# Turn on the eyes: draft spec
+# The observer: working spec
 
-Status: agreed in principle. Next: pick a mascot (lab/mascot.html), then a prototype that only appears at /?eyes. A party trick for now; accessibility may come later.
+Status: prototype at `/?eyes`.
 
-## What it is
+## The idea
 
-A small codenamev mascot sits in the bottom-right corner with its eyes closed. Clicking it opens its eyes, turns on webcam gaze tracking, and lets the visitor browse the whole page by looking: a pool of light follows their gaze, links open when they look at them long enough (dwell), and the page scrolls when they look toward an edge.
+A small codenamev bot sits asleep in the corner. Wake it and a pool of light follows the visitor's attention. It observes; it does not operate the page. Gaze never clicks, navigates, expands, or scrolls.
+
+Resting on a link does two quiet things:
+
+1. The browser prefetches the destination.
+2. The bot offers a short written note about what is there, in Valentino's voice.
+
+Opening the link always takes an intentional click or keyboard action.
+
+## Interaction contract
+
+- **Looking illuminates.** The light follows gaze without changing the page.
+- **Dwelling explains.** After a 300ms settle and a deliberate dwell, a note appears.
+- **Nothing fires.** No bolt strike, auto-scroll, synthetic click, or timed navigation.
+- **The visitor decides.** Every note has `Open when ready` and `Not now` actions.
+- **The observer can be quiet.** `Pause notes` keeps the light on but suppresses explanations.
+- **Pointer fallback is equivalent.** It demonstrates the same behavior without a camera.
+
+## The note
+
+The note appears near the bot rather than over the link, so it does not masquerade as page content or move the visitor's target. It contains:
+
+- `You stayed here`, a neutral account of why it appeared
+- the link's human title
+- one succinct, authored explanation
+- an explicit link and dismissal
+
+The first prototype derives explanations from the site's existing summaries. This is intentional: codenamev.com is static, external pages cannot reliably be read from the browser because of CORS, and gaze should not leak a trail of URLs to a remote summarizer. A later build step may fetch and cache missing descriptions before deployment.
+
+## Tone
+
+The bot writes; it does not play a voice. Its language should sound like the rest of the site: direct, compact, a little alive, and specific about what the thing does. Avoid sales copy, generic AI phrasing, and claims that were not authored or verified.
 
 ## Sequence
 
-1. **Asleep.** The bot sits in the corner with its eyes shut and breathes slowly. Hovering makes it stir.
-2. **Click.** A burst of sparks comes off its antenna, and it speaks while the words light up in a caption: "Want to browse with your eyes? I only look. I never record." Then the browser asks for camera permission.
-3. **Lights out.** The page goes dark again, the same dark as before the bolt strikes.
-4. **Follow the light.** A small, hot point of light traces the shape of the bolt across the screen, and the bot says "Follow the light." This is smooth-pursuit calibration and takes about 10 seconds.
-5. **Eyes open.** The point grows into a full pool of light, and the visitor can now browse by looking.
-6. **Off.** Click the bot, press Esc, or close your eyes for two seconds. The bot closes its eyes, the camera turns off immediately, and the lights come back on.
+1. **Asleep.** The bot breathes in the corner.
+2. **Wake.** It asks: “Want to see what holds your attention? I only look. I never record.”
+3. **Consent.** The visitor explicitly chooses camera or pointer.
+4. **Calibrate.** With a camera, the visitor follows the light around the bolt.
+5. **Observe.** The light follows attention. Links warm gently as a dwell develops.
+6. **Explain.** A written note appears. The page remains still.
+7. **Off.** Click the bot, use `Turn off`, press Escape, or close the eyes for two seconds. Camera tracks stop immediately.
 
-## Focal point
+## Privacy and accessibility
 
-- A soft pool of light over the dark page, about 220px across on desktop.
-- It snaps toward the nearest link or card, because webcam gaze is only accurate to about a thumb's width.
-- Gaze is smoothed with a One Euro filter so the light glides without lag or jitter.
+- MediaPipe Face Landmarker and gaze mapping run locally in the browser.
+- No frames, gaze coordinates, or attention history leave the device.
+- Only fitted calibration numbers are stored, and only for 30 minutes.
+- Camera use is preceded by an in-page choice; pointer mode needs no permission.
+- Notes use an `aria-live` region but do not steal focus.
+- Reduced motion removes decorative animation without changing the interaction.
+- The normal site loads none of this unless `?eyes` is present.
 
-## Dwell: the charge, not a spinner
+## Technical boundary
 
-Looking at a link builds charge, like static before a strike:
-
-- The pool of light tightens like an iris closing, and turns from white to bolt yellow.
-- A thin arc crackles around its rim and gets busier as the charge builds.
-- At about 0.9s a small bolt strikes the link, with a flash and a few sparks, and the link opens.
-- Looking away before then lets the charge drain off and the light relax again. Nothing is shown at partial progress except the light itself.
-
-## Scrolling
-
-Prior art:
-- Kumar and Winograd's gaze-enhanced scrolling at Stanford (UIST 2007): people read in the middle third of the screen, so "eye-in-the-middle" auto-scroll keeps their gaze there at their reading pace.
-- A Microsoft study from 2015 found the same preferred reading regions.
-- No one has solved it for noisy webcam gaze. Commercial eye control usually falls back to dwelling on a scroll button.
-
-Proposal:
-
-- **Edge zones.** Scroll zones cover the top and bottom 18% of the screen. Gaze enters a zone at the 82% line and leaves it at the 75% line, so jitter near the boundary can't flicker scrolling on and off.
-- **Speed.** Scrolling starts slowly and speeds up the longer gaze stays in a zone, with an ease-in curve up to a set maximum.
-- **Decay.** When gaze returns to the middle, the speed falls off exponentially, with a half-life of about 250ms, instead of stopping dead.
-- **Reading creep.** If gaze sweeps line by line and drifts downward, the page creeps gently, as in eye-in-the-middle.
-- **Affordance.** The edge glows faintly, like a waterline, when scrolling is available. The glow brightens as speed rises.
-- **Pauses.** No scrolling during calibration or while the bot is talking.
-
-## Mascot
-
-- A small black head with a bolt-shaped antenna, in the site's palette: bolt yellow, deep yellow, black and ash.
-- Closed eyes are two lowered lids. Open eyes glow yellow.
-- Its pupils follow where the visitor is looking (shared attention). When a dwell starts, it glances back at the visitor, as if asking "this one?"
-- Sparks come off the antenna when the eyes open and with each dwell strike.
-
-## Voice and caption
-
-- Voice is pre-recorded clips, not the browser's voice, so the bot sounds the same everywhere. The clips can be generated with a local TTS model and stored as small audio files, with word timings for the caption. Playback starts only after the click.
-- Captions are not a white comic bubble. The bot's eyes cast a cone of light onto the page, and the words light up in that cone as they're spoken, synced to the word timings.
-- A mute toggle sits on the bot.
-
-## Hero reactions
-
-| Gaze | Response |
-| --- | --- |
-| Looking at the water | It ripples where you look, with a wake that trails your gaze |
-| Dwelling on the bolt | It strikes again |
-| Looking at the sky | Glints appear near your gaze |
-| Looking at "Stoll" | The neon buzzes brighter |
-| Looking away from the screen | The light dims and the bot's eyes half close, waiting |
-
-## Technology
-
-- **Tracking.** MediaPipe Face Landmarker (tasks-vision, Apache 2.0) provides the iris landmarks, head pose and eye-closure blendshapes.
-- **Gaze mapping.** A ridge regression maps those features to screen coordinates, fitted from the calibration samples.
-- **Loading.** Everything is fetched only on the first click and self-hosted under /assets/eyes/, about 4–6 MB. The normal page stays exactly as it is.
-- **Privacy.** All processing happens in the browser, and no frames or coordinates ever leave the device.
-- **Fallback.** With no camera, a denied permission or an error, the bot's eyes follow the pointer instead, and it says why.
-- **Mobile.** Try the front camera first, then decide whether to keep it.
-- **Reduced motion.** Under prefers-reduced-motion, no sparks or strikes. The light still follows gaze, and dwell completes with a simple brightening.
-
-## Decisions since the first draft
-
-- **Voice:** Kokoro `am_michael`, as pre-recorded clips. The lines are in `src/eyes-lines.json`, and `tools/voice.py` rebuilds them; a ` | ` in a line adds a pause.
-- **Asking for the camera:** ask before the browser does. The bot offers "Use my camera" and "Use my pointer instead", and the browser prompt only appears after the first is clicked.
-  - **While the browser asks,** the page dims and the light shines where the prompt appears: top left in Chrome, Edge and Firefox, top center in Safari, mid-screen on phones. The bot looks there and says "Choose Allow."
-  - **If the prompt is dismissed,** the choices come back.
-  - **If the camera is blocked,** the bot explains how to allow it from the address bar, and offers "I allowed it, try again" or the pointer.
-- **Links:** charging only starts after the gaze has settled for 300ms, then takes 1.5s with the camera (1.6s with the pointer). Links open in a new tab and the eyes doze: camera off, lights on.
-  - **If the browser blocks the new tab** (no click asked for it), the bot offers the link as a button to click.
-- **Edges:** they only scroll and never click. A link in the edge zone scrolls toward the middle, and the dwell starts once it gets there.
-- **Coming back:**
-  - **Remembering:** the calibration's fitted numbers, never video, are kept on the device for 30 minutes.
-  - **Dozing:** while a calibration is fresh, the dozing bot's antenna glows and pulses to say it's ready.
-  - **Returning to the tab:** the bot peeks with sleepy eyes and silently shows "Click me to pick up where you left off."
-  - **One click:** no prompt and no "follow the light". The bot says "Welcome back. Look at me." The light rests on the bot, and that glance corrects any drift in the calibration.
+- **Tracking:** self-hosted MediaPipe Face Landmarker.
+- **Mapping:** ridge regression from facial features to viewport coordinates.
+- **Prefetch:** a document prefetch hint is inserted after gaze settles.
+- **Summary:** existing authored page copy, selected from the link's nearest content record.
+- **Navigation:** ordinary anchors only. Gaze is never converted into activation.

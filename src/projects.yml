@@ -16,6 +16,7 @@ site:
   # Profiles that are you. Rendered as rel="me" links and schema.org sameAs.
   same_as:
     - "https://github.com/codenamev"
+    - "https://www.linkedin.com/in/valentinostoll/"
     - "https://x.com/thecodenamev"
     - "https://substack.com/@codenamev"
     - "https://nowreading.dev/codenamev"
@@ -30,6 +31,7 @@ person:
     on their own and write down what they did.
   links:
     - { label: GitHub, url: "https://github.com/codenamev" }
+    - { label: LinkedIn, url: "https://www.linkedin.com/in/valentinostoll/" }
     - { label: X, url: "https://x.com/thecodenamev" }
     - { label: Substack, url: "https://substack.com/@codenamev" }
     - { label: Chat with Eliza, url: "https://chat.codenamev.com" }
