@@ -56,7 +56,7 @@ function el(tag, attrs = {}, html = "") {
 const bot = el("button", { class: "eyes-bot", type: "button", "aria-label": "Turn on the observer" }, BOT_SVG);
 const controls = el("div", { class: "eyes-controls" }, `
   <button type="button" class="eyes-recal">Recalibrate</button>
-  <button type="button" class="eyes-mute">Pause notes</button>
+  <button type="button" class="eyes-mute">Mute</button>
   <button type="button" class="eyes-off">Turn off</button>`);
 const light = el("div", { class: "eyes-light", "aria-hidden": "true" });
 const fx = el("canvas", { class: "eyes-fx", "aria-hidden": "true" });
@@ -74,23 +74,17 @@ video.muted = true;
 document.body.append(light, fx, waveTop, waveBottom, cone, caption, choices, note, controls, bot, video);
 const pupil = bot.querySelector(".pupil");
 
-// ---------- Written voice: words arrive with a conversational beat, never audio ----------
+// ---------- Voice-over: pre-recorded locally, captions always remain available ----------
 
-const WRITTEN = {
-  hello: "Want to see what holds your attention? I only look. I never record.",
-  askCamera: "Your browser is asking to use your camera. Choose Allow.",
-  blocked: "Your camera is blocked here. Allow it from the address bar, then try again.",
-  follow: "Follow the light.", retry: "Let's try that once more. Follow the light.",
-  ready: "Got it. Look around. Stay on a link and I'll tell you what's there.",
-  noCamera: "No camera? No problem. I'll follow your pointer instead.",
-  broken: "My eyes don't work here. I'll follow your pointer instead.",
-  readyPointer: "Point around. Stay on a link and I'll tell you what's there.",
-  welcomeBack: "Welcome back. Look at me.", off: "Lights back on.", goodnight: "Goodnight.",
-};
-let muted = localStorage.getItem("eyes-notes-paused") === "1";
+const VOICE = "/assets/eyes/voice/";
+let voice = null;
+const voiceReady = fetch(VOICE + "voice.json").then((r) => r.json()).then((v) => { voice = v; }).catch(() => null);
+const clip = new Audio();
+clip.preload = "auto";
+let audioMuted = localStorage.getItem("eyes-muted") === "1";
 let speechToken = 0;
 const muteButton = controls.querySelector(".eyes-mute");
-muteButton.textContent = muted ? "Show notes" : "Pause notes";
+muteButton.textContent = audioMuted ? "Unmute" : "Mute";
 
 function placeCone() {
   const c = caption.getBoundingClientRect(), b = bot.getBoundingClientRect();
@@ -103,24 +97,32 @@ function placeCone() {
   g.setAttribute("r", Math.hypot(apex[0] - L, apex[1] - T));
 }
 
-function say(key) {
+async function say(key) {
   const token = ++speechToken;
-  const text = WRITTEN[key];
-  if (!text) return Promise.resolve();
-  const words = text.split(" ").map((word, i) => ({ text: word, start: i * 0.11 }));
-  const duration = words.length * 0.11 + 0.5;
+  if (!voice) await voiceReady;
+  if (token !== speechToken) return;
+  const line = voice?.lines?.[key];
+  clip.pause();
+  if (!line) return Promise.resolve();
+  const words = line.words.length ? line.words : line.text.split(" ").map((text, i) => ({ text, start: i * 0.3 }));
+  const duration = line.duration || words.length * 0.3 + 0.3;
   caption.innerHTML = words.map((w) => `<span>${w.text}</span>`).join(" ");
   const spans = [...caption.children];
   root.classList.add("eyes-speaking");
   bot.classList.add("talking");
   placeCone();
 
-  // Written voice only. Timing keeps the line conversational without playing audio.
+  let audible = !audioMuted;
+  if (audible) {
+    clip.src = VOICE + line.src;
+    clip.currentTime = 0;
+    clip.play().catch(() => { audible = false; });
+  }
   const began = performance.now();
   return new Promise((resolve) => {
     const step = () => {
       if (token !== speechToken) return resolve();
-      const t = (performance.now() - began) / 1000;
+      const t = audible && !clip.paused ? clip.currentTime : (performance.now() - began) / 1000;
       spans.forEach((s, i) => s.classList.toggle("on", words[i].start <= t + 0.05));
       if (t < duration && (performance.now() - began) / 1000 < duration + 2) return requestAnimationFrame(step);
       spans.forEach((s) => s.classList.add("on"));
@@ -540,7 +542,6 @@ function prefetch(node) {
 }
 
 function explain(node) {
-  if (muted) return;
   const href = node.getAttribute("href") || "";
   const external = !href.startsWith("#") && new URL(node.href, location.href).origin !== location.origin;
   note.innerHTML = `
@@ -988,10 +989,10 @@ controls.querySelector(".eyes-recal").addEventListener("click", async () => {
   catch { sleep(LINES.broken); }
 });
 muteButton.addEventListener("click", () => {
-  muted = !muted;
-  localStorage.setItem("eyes-notes-paused", muted ? "1" : "0");
-  muteButton.textContent = muted ? "Show notes" : "Pause notes";
-  if (muted) hideNote();
+  audioMuted = !audioMuted;
+  localStorage.setItem("eyes-muted", audioMuted ? "1" : "0");
+  muteButton.textContent = audioMuted ? "Unmute" : "Mute";
+  if (audioMuted) clip.pause();
 });
 addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;

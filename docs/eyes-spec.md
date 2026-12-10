@@ -19,7 +19,7 @@ Opening the link always takes an intentional click or keyboard action.
 - **Dwelling explains.** After a 300ms settle and a deliberate dwell, a note appears.
 - **Nothing fires.** No bolt strike, auto-scroll, synthetic click, or timed navigation.
 - **The visitor decides.** Every note has `Open when ready` and `Not now` actions.
-- **The observer can be quiet.** `Pause notes` keeps the light on but suppresses explanations.
+- **The voice-over can be quiet.** `Mute` silences the bot while captions and written explanations remain available.
 - **Pointer fallback is equivalent.** It demonstrates the same behavior without a camera.
 
 ## The note
@@ -35,7 +35,7 @@ The first prototype derives explanations from the site's existing summaries. Thi
 
 ## Tone
 
-The bot writes; it does not play a voice. Its language should sound like the rest of the site: direct, compact, a little alive, and specific about what the thing does. Avoid sales copy, generic AI phrasing, and claims that were not authored or verified.
+Link explanations use Valentino's writing voice: direct, compact, a little alive, and specific about what the thing does. The bot retains its pre-recorded voice-over for onboarding and status, with synchronized captions and a persistent mute control. Avoid sales copy, generic AI phrasing, and claims that were not authored or verified.
 
 ## Sequence
 

@@ -2,9 +2,9 @@
   "voice": "am_michael",
   "lines": {
     "hello": {
-      "text": "Want to browse with your eyes? I only look. I never record.",
+      "text": "Want to see what holds your attention? I only look. I never record.",
       "src": "hello.mp3",
-      "duration": 5.775,
+      "duration": 6.15,
       "words": [
         {
           "text": "Want",
@@ -15,44 +15,48 @@
           "start": 0.588
         },
         {
-          "text": "browse",
-          "start": 0.713
+          "text": "see",
+          "start": 0.688
         },
         {
-          "text": "with",
-          "start": 1.2
+          "text": "what",
+          "start": 1.087
+        },
+        {
+          "text": "holds",
+          "start": 1.275
         },
         {
           "text": "your",
-          "start": 1.375
+          "start": 1.6
         },
         {
-          "text": "eyes?",
-          "start": 1.562
+          "text": "attention?",
+          "start": 1.75
         },
         {
           "text": "I",
-          "start": 3.25
+          "start": 3.625
         },
         {
           "text": "only",
-          "start": 3.4
+          "start": 3.775
         },
         {
           "text": "look.",
-          "start": 3.713
+          "start": 4.088
         },
         {
           "text": "I",
-          "start": 4.1
+          "start": 4.475
         },
         {
           "text": "never",
-          "start": 4.25
+          "start": 4.625
         },
         {
           "text": "record.",
-          "start": 4.525
+          "start": 4.9
         }
       ]
     },
@@ -245,9 +249,9 @@
       ]
     },
     "ready": {
-      "text": "Got it. Look at anything to light it up. Hold your gaze to open it.",
+      "text": "Got it. Look around. Stay on a link and I'll tell you what's there.",
       "src": "ready.mp3",
-      "duration": 6.225,
+      "duration": 6.05,
       "words": [
         {
           "text": "Got",
@@ -262,52 +266,48 @@
           "start": 2.125
         },
         {
-          "text": "at",
-          "start": 2.325
+          "text": "around.",
+          "start": 2.3
         },
         {
-          "text": "anything",
-          "start": 2.487
+          "text": "Stay",
+          "start": 3.275
         },
         {
-          "text": "to",
-          "start": 3.025
+          "text": "on",
+          "start": 3.587
         },
         {
-          "text": "light",
-          "start": 3.15
+          "text": "a",
+          "start": 3.713
         },
         {
-          "text": "it",
-          "start": 3.388
+          "text": "link",
+          "start": 3.812
         },
         {
-          "text": "up.",
-          "start": 3.475
+          "text": "and",
+          "start": 4.112
         },
         {
-          "text": "Hold",
-          "start": 4.062
+          "text": "I'll",
+          "start": 4.213
         },
         {
-          "text": "your",
-          "start": 4.375
+          "text": "tell",
+          "start": 4.388
         },
         {
-          "text": "gaze",
-          "start": 4.525
+          "text": "you",
+          "start": 4.65
         },
         {
-          "text": "to",
-          "start": 4.925
+          "text": "what's",
+          "start": 4.8
         },
         {
-          "text": "open",
-          "start": 5.062
-        },
-        {
-          "text": "it.",
-          "start": 5.475
+          "text": "there.",
+          "start": 5.075
         }
       ]
     },
@@ -402,57 +402,57 @@
       ]
     },
     "readyPointer": {
-      "text": "Point at anything to light it up. Hold still to open it.",
+      "text": "Point around. Stay on a link and I'll tell you what's there.",
       "src": "readyPointer.mp3",
-      "duration": 4.35,
+      "duration": 4.375,
       "words": [
         {
           "text": "Point",
-          "start": 0.375
+          "start": 0.35
         },
         {
-          "text": "at",
-          "start": 0.65
+          "text": "around.",
+          "start": 0.6
         },
         {
-          "text": "anything",
-          "start": 0.787
+          "text": "Stay",
+          "start": 1.6
         },
         {
-          "text": "to",
-          "start": 1.325
+          "text": "on",
+          "start": 1.913
         },
         {
-          "text": "light",
-          "start": 1.45
+          "text": "a",
+          "start": 2.038
         },
         {
-          "text": "it",
-          "start": 1.688
+          "text": "link",
+          "start": 2.138
         },
         {
-          "text": "up.",
-          "start": 1.775
+          "text": "and",
+          "start": 2.438
         },
         {
-          "text": "Hold",
-          "start": 2.362
+          "text": "I'll",
+          "start": 2.538
         },
         {
-          "text": "still",
-          "start": 2.688
+          "text": "tell",
+          "start": 2.712
         },
         {
-          "text": "to",
-          "start": 3.05
+          "text": "you",
+          "start": 2.975
         },
         {
-          "text": "open",
-          "start": 3.188
+          "text": "what's",
+          "start": 3.125
         },
         {
-          "text": "it.",
-          "start": 3.6
+          "text": "there.",
+          "start": 3.4
         }
       ]
     },
