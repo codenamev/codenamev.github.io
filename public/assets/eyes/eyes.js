@@ -32,16 +32,17 @@ const BOT_SVG = `
       <polygon class="glow-off" points="${BOLT}" fill="#5a5a52"/>
       <g class="glow-on" filter="url(#eb-glow)"><polygon points="${BOLT}" fill="#ffe11a"/><polygon points="110,258 95,285 75,600 165,240" fill="#f2c200"/></g>
     </g>
-    <circle cx="100" cy="114" r="68" fill="url(#eb-head)" stroke="#3a3a3a" stroke-width="1.5"/>
-    <rect x="48" y="77" width="104" height="66" rx="28" fill="#000" stroke="#1f1f1f" stroke-width="2"/>
-    <path class="lid" d="M66 108 Q78 116 90 108 M110 108 Q122 116 134 108" fill="none" stroke="#6a6a64" stroke-width="3" stroke-linecap="round"/>
-    <g class="eye" filter="url(#eb-glow)">
-      <rect x="65" y="93" width="26" height="30" rx="12" fill="#ffe11a"/>
-      <rect x="109" y="93" width="26" height="30" rx="12" fill="#ffe11a"/>
+    <g transform="translate(10 20) scale(1.5)">
+      <path d="M38 34q-12 6-14 32 0 30 36 34 36-4 36-34-2-26-14-32-12-4-22 8-10-12-22-8z" fill="url(#eb-head)" stroke="#3a3a3a" stroke-width="1.2"/>
     </g>
-    <g class="eye"><g class="pupil"><circle cx="78" cy="108" r="6" fill="#000"/><circle cx="122" cy="108" r="6" fill="#000"/></g></g>
-    <ellipse class="glow-off" cx="100" cy="133" rx="3.5" ry="3" fill="none" stroke="#4a4a44" stroke-width="2"/>
-    <ellipse class="glow-on mouth" filter="url(#eb-glow)" cx="100" cy="133" rx="5" ry="6" fill="#000" stroke="#ffe11a" stroke-width="2.2"/>
+    <path class="lid" d="M68 107 Q80 115 92 107 M108 107 Q120 115 132 107" fill="none" stroke="#6a6a64" stroke-width="3" stroke-linecap="round"/>
+    <g class="eye" filter="url(#eb-glow)">
+      <circle cx="80.5" cy="107" r="13.5" fill="#ffe11a"/>
+      <circle cx="119.5" cy="107" r="13.5" fill="#ffe11a"/>
+    </g>
+    <g class="eye"><g class="pupil"><circle cx="80.5" cy="107" r="5" fill="#000"/><circle cx="119.5" cy="107" r="5" fill="#000"/></g></g>
+    <path class="glow-off" d="M96 126l4 9 4-9z" fill="#55554f"/>
+    <path class="glow-on mouth" filter="url(#eb-glow)" d="M96 126l4 9 4-9z" fill="#ffe11a"/>
   </g>
 </svg>`;
 
@@ -354,7 +355,7 @@ function medianWindow(size, next) {
 // ---------- Remembering a calibration ----------
 // Only the fitted numbers are kept, on this device, for half an hour. Never video or gaze.
 
-const CAL_KEY = "eyes-calibration";
+const CAL_KEY = "eyes-calibration-v2";
 const CAL_TTL = 30 * 60 * 1000;
 
 function saveCalibration() {
