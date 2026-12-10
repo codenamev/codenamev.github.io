@@ -60,7 +60,9 @@ The bot writes; it does not play a voice. Its language should sound like the res
 ## Technical boundary
 
 - **Tracking:** self-hosted MediaPipe Face Landmarker.
-- **Mapping:** ridge regression from facial features to viewport coordinates.
+- **Mapping:** ridge regression from facial features to viewport coordinates, trained only while calibration points are stationary so eye lag does not pollute the fit.
+- **Stability:** a short median window removes single-frame landmark jumps, then an adaptive filter smooths resting gaze.
+- **Targeting:** links use a generous attention radius and brief loss-of-target grace period; the observer does not claim pixel precision from a webcam.
 - **Prefetch:** a document prefetch hint is inserted after gaze settles.
 - **Summary:** existing authored page copy, selected from the link's nearest content record.
 - **Navigation:** ordinary anchors only. Gaze is never converted into activation.

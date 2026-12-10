@@ -12,7 +12,11 @@ const LINES = Object.fromEntries(["hello", "askCamera", "blocked", "follow", "re
 const DWELL_MS = { camera: 1100, pointer: 900 }; // after the gaze settles
 const SETTLE_MS = 300;
 const CORNER_MS = 600; // calibration: how long the light rests at each corner of the bolt
-const SNAP_PX = { camera: 80, pointer: 14 };
+// Webcam gaze is approximate. A generous capture radius and hysteresis make attention
+// feel intentional without pretending the estimate is pixel-accurate.
+const SNAP_PX = { camera: 145, pointer: 24 };
+const TARGET_ACQUIRE_MS = { camera: 180, pointer: 80 };
+const TARGET_GRACE_MS = { camera: 380, pointer: 140 };
 
 // ---------- The bot ----------
 
@@ -335,6 +339,18 @@ function oneEuro(minCutoff, beta) {
   };
 }
 
+// Iris landmarks occasionally jump for a frame. Remove those outliers before asking the
+// adaptive filter to follow the signal; five frames is enough without adding visible lag.
+function medianWindow(size, next) {
+  const values = [];
+  return (value, t) => {
+    values.push(value);
+    if (values.length > size) values.shift();
+    const sorted = [...values].sort((a, b) => a - b);
+    return next(sorted[sorted.length >> 1], t);
+  };
+}
+
 // ---------- Remembering a calibration ----------
 // Only the fitted numbers are kept, on this device, for half an hour. Never video or gaze.
 
@@ -364,7 +380,8 @@ let filterX, filterY;
 const gaze = { x: innerWidth / 2, y: innerHeight / 2, valid: false, lastSeen: 0, closedSince: 0, blinkUntil: 0 };
 const view = { x: innerWidth / 2, y: innerHeight / 2, r: 260, dark: 0.9, tint: 0, charge: 0 };
 const pointer = { x: innerWidth / 2, y: innerHeight / 2 };
-let target = null, targetSince = 0, spent = null, cooldownUntil = 0;
+let target = null, targetSince = 0, targetLostSince = 0;
+let candidate = null, candidateSince = 0, spent = null, cooldownUntil = 0;
 let calib = null, anchor = null, spot = null;
 let lastRipple = { t: 0, x: 0, y: 0 };
 let neon = null;
@@ -374,8 +391,8 @@ addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.cl
 
 function resetFilters() {
   const camera = mode === "camera";
-  filterX = oneEuro(camera ? 0.45 : 3, camera ? 0.004 : 0.02);
-  filterY = oneEuro(camera ? 0.45 : 3, camera ? 0.004 : 0.02);
+  filterX = medianWindow(camera ? 5 : 1, oneEuro(camera ? 0.28 : 3, camera ? 0.0018 : 0.02));
+  filterY = medianWindow(camera ? 5 : 1, oneEuro(camera ? 0.28 : 3, camera ? 0.0018 : 0.02));
 }
 
 // ---------- Calibration: follow the light along the bolt ----------
@@ -549,8 +566,35 @@ function setTarget(node) {
   target?.classList.remove("eyes-target");
   target = node;
   targetSince = performance.now();
+  targetLostSince = 0;
+  candidate = null;
   target?.classList.add("eyes-target");
   view.charge = 0;
+}
+
+function trackTarget(node, now) {
+  if (node === target) {
+    targetLostSince = 0;
+    candidate = null;
+    return !!target;
+  }
+  if (!node) {
+    candidate = null;
+    if (!target) return false;
+    targetLostSince ||= now;
+    if (now - targetLostSince < TARGET_GRACE_MS[mode]) return true;
+    setTarget(null);
+    return false;
+  }
+  targetLostSince = 0;
+  if (candidate !== node) {
+    candidate = node;
+    candidateSince = now;
+    return false;
+  }
+  if (now - candidateSince < TARGET_ACQUIRE_MS[mode]) return false;
+  setTarget(node);
+  return true;
 }
 
 // ---------- Choices, under the caption ----------
@@ -602,8 +646,13 @@ function tick(now) {
       else gaze.closedSince = 0;
       if (face.blink > 0.3) gaze.blinkUntil = now + 220; // closing eyes reads as looking down: hold still
       const steady = now > gaze.blinkUntil;
-      if (calib && now > calib.begin && steady) {
-        const [tx, ty] = pathAt(calib.path, now - calib.begin - 120); // the eyes trail the light slightly
+      const calibrationTime = calib ? now - calib.begin : -1;
+      // Moving targets create a predictable eye lag. Fit only from the stationary rests at
+      // the bolt's corners, after the visitor has had a moment to settle on each point.
+      const calibrationLeg = calib?.path.legs.find((leg) => calibrationTime < leg.start + leg.dur);
+      const holdTime = calibrationLeg ? calibrationTime - calibrationLeg.start : -1;
+      if (calib && steady && holdTime > 160 && holdTime < CORNER_MS) {
+        const [tx, ty] = calibrationLeg.a;
         calib.samples.push({ f: face.f, x: tx, y: ty });
       }
       if (model && steady) {
@@ -650,15 +699,15 @@ function tick(now) {
   // 5. Observing: illuminate attention. A dwell may explain, but never acts for you.
   if (state === "browsing") {
     const W = innerWidth, H = innerHeight;
-    const baseR = Math.min(260, Math.max(170, W * 0.22));
+    const baseR = Math.min(410, Math.max(260, W * 0.3));
     let fxp = gaze.x, fyp = gaze.y;
     const hit = gaze.valid && !away ? nearestTarget(gaze.x, gaze.y) : null;
     if (hit) { fxp += (hit.x - fxp) * 0.7; fyp += (hit.y - fyp) * 0.7; }
     if (spent && hit?.node !== spent) spent = null;
-    setTarget(hit && hit.node !== spent && now > cooldownUntil ? hit.node : null);
+    const attended = trackTarget(hit && hit.node !== spent && now > cooldownUntil ? hit.node : null, now);
 
     // A settled gaze starts loading early. The note arrives only after a deliberate dwell.
-    if (target && now - targetSince > SETTLE_MS) {
+    if (target && attended && now - targetSince > SETTLE_MS) {
       prefetch(target);
       view.charge = Math.min(1, view.charge + dt / DWELL_MS[mode]);
     }
@@ -673,9 +722,9 @@ function tick(now) {
     const ease = 1 - Math.exp(-dt / (mode === "camera" ? 90 : 40));
     view.x += (fxp - view.x) * ease;
     view.y += (fyp - view.y) * ease;
-    const wantR = away ? baseR * 0.7 : baseR * (1 - 0.38 * view.charge);
+    const wantR = away ? baseR * 0.78 : baseR * (1 - 0.18 * view.charge);
     view.r += (wantR - view.r) * (1 - Math.exp(-dt / 120));
-    view.dark += ((away ? 0.96 : 0.9) - view.dark) * (1 - Math.exp(-dt / 300));
+    view.dark += ((away ? 0.92 : 0.82) - view.dark) * (1 - Math.exp(-dt / 300));
     view.tint += (0.06 + 0.2 * view.charge - view.tint) * (1 - Math.exp(-dt / 180));
     if (!target) view.charge = Math.max(0, view.charge - dt / 400);
 
