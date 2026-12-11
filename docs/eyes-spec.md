@@ -4,7 +4,7 @@ Status: prototype at `/?eyes`.
 
 ## The idea
 
-A small codenamev bot sits asleep in the corner. Wake it and a pool of light follows the visitor's attention. It observes; it does not operate the page. Gaze never clicks, navigates, expands, or scrolls.
+A small Minerva owl sits asleep in the corner. Wake it and a pool of light follows the pointer. Its open eyes enable link prefetching, concise summaries and voice-over; it does not operate the page.
 
 Resting on a link does two quiet things:
 
@@ -15,12 +15,13 @@ Opening the link always takes an intentional click or keyboard action.
 
 ## Interaction contract
 
-- **Looking illuminates.** The light follows gaze without changing the page.
+- **Pointing illuminates.** The light follows the cursor without changing the page.
 - **Dwelling explains.** After a 300ms settle and a deliberate dwell, a note appears.
 - **Nothing fires.** No bolt strike, auto-scroll, synthetic click, or timed navigation.
 - **The visitor decides.** Every note has `Open when ready` and `Not now` actions.
 - **The voice-over can be quiet.** `Mute` silences the bot while captions and written explanations remain available.
-- **Pointer fallback is equivalent.** It demonstrates the same behavior without a camera.
+- **Every page link participates.** Navigation, profiles, ventures, projects, articles and footer links all prefetch and explain under the same dwell contract.
+- **Thumbnails are selective.** Only Product and Writing rows show images, aligned in a rail directly to the left of that row.
 
 ## The note
 
@@ -31,7 +32,7 @@ The note appears near the bot rather than over the link, so it does not masquera
 - one succinct, authored explanation
 - an explicit link and dismissal
 
-The first prototype derives explanations from the site's existing summaries. This is intentional: codenamev.com is static, external pages cannot reliably be read from the browser because of CORS, and gaze should not leak a trail of URLs to a remote summarizer. A later build step may fetch and cache missing descriptions before deployment.
+The prototype derives explanations from the site's authored summaries and build-cached destination metadata. This is intentional: codenamev.com is static, so URLs are prepared during the GitHub Pages build rather than sending a visitor's hover trail to a remote service.
 
 ## Tone
 
@@ -40,31 +41,25 @@ Link explanations use Valentino's writing voice: direct, compact, a little alive
 ## Sequence
 
 1. **Asleep.** The bot breathes in the corner.
-2. **Wake.** It asks: “Want to see what holds your attention? I only look. I never record.”
-3. **Consent.** The visitor explicitly chooses camera or pointer.
-4. **Calibrate.** With a camera, the visitor follows the light around the bolt.
-5. **Observe.** The light follows attention. Links warm gently as a dwell develops.
-6. **Explain.** A written note appears, its words lighting as the bot dictates the summary. The page remains still.
-7. **Off.** Click the bot, use `Turn off`, press Escape, or close the eyes for two seconds. Camera tracks stop immediately.
+2. **Wake.** The owl opens its eyes and the observer turns on. No permission or calibration is needed.
+3. **Observe.** The light follows the pointer. Links warm gently as a dwell develops.
+4. **Explain.** A written note appears, its words lighting as the bot dictates the summary. The page remains still.
+5. **Off.** Click the owl, use `Turn off`, or press Escape. The page returns to normal without a sign-off.
 
 ## Privacy and accessibility
 
-- MediaPipe Face Landmarker and gaze mapping run locally in the browser.
-- No frames, gaze coordinates, or attention history leave the device.
-- Only fitted calibration numbers are stored, and only for 30 minutes.
-- Camera use is preceded by an in-page choice; pointer mode needs no permission.
+- There is no camera access, eye tracking or calibration.
+- Pointer coordinates and attention history never leave the page.
 - Notes use an `aria-live` region but do not steal focus.
 - Reduced motion removes decorative animation without changing the interaction.
 - The normal site loads none of this unless `?eyes` is present.
 
 ## Technical boundary
 
-- **Tracking:** self-hosted MediaPipe Face Landmarker.
-- **Mapping:** ridge regression from facial features to viewport coordinates along the guided calibration path.
-- **Stability:** an adaptive One Euro filter smooths resting gaze while remaining responsive to larger movements.
-- **Targeting:** links use a generous attention radius and brief loss-of-target grace period; the observer does not claim pixel precision from a webcam.
-- **Prefetch:** a document prefetch hint is inserted after gaze settles.
+- **Tracking:** pointer movement only, smoothed for the illumination effect.
+- **Targeting:** every ordinary anchor is eligible; observer controls and note actions are excluded to prevent self-triggering.
+- **Prefetch:** a document prefetch hint is inserted after the pointer settles.
 - **Summary:** existing authored page copy, selected from the link's nearest content record.
 - **Summary narration:** device speech synthesis reads dynamic descriptions while the same words are highlighted; mute stops narration without hiding the text.
-- **Previews:** product screenshots and article primary images are discovered during the build, cached locally, and revealed on hover, focus or gaze.
-- **Navigation:** ordinary anchors only. Gaze is never converted into activation.
+- **Previews:** product screenshots and article primary images are discovered during the build, cached locally, and revealed beside their own row on hover, focus or observer dwell.
+- **Navigation:** the observer never converts dwell into activation.

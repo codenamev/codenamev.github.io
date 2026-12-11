@@ -55,7 +55,6 @@ function el(tag, attrs = {}, html = "") {
 
 const bot = el("button", { class: "eyes-bot", type: "button", "aria-label": "Turn on the observer" }, BOT_SVG);
 const controls = el("div", { class: "eyes-controls" }, `
-  <button type="button" class="eyes-recal">Recalibrate</button>
   <button type="button" class="eyes-mute">Mute</button>
   <button type="button" class="eyes-off">Turn off</button>`);
 const light = el("div", { class: "eyes-light", "aria-hidden": "true" });
@@ -797,17 +796,7 @@ async function wake() {
   burst(...antennaTip(), 42);
   scheduleBlink();
   run();
-
-  // Calibrated recently, with the camera allowed: skip straight to "welcome back".
-  const saved = localStorage.getItem("eyes-mode") === "camera" ? loadCalibration() : null;
-  if (saved) return resume(saved);
-
-  const hello = say(LINES.hello);
-  if (!navigator.mediaDevices?.getUserMedia) { await hello; return usePointer(LINES.noCamera); }
-  const permission = await cameraPermission();
-  if (state === "off") return;
-  if (permission === "denied") { await hello; return cameraBlocked(); }
-  return askHowToLook(permission !== "granted"); // always ask: clicking the bot is not consent to the camera
+  return usePointer(LINES.readyPointer);
 }
 
 // Ask before the browser does, the way video-call sites prime the camera prompt.
@@ -939,9 +928,8 @@ function sleep(line) {
 }
 
 function markDozing() {
-  const ready = localStorage.getItem("eyes-mode") === "camera" && loadCalibration();
-  bot.classList.toggle("dozing", !!ready);
-  bot.setAttribute("aria-label", ready ? "Turn the observer back on" : "Turn on the observer");
+  bot.classList.remove("dozing", "peek");
+  bot.setAttribute("aria-label", "Turn on the observer");
 }
 
 // Back from another tab: a sleepy peek, and a quiet reminder that one click picks up again.
@@ -951,22 +939,9 @@ function nudge() {
   setTimeout(() => bot.classList.remove("peek"), 2400);
   showCaption(LINES.peek, 4200);
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) nudge(); });
-addEventListener("pageshow", () => {
-  if (!sessionStorage.getItem("eyes-left")) return;
-  sessionStorage.removeItem("eyes-left");
-  markDozing();
-  setTimeout(nudge, 600);
-});
-
 markDozing();
 bot.addEventListener("click", () => (state === "off" ? wake() : sleep(null)));
 controls.querySelector(".eyes-off").addEventListener("click", () => sleep(null));
-controls.querySelector(".eyes-recal").addEventListener("click", async () => {
-  if (state !== "browsing" || mode !== "camera") return;
-  try { await enterCalibration(LINES.follow); if (state !== "off") { state = "browsing"; say(LINES.ready); } }
-  catch { sleep(LINES.broken); }
-});
 muteButton.addEventListener("click", () => {
   audioMuted = !audioMuted;
   localStorage.setItem("eyes-muted", audioMuted ? "1" : "0");
