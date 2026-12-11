@@ -52,6 +52,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Cinzel:wght@600&display=swap">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/eyes/eyes.css">
   <script>
     // Dark until the strike. If strike.js never runs, turn the lights on anyway.
     document.documentElement.classList.add("js");
@@ -256,18 +257,6 @@
   </footer>
 
   <script src="/assets/strike.js" defer></script>
-  <script>
-    // Turn on the eyes: a prototype that only appears at /?eyes for now.
-    if (/[?&]eyes\b/.test(location.search)) {
-      var eyesCss = document.createElement("link");
-      eyesCss.rel = "stylesheet";
-      eyesCss.href = "/assets/eyes/eyes.css";
-      document.head.appendChild(eyesCss);
-      var eyesJs = document.createElement("script");
-      eyesJs.type = "module";
-      eyesJs.src = "/assets/eyes/eyes.js";
-      document.body.appendChild(eyesJs);
-    }
-  </script>
+  <script type="module" src="/assets/eyes/eyes.js"></script>
 </body>
 </html>

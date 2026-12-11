@@ -1,6 +1,6 @@
 # The observer: working spec
 
-Status: prototype at `/?eyes`.
+Status: prototype enabled on the main page.
 
 ## The idea
 
@@ -52,7 +52,7 @@ Link explanations use Valentino's writing voice: direct, compact, a little alive
 - Pointer coordinates and attention history never leave the page.
 - Notes use an `aria-live` region but do not steal focus.
 - Reduced motion removes decorative animation without changing the interaction.
-- The normal site loads none of this unless `?eyes` is present.
+- The owl is part of the main page; summaries and narration remain off until the visitor wakes it.
 
 ## Technical boundary
 
