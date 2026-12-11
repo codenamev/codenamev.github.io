@@ -7,7 +7,7 @@ const root = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hero = () => window.codenamevHero;
 
-const LINES = Object.fromEntries(["hello", "askCamera", "blocked", "follow", "retry", "ready", "noCamera", "broken", "readyPointer", "welcomeBack", "off", "goodnight", "peek"].map((k) => [k, k]));
+const LINES = Object.fromEntries(["hello", "askCamera", "blocked", "follow", "retry", "ready", "noCamera", "broken", "readyPointer", "welcomeBack", "goodnight", "peek"].map((k) => [k, k]));
 
 const DWELL_MS = { camera: 1100, pointer: 900 }; // after the gaze settles
 const SETTLE_MS = 300;
@@ -342,22 +342,10 @@ function oneEuro(minCutoff, beta) {
   };
 }
 
-// Iris landmarks occasionally jump for a frame. Remove those outliers before asking the
-// adaptive filter to follow the signal; five frames is enough without adding visible lag.
-function medianWindow(size, next) {
-  const values = [];
-  return (value, t) => {
-    values.push(value);
-    if (values.length > size) values.shift();
-    const sorted = [...values].sort((a, b) => a - b);
-    return next(sorted[sorted.length >> 1], t);
-  };
-}
-
 // ---------- Remembering a calibration ----------
 // Only the fitted numbers are kept, on this device, for half an hour. Never video or gaze.
 
-const CAL_KEY = "eyes-calibration-v2";
+const CAL_KEY = "eyes-calibration-v3";
 const CAL_TTL = 30 * 60 * 1000;
 
 function saveCalibration() {
@@ -375,7 +363,7 @@ function loadCalibration() {
 
 // ---------- State ----------
 
-// off | waking | choosing | asking | calibrating | anchoring | browsing
+// off | waking | choosing | asking | calibrating | browsing
 let state = "off";
 let mode = "camera"; // camera | pointer
 let model = null; // { x, y: ridge fits, dx, dy: drift correction }
@@ -385,7 +373,7 @@ const view = { x: innerWidth / 2, y: innerHeight / 2, r: 260, dark: 0.9, tint: 0
 const pointer = { x: innerWidth / 2, y: innerHeight / 2 };
 let target = null, targetSince = 0, targetLostSince = 0;
 let candidate = null, candidateSince = 0, spent = null, cooldownUntil = 0;
-let calib = null, anchor = null, spot = null;
+let calib = null, spot = null;
 let lastRipple = { t: 0, x: 0, y: 0 };
 let neon = null;
 let frame = null, lastFrame = 0;
@@ -394,8 +382,8 @@ addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.cl
 
 function resetFilters() {
   const camera = mode === "camera";
-  filterX = medianWindow(camera ? 5 : 1, oneEuro(camera ? 0.28 : 3, camera ? 0.0018 : 0.02));
-  filterY = medianWindow(camera ? 5 : 1, oneEuro(camera ? 0.28 : 3, camera ? 0.0018 : 0.02));
+  filterX = oneEuro(camera ? 0.45 : 3, camera ? 0.004 : 0.02);
+  filterY = oneEuro(camera ? 0.45 : 3, camera ? 0.004 : 0.02);
 }
 
 // ---------- Calibration: follow the light along the bolt ----------
@@ -450,33 +438,6 @@ function finishCalibration() {
   saveCalibration();
   resetFilters();
   done(true);
-}
-
-// "Look at me": when coming back, one glance at the bot corrects any drift since calibrating.
-function botCenter() {
-  const r = bot.getBoundingClientRect();
-  return [r.left + r.width / 2, r.top + r.height * 0.55];
-}
-
-function finishAnchor() {
-  const { samples, done } = anchor;
-  anchor = null;
-  // Only a tight cluster counts as "looking at me"; otherwise leave the calibration alone.
-  if (samples.length >= 10) {
-    const median = (v) => [...v].sort((p, q) => p - q)[v.length >> 1];
-    const xs = samples.map((p) => p[0]), ys = samples.map((p) => p[1]);
-    const mx = median(xs), my = median(ys);
-    const spread = median(samples.map(([x, y]) => Math.hypot(x - mx, y - my)));
-    const diag = Math.hypot(innerWidth, innerHeight);
-    const [bx, by] = botCenter();
-    const shift = Math.hypot(bx - mx, by - my);
-    if (spread < diag * 0.06 && shift < diag * 0.2) {
-      model.dx += bx - mx;
-      model.dy += by - my;
-      saveCalibration();
-    }
-  }
-  done();
 }
 
 // ---------- Targets, dwell and observations ----------
@@ -544,13 +505,51 @@ function prefetch(node) {
 function explain(node) {
   const href = node.getAttribute("href") || "";
   const external = !href.startsWith("#") && new URL(node.href, location.href).origin !== location.origin;
+  const summary = linkSummary(node);
   note.innerHTML = `
     <p class="eyes-note-kicker">You stayed here</p>
     <h2>${escapeHtml(linkLabel(node))}</h2>
-    <p>${escapeHtml(linkSummary(node))}</p>
+    <p class="eyes-note-copy"></p>
     <div><a href="${escapeHtml(node.href)}"${external ? ' target="_blank" rel="noopener"' : ""}>Open when ready</a><button type="button">Not now</button></div>`;
   root.classList.add("eyes-explaining");
+  dictateSummary(summary, note.querySelector(".eyes-note-copy"));
   note.querySelector("button").addEventListener("click", hideNote, { once: true });
+}
+
+let summarySpeechToken = 0;
+function dictateSummary(text, paragraph) {
+  const token = ++summarySpeechToken;
+  const words = [...text.matchAll(/\S+/g)].map((match) => ({ text: match[0], at: match.index }));
+  paragraph.innerHTML = words.map((word) => `<span>${escapeHtml(word.text)}</span>`).join(" ");
+  const spans = [...paragraph.children];
+  let boundarySeen = false;
+  const mark = (index) => spans.forEach((span, i) => {
+    span.classList.toggle("spoken", i <= index);
+    span.classList.toggle("current", i === index);
+  });
+
+  window.speechSynthesis?.cancel();
+  const began = performance.now();
+  const pace = Math.max(150, Math.min(260, 2400 / Math.max(1, words.length)));
+  const animate = () => {
+    if (token !== summarySpeechToken) return;
+    if (!boundarySeen) mark(Math.min(words.length - 1, Math.floor((performance.now() - began) / pace)));
+    if (spans.at(-1)?.classList.contains("spoken")) return;
+    requestAnimationFrame(animate);
+  };
+  requestAnimationFrame(animate);
+
+  if (audioMuted || !("speechSynthesis" in window)) return;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = 0.95;
+  utterance.onboundary = (event) => {
+    if (token !== summarySpeechToken || event.name !== "word") return;
+    boundarySeen = true;
+    let index = words.findLastIndex((word) => word.at <= event.charIndex);
+    mark(Math.max(0, index));
+  };
+  utterance.onend = () => { if (token === summarySpeechToken) mark(words.length - 1); };
+  window.speechSynthesis.speak(utterance);
 }
 
 function escapeHtml(value) {
@@ -560,6 +559,8 @@ function escapeHtml(value) {
 }
 
 function hideNote() {
+  summarySpeechToken++;
+  window.speechSynthesis?.cancel();
   root.classList.remove("eyes-explaining");
 }
 
@@ -571,6 +572,7 @@ function setTarget(node) {
   targetLostSince = 0;
   candidate = null;
   target?.classList.add("eyes-target");
+  window.codenamevLoadPreview?.(target);
   view.charge = 0;
 }
 
@@ -648,18 +650,12 @@ function tick(now) {
       else gaze.closedSince = 0;
       if (face.blink > 0.3) gaze.blinkUntil = now + 220; // closing eyes reads as looking down: hold still
       const steady = now > gaze.blinkUntil;
-      const calibrationTime = calib ? now - calib.begin : -1;
-      // Moving targets create a predictable eye lag. Fit only from the stationary rests at
-      // the bolt's corners, after the visitor has had a moment to settle on each point.
-      const calibrationLeg = calib?.path.legs.find((leg) => calibrationTime < leg.start + leg.dur);
-      const holdTime = calibrationLeg ? calibrationTime - calibrationLeg.start : -1;
-      if (calib && steady && holdTime > 160 && holdTime < CORNER_MS) {
-        const [tx, ty] = calibrationLeg.a;
+      if (calib && now > calib.begin && steady) {
+        const [tx, ty] = pathAt(calib.path, now - calib.begin - 120);
         calib.samples.push({ f: face.f, x: tx, y: ty });
       }
       if (model && steady) {
         const rx = predict(model.x, face.f) + model.dx, ry = predict(model.y, face.f) + model.dy;
-        if (anchor && now > anchor.begin) anchor.samples.push([rx, ry]);
         gaze.x = filterX(rx, now);
         gaze.y = filterY(ry, now);
         gaze.valid = true;
@@ -690,15 +686,7 @@ function tick(now) {
     if (t > calib.path.total) finishCalibration();
   }
 
-  // 4. Anchoring: the light rests on the bot while you look at it.
-  if (anchor) {
-    const [bx, by] = botCenter();
-    view.x = bx; view.y = by; view.r = 130; view.dark = 0.93; view.tint = 0.3;
-    lookAt(null);
-    if (anchor.samples.length >= 24 || now > anchor.end) finishAnchor();
-  }
-
-  // 5. Observing: illuminate attention. A dwell may explain, but never acts for you.
+  // 4. Observing: illuminate attention. A dwell may explain, but never acts for you.
   if (state === "browsing") {
     const W = innerWidth, H = innerHeight;
     const baseR = Math.min(410, Math.max(260, W * 0.3));
@@ -902,7 +890,7 @@ async function enterCalibration(line) {
 }
 
 // Coming back: the camera's already allowed and the calibration's fresh, so no prompt and no
-// "follow the light". The bot says "Welcome back. Look at me", and that one glance fixes drift.
+// "follow the light". It quietly resumes with the saved calibration.
 async function resume(saved) {
   mode = "camera";
   model = { x: saved.x, y: saved.y, dx: saved.dx || 0, dy: saved.dy || 0 };
@@ -921,16 +909,8 @@ async function resume(saved) {
   bot.classList.remove("loading");
   if (state === "off") return;
   root.classList.add("eyes-dark");
-  state = "anchoring";
-  await welcome;
-  if (state === "off") return;
-  // Clear the words away so the only thing to look at is the bot, then catch the eye.
-  speechToken++;
-  root.classList.remove("eyes-speaking");
-  burst(...antennaTip(), 18);
-  await new Promise((done) => { anchor = { begin: performance.now() + 350, end: performance.now() + 1800, samples: [], done }; });
-  if (state === "off") return;
   state = "browsing";
+  await welcome;
 }
 
 // ---------- Going to sleep ----------
@@ -941,7 +921,6 @@ function sleep(line) {
   if (state === "off") return;
   state = "off";
   calib = null;
-  anchor = null;
   spot = null;
   stopCamera();
   hideChoices();
@@ -981,8 +960,8 @@ addEventListener("pageshow", () => {
 });
 
 markDozing();
-bot.addEventListener("click", () => (state === "off" ? wake() : sleep(LINES.off)));
-controls.querySelector(".eyes-off").addEventListener("click", () => sleep(LINES.off));
+bot.addEventListener("click", () => (state === "off" ? wake() : sleep(null)));
+controls.querySelector(".eyes-off").addEventListener("click", () => sleep(null));
 controls.querySelector(".eyes-recal").addEventListener("click", async () => {
   if (state !== "browsing" || mode !== "camera") return;
   try { await enterCalibration(LINES.follow); if (state !== "off") { state = "browsing"; say(LINES.ready); } }
@@ -992,11 +971,11 @@ muteButton.addEventListener("click", () => {
   audioMuted = !audioMuted;
   localStorage.setItem("eyes-muted", audioMuted ? "1" : "0");
   muteButton.textContent = audioMuted ? "Unmute" : "Mute";
-  if (audioMuted) clip.pause();
+  if (audioMuted) { clip.pause(); window.speechSynthesis?.cancel(); }
 });
 addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   if (root.classList.contains("eyes-explaining")) hideNote();
-  else if (state !== "off") sleep(LINES.off);
+  else if (state !== "off") sleep(null);
 });
 addEventListener("pagehide", stopCamera);

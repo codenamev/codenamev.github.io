@@ -11,6 +11,14 @@
   const ctx = canvas.getContext("2d");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Destination thumbnails are local, but still deferred until someone shows interest.
+  window.codenamevLoadPreview = (link) => {
+    const image = link?.querySelector(".link-preview img[data-src]");
+    if (image) { image.src = image.dataset.src; delete image.dataset.src; }
+  };
+  document.addEventListener("pointerover", (event) => window.codenamevLoadPreview(event.target.closest("a")), true);
+  document.addEventListener("focusin", (event) => window.codenamevLoadPreview(event.target.closest("a")), true);
+
   // The bolt, in its 200x600 viewBox (same as the inline SVG).
   const BOLT = [[125, 0], [40, 300], [95, 285], [75, 600], [165, 240], [110, 258], [185, 0]];
   const BEVEL = [[110, 258], [95, 285], [75, 600], [165, 240]];

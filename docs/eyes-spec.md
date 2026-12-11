@@ -44,7 +44,7 @@ Link explanations use Valentino's writing voice: direct, compact, a little alive
 3. **Consent.** The visitor explicitly chooses camera or pointer.
 4. **Calibrate.** With a camera, the visitor follows the light around the bolt.
 5. **Observe.** The light follows attention. Links warm gently as a dwell develops.
-6. **Explain.** A written note appears. The page remains still.
+6. **Explain.** A written note appears, its words lighting as the bot dictates the summary. The page remains still.
 7. **Off.** Click the bot, use `Turn off`, press Escape, or close the eyes for two seconds. Camera tracks stop immediately.
 
 ## Privacy and accessibility
@@ -60,9 +60,11 @@ Link explanations use Valentino's writing voice: direct, compact, a little alive
 ## Technical boundary
 
 - **Tracking:** self-hosted MediaPipe Face Landmarker.
-- **Mapping:** ridge regression from facial features to viewport coordinates, trained only while calibration points are stationary so eye lag does not pollute the fit.
-- **Stability:** a short median window removes single-frame landmark jumps, then an adaptive filter smooths resting gaze.
+- **Mapping:** ridge regression from facial features to viewport coordinates along the guided calibration path.
+- **Stability:** an adaptive One Euro filter smooths resting gaze while remaining responsive to larger movements.
 - **Targeting:** links use a generous attention radius and brief loss-of-target grace period; the observer does not claim pixel precision from a webcam.
 - **Prefetch:** a document prefetch hint is inserted after gaze settles.
 - **Summary:** existing authored page copy, selected from the link's nearest content record.
+- **Summary narration:** device speech synthesis reads dynamic descriptions while the same words are highlighted; mute stops narration without hiding the text.
+- **Previews:** product screenshots and article primary images are discovered during the build, cached locally, and revealed on hover, focus or gaze.
 - **Navigation:** ordinary anchors only. Gaze is never converted into activation.

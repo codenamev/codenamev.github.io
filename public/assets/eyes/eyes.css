@@ -122,6 +122,9 @@
 .eyes-note-kicker { margin: 0 0 0.35rem; color: var(--bolt); font: 700 0.72rem/1 Archivo, system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
 .eyes-note h2 { margin: 0; font: 750 1.25rem/1.15 Archivo, system-ui, sans-serif; font-stretch: 112%; }
 .eyes-note > p:not(.eyes-note-kicker) { margin: 0.65rem 0 1rem; color: var(--grey); font: 450 0.98rem/1.45 Archivo, system-ui, sans-serif; }
+.eyes-note-copy span { color: #666662; transition: color 0.12s, text-shadow 0.12s; }
+.eyes-note-copy span.spoken { color: var(--white); }
+.eyes-note-copy span.current { color: var(--bolt); text-shadow: 0 0 12px rgba(255, 225, 26, 0.4); }
 .eyes-note div { display: flex; gap: 0.55rem; justify-content: flex-end; }
 .eyes-note a, .eyes-note button { border-radius: 999px; padding: 0.62rem 0.9rem; font: 700 0.82rem/1 Archivo, system-ui, sans-serif; cursor: pointer; }
 .eyes-note a { color: #000; background: var(--bolt); text-decoration: none; }

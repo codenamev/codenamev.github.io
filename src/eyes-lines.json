@@ -11,9 +11,8 @@
     "noCamera": "No camera? No problem. | I'll follow your pointer instead.",
     "broken": "My eyes don't work here. | I'll follow your pointer instead.",
     "readyPointer": "Point around. Stay on a link and I'll tell you what's there.",
-    "welcomeBack": "Welcome back. | Look at me.",
+    "welcomeBack": "Welcome back.",
     "popupBlocked": "Your browser stopped the new tab. | Click the link to open it.",
-    "off": "Lights back on.",
     "goodnight": "Goodnight."
   }
 }

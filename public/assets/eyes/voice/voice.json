@@ -457,9 +457,9 @@
       ]
     },
     "welcomeBack": {
-      "text": "Welcome back. Look at me.",
+      "text": "Welcome back.",
       "src": "welcomeBack.mp3",
-      "duration": 3.7,
+      "duration": 1.8,
       "words": [
         {
           "text": "Welcome",
@@ -468,18 +468,6 @@
         {
           "text": "back.",
           "start": 0.85
-        },
-        {
-          "text": "Look",
-          "start": 2.45
-        },
-        {
-          "text": "at",
-          "start": 2.688
-        },
-        {
-          "text": "me.",
-          "start": 2.85
         }
       ]
     },
@@ -535,25 +523,6 @@
         {
           "text": "it.",
           "start": 4.475
-        }
-      ]
-    },
-    "off": {
-      "text": "Lights back on.",
-      "src": "off.mp3",
-      "duration": 1.95,
-      "words": [
-        {
-          "text": "Lights",
-          "start": 0.425
-        },
-        {
-          "text": "back",
-          "start": 0.7
-        },
-        {
-          "text": "on.",
-          "start": 1.025
         }
       ]
     },

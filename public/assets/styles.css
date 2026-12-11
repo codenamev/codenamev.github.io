@@ -215,6 +215,32 @@ a:hover { color: var(--bolt); }
 .is-live .manifest-status { color: var(--white); }
 .is-live .manifest-status svg { fill: var(--bolt); stroke: none; filter: drop-shadow(0 0 4px var(--bolt-glow)); }
 
+/* Build-cached destination preview: hover, keyboard focus and gaze all use the same surface. */
+.link-preview {
+  position: fixed;
+  left: clamp(1rem, 3vw, 3rem);
+  top: 50%;
+  z-index: 40;
+  width: clamp(220px, 24vw, 360px);
+  aspect-ratio: 16 / 10;
+  padding: 0.35rem;
+  background: #090909;
+  border: 1px solid rgba(255, 225, 26, 0.38);
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72), 0 0 32px rgba(255, 225, 26, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(-50% + 10px));
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.link-preview img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.eyes-on .link-preview { z-index: 1002; }
+a:hover > .link-preview, a:focus-visible > .link-preview, a.eyes-target > .link-preview {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+@media (max-width: 900px), (hover: none) { .link-preview { display: none; } }
+
 /* ---------- Open source ---------- */
 
 .gems {
