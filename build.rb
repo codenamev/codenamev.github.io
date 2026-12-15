@@ -255,6 +255,14 @@ html = template.result_with_hash(data: DATA, year: Time.now.year)
 File.write(File.join(ROOT, "public/index.html"), html)
 puts "Wrote public/index.html"
 
+# The hire-me page: a short reverse job posting, from src/hire-me.yml.
+HIRE_ME = YAML.safe_load_file(File.join(ROOT, "src/hire-me.yml"))
+hire_me_html = ERB.new(File.read(File.join(ROOT, "src/hire-me.html.erb")), trim_mode: "-")
+  .result_with_hash(hire: HIRE_ME, site: DATA.fetch("site"), person: DATA.fetch("person"), speaking: DATA.fetch("speaking"), year: Time.now.year)
+FileUtils.mkdir_p(File.join(ROOT, "public", HIRE_ME.dig("page", "path")))
+File.write(File.join(ROOT, "public", HIRE_ME.dig("page", "path"), "index.html"), hire_me_html)
+puts "Wrote public/#{HIRE_ME.dig("page", "path")}index.html"
+
 # Destination text for the observer. Browsers can't read other sites (CORS), so the build reads each
 # linked page once and serves its text as a static file; the visitor's browser summarizes and voices it
 # on-device. A page that can't be read keeps its last good copy.
@@ -294,6 +302,10 @@ File.write(File.join(ROOT, "public/sitemap.xml"), <<~XML)
       <loc>#{site_url}</loc>
       <lastmod>#{Date.today.iso8601}</lastmod>
       <changefreq>daily</changefreq>
+    </url>
+    <url>
+      <loc>#{site_url}#{HIRE_ME.dig("page", "path")}</loc>
+      <lastmod>#{Date.today.iso8601}</lastmod>
     </url>
   </urlset>
 XML

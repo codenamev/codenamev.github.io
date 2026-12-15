@@ -1,0 +1,80 @@
+/* codenamev.com/hire-me
+   The home page's palette and type, without the storm: one page someone can read in a minute. */
+
+.av-hero { padding: 0 var(--gutter); background: radial-gradient(ellipse 55% 60% at 85% 20%, rgba(255, 225, 26, 0.07), transparent 70%), var(--black); }
+.av-hero-copy { max-width: var(--max); margin: 0 auto; padding: clamp(3rem, 10vh, 7rem) 0 clamp(3rem, 8vh, 5rem); }
+
+.av-kicker { display: inline-flex; align-items: center; gap: 0.6em; margin: 0 0 1.75rem; color: var(--bolt); font-weight: 600; font-stretch: 110%; letter-spacing: 0.01em; }
+.av-kicker svg { width: 0.6em; height: 1.6em; fill: var(--bolt); filter: drop-shadow(0 0 6px var(--bolt-glow)); }
+
+.av-hero h1 {
+  margin: 0 0 2rem;
+  max-width: 18ch;
+  font-size: clamp(2.4rem, 6.4vw, 5.2rem);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.av-body { margin: 0 0 1.1rem; max-width: 60ch; color: var(--grey); font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+.av-body:first-of-type { color: var(--white); }
+
+.av-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2.25rem 0 0; }
+.av-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--bolt);
+  border-radius: 999px;
+  background: var(--bolt);
+  color: var(--black);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.av-button:hover { background: var(--white); border-color: var(--white); color: var(--black); }
+.av-button-quiet { background: transparent; color: var(--white); border-color: var(--line); }
+.av-button-quiet:hover { background: var(--char); border-color: var(--grey); color: var(--bolt); }
+
+/* Work: dates in a narrow column, then the story. */
+.av-work { list-style: none; margin: 0; padding: 0; }
+.av-work li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.35rem 2rem;
+  padding: 1.6rem 0.25rem;
+  border-bottom: 1px solid var(--ash);
+}
+.av-dates { margin: 0; padding-top: 0.5rem; color: var(--grey); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.av-work h3 { margin: 0 0 0.6rem; font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 700; font-stretch: 90%; line-height: 1.1; letter-spacing: -0.01em; }
+.av-work h3 span { display: block; margin-top: 0.35rem; font-size: 1rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--bolt); }
+.av-work p { margin: 0; max-width: 65ch; color: var(--grey); }
+.av-work .av-link { margin-top: 0.75rem; font-weight: 600; }
+.av-work .av-link a { color: var(--white); }
+.av-work .av-link a:hover { color: var(--bolt); }
+
+/* The project grid reuses .gems without star counts. */
+.hire-me .gem { grid-template-rows: auto 1fr auto; }
+.hire-me .gem-name, .hire-me .gem-summary, .hire-me .gem-repo { grid-column: 1 / -1; }
+
+.av-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 6vw, 5rem); }
+.av-ways h3 { margin: 0 0 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--ash); font-size: 1.35rem; font-weight: 700; font-stretch: 110%; }
+.av-ways p { margin: 0; color: var(--grey); max-width: 52ch; }
+
+.av-close {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border: 1px solid rgba(255, 225, 26, 0.38);
+  border-radius: 16px;
+  background: var(--char);
+}
+.av-close p { margin: 0; max-width: 48ch; font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 500; line-height: 1.35; }
+
+.hire-me .footer { margin-top: clamp(4rem, 9vw, 7rem); }
+.hire-me .footer ul { padding-top: 2rem; border-top: 1px solid var(--ash); }
+
+@media (max-width: 760px) {
+  .av-work li { grid-template-columns: 1fr; }
+  .av-dates { padding-top: 0; }
+  .av-ways { grid-template-columns: 1fr; }
+}

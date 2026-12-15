@@ -1,0 +1,116 @@
+# Everything on www.codenamev.com/hire-me comes from this file.
+# Rendered by build.rb into public/hire-me/index.html with src/hire-me.html.erb.
+#
+# DRAFT FOR REVIEW. Nothing here is published until Valentino approves it.
+# Titles and dates follow the LinkedIn profile (Positions export, Dec 15 2026).
+
+page:
+  path: "hire-me/"
+  title: "Valentino Stoll: available January 2027"
+  description: >-
+    Valentino Stoll builds applied AI products, agent infrastructure and developer tooling.
+    Available January 2027 for hands-on Staff+, Principal, founding or forward-deployed
+    engineering roles, and select consulting.
+  # Public contact. Approval needed before this address appears on a published page.
+  email: "v@codenamev.com"
+  email_subject: "Hello from codenamev.com/hire-me"
+
+hero:
+  kicker: Available January 2027
+  headline: I build AI systems that become part of how companies work.
+  body:
+    - >-
+      I've spent 18+ years building software: founding a product company, consulting
+      for Rails teams, then building clinician-facing AI at Doximity, agent infrastructure
+      at Gusto and forward-deployed agent tooling at ZAR.
+    - >-
+      I'm looking for a small, ambitious team working on applied AI, agents, developer
+      products, or the way organizations build software. I want to stay hands-on, shape
+      product direction, and work with people who care about the quality of what they ship.
+
+work:
+  - company: ZAR
+    role: Product Engineer, then Forward Deployed Engineer
+    dates: "2026"
+    summary: >-
+      Joined as a product engineer on the Rails monolith and wallet, then became the
+      company's forward deployed engineer: sitting with each team to learn how they work,
+      building and tuning the agents that take on that work, and bringing platform gaps
+      back as concrete requests with real use cases attached.
+  - company: Gusto
+    role: Senior Staff AI Software Engineer
+    dates: "2025 – 2026"
+    summary: >-
+      Worked on Gusto's AI assistant: led adoption of a shared MCP server and tool
+      platform across engineering teams, rebuilt the agent harness hands-on in TypeScript
+      with LangGraph, and built multi-turn evaluations and the observability that let
+      teams own their own tools.
+    link: { label: "output_schema support in the official MCP Ruby SDK", url: "https://github.com/modelcontextprotocol/ruby-sdk/pull/133" }
+  - company: Doximity
+    role: Software Engineer to Technical Lead
+    dates: "2017 – 2025"
+    summary: >-
+      Eight years across search, messaging and data integrations. As technical lead, I led
+      the team that built and released the first iterations of Doximity's clinical reference
+      AI, which became Ask, now Doximity's flagship product: cited answers physicians can
+      check, built with retrieval, source attribution and privacy in mind.
+    link: { label: "Doximity Ask", url: "https://www.doximity.com/ask/overview" }
+  - company: Reenhanced
+    role: Developer, consultant and coach
+    dates: "2011 – 2016"
+    summary: >-
+      Client delivery, agile coaching and mentoring at a Rails consultancy. Core
+      contributor to git-reflow; the team won the Engine Yard Award at the 2015 Fukuoka Ruby Awards.
+    link: { label: "git-reflow on GitHub", url: "https://github.com/reenhanced/gitreflow" }
+  - company: Earlier
+    role: Mosaic Interactive, Groove the Vibe
+    dates: "2007 – 2011"
+    summary: >-
+      Designed and built e-commerce products and contributed to Spree Commerce, after
+      founding and building my own product company on Rails.
+
+projects:
+  - name: Feature Machine
+    url: "https://feature-machine.codenamev.com"
+    summary: >-
+      Feature requests, work items and a judge that ranks them, as a Rails engine. Users and
+      their agents file requests over MCP; your coding agent picks up the planned work.
+      Runs NowReading.dev's roadmap.
+  - name: AI Software Architect
+    url: "https://github.com/codenamev/ai-software-architect"
+    summary: ADRs, architecture reviews and a pragmatic mode for any project, as a Claude Code plugin.
+  - name: ClaudeMemory
+    url: "https://github.com/codenamev/claude_memory"
+    summary: Long-term, self-managed memory for Claude Code with hooks, MCP tools and SQLite.
+  - name: Minerva
+    url: "https://minerva.codenamev.com"
+    summary: >-
+      An autonomous agent running on a Mac mini since May 2026. It does real work across
+      real systems and keeps a public journal of what it did, including what didn't work.
+  - name: ruby-laya
+    url: "https://www.codenamev.com/ruby-laya/"
+    summary: >-
+      Typed decisions with calibrated probabilities from a local open-weights model, in one
+      forward pass. No generation, nothing to parse.
+  - name: NowReading.dev
+    url: "https://nowreading.dev"
+    summary: Save what you read and say why in a line. Your agents recall it while they work, over MCP.
+
+# The speaking section reads shows and appearances from src/projects.yml (speaking:).
+speaking:
+  recent: 4
+  intro: >-
+    I co-host The Ruby AI Podcast and have been a longtime Ruby Rogues panelist. I also
+    give talks on putting AI to work in Ruby.
+
+ways:
+  - title: Full-time
+    body: >-
+      Hands-on Staff+, Principal, founding or forward-deployed engineering on applied AI,
+      agent platforms or developer products. Remote from New Jersey; time in New York
+      when it helps the team.
+  - title: Consulting
+    body: >-
+      Scoped engagements: agent architecture reviews, taking an AI pilot to production
+      with evaluations and a clean handoff, and helping engineering teams work well with
+      coding agents.
