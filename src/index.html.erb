@@ -77,6 +77,7 @@
         <li><a href="#ventures">Ventures</a></li>
         <li><a href="#products">Products</a></li>
         <li><a href="#writing">Writing</a></li>
+        <li><a href="#speaking">Speaking</a></li>
         <li><a href="#reading">Reading</a></li>
         <li><a href="#open-source">Open source</a></li>
         <li><a href="#bench">Workbench</a></li>
@@ -170,6 +171,42 @@
 </details>
 <% end -%>
       <p class="posts-more"><a href="<%= h data["writing"]["url"] %>">Subscribe on Substack</a></p>
+    </section>
+
+    <section id="speaking" class="section" aria-labelledby="speaking-title">
+      <div class="section-head">
+        <h2 id="speaking-title">Talks &amp; podcasts</h2>
+        <p>Where I think out loud: the shows I host, and the stages and shows I've visited.</p>
+      </div>
+      <div class="shows">
+<% data["speaking"]["shows"].each do |show| -%>
+        <article class="show">
+          <p class="show-role"><%= h show["role"] %></p>
+          <h3><a href="<%= h show["url"] %>"><%= h show["name"] %></a></h3>
+          <p class="show-summary"><%= h show["summary"] %></p>
+<% if show["latest"] -%>
+          <a class="show-latest" href="<%= h show["latest"]["url"] %>"><span class="post-meta">Latest<%= show["latest"]["date"] ? ", " + pretty_date(show["latest"]["date"]) : "" %></span><span class="show-latest-title"><%= h show["latest"]["title"] %></span></a>
+<% end -%>
+        </article>
+<% end -%>
+      </div>
+<% recent, earlier = data["speaking"]["appearances"].partition.with_index { |_, i| i < 5 } -%>
+      <h3 class="appearances-title">Talks and guest spots</h3>
+      <ol class="posts">
+<% recent.each do |item| -%>
+        <%= render_appearance(item) %>
+<% end -%>
+      </ol>
+<% if earlier.any? -%>
+      <details class="posts-older">
+        <summary>Show <%= earlier.size %> earlier</summary>
+        <ol class="posts">
+<% earlier.each do |item| -%>
+          <%= render_appearance(item) %>
+<% end -%>
+        </ol>
+      </details>
+<% end -%>
     </section>
 
 <% if data["reading"]["items"].any? -%>

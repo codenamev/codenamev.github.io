@@ -47,7 +47,9 @@ def latest_posts(feed_url, limit: 3)
   return unless body.is_a?(Net::HTTPSuccess)
 
   RSS::Parser.parse(body.body, false).items.first(limit).map do |item|
-    { "title" => item.title, "url" => item.link, "date" => item.pubDate.strftime("%F"),
+    # Podcast feeds (Buzzsprout) may omit <link>; the audio URL without ".mp3" is the episode page.
+    url = item.link || item.enclosure&.url&.sub(/\.mp3\z/, "")
+    { "title" => item.title, "url" => url, "date" => item.pubDate.strftime("%F"),
       "summary" => CGI.unescapeHTML(item.description.to_s.gsub(/<[^>]+>/, "")).strip }
   end
 rescue StandardError => e
@@ -64,6 +66,17 @@ end
 substack = DATA["writing"]["posts"].map { |p| p.merge("publication" => "Substack") }
 DATA["writing"]["all"] = (substack + DATA["writing"].fetch("articles", []))
   .sort_by { |a| a["date"] ? a["date"].to_s : "9999" }.reverse
+
+# Each hosted show's newest episode, from its feed; projects.yml keeps the last known one.
+unless OFFLINE
+  DATA["speaking"]["shows"].each do |show|
+    next unless show["feed"]
+
+    episode = latest_posts(show["feed"], limit: 1)&.first
+    show["latest"] = episode.slice("title", "url", "date") if episode&.dig("url")
+  end
+end
+DATA["speaking"]["appearances"].sort_by! { |a| a["date"].to_s }.reverse!
 
 # Latest saves from nowreading.dev. Online builds refresh src/reading.json; offline builds read it.
 READING_CACHE = File.join(ROOT, "src/reading.json")
@@ -220,6 +233,18 @@ def render_post(post)
         #{post["preview"] ? %(<span class="link-preview" aria-hidden="true"><img data-src="#{h post["preview"]}" alt=""></span>) : ""}
         <span class="post-meta">#{post["date"] ? %(<time datetime="#{h post["date"]}">) : ""}#{h meta}#{post["date"] ? "</time>" : ""}</span>
         <span class="post-title">#{h post["title"]}</span>#{summary}
+      </a>
+    </li>
+  HTML
+end
+
+def render_appearance(item)
+  kind = item["kind"] == "talk" ? "Talk" : "Podcast"
+  <<~HTML.strip
+    <li>
+      <a class="post" href="#{h item["url"]}">
+        <span class="post-meta"><span class="appearance-kind">#{kind}</span> <time datetime="#{h item["date"]}">#{h [pretty_date(item["date"]), item["event"]].compact.join(", ")}</time></span>
+        <span class="post-title">#{h item["title"]}</span>
       </a>
     </li>
   HTML
