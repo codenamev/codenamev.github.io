@@ -67,8 +67,8 @@
     <div class="hero-flash" aria-hidden="true"></div>
     <div class="hero-strike" aria-hidden="true">
       <svg class="hero-bolt" viewBox="0 0 200 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-        <polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0" fill="#ffe11a"/>
-        <polygon points="110,258 95,285 75,600 165,240" fill="#f2c200"/>
+        <polygon points="100,0 200,0 95,245 130,252 57,430 90,436 38,600 38,477 0,470 48,300 19,293" fill="#ffe11a"/>
+        <polygon points="57,430 38,477 38,600 90,436" fill="#f2c200"/>
         </svg>
     </div>
     <nav class="nav" aria-label="Sections">
@@ -141,7 +141,7 @@
 <%= p["preview"] ? %(            <span class="link-preview" aria-hidden="true"><img data-src="#{h p["preview"]}" alt=""></span>\n) : "" -%>
             <span class="manifest-name"><%= h p["name"] %></span>
             <span class="manifest-summary"><%= h p["summary"] %></span>
-            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg><%= p["status"] == "live" ? "Live" : "In progress" %></span>
+            <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="100,0 200,0 95,245 130,252 57,430 90,436 38,600 38,477 0,470 48,300 19,293"/></svg><%= p["status"] == "live" ? "Live" : "In progress" %></span>
           </a>
         </li>
 <% end -%>

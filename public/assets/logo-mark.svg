@@ -2,12 +2,13 @@
   <defs>
     <radialGradient id="disc" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#030303"/></radialGradient>
     <radialGradient id="scorch" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe11a" stop-opacity=".35"/><stop offset="1" stop-color="#ffe11a" stop-opacity="0"/></radialGradient>
+    <clipPath id="edge"><circle cx="60" cy="60" r="60"/></clipPath>
   </defs>
   <circle cx="60" cy="60" r="60" fill="url(#disc)"/>
-  <ellipse cx="48" cy="95" rx="30" ry="9" fill="url(#scorch)"/>
-  <ellipse cx="48" cy="95" rx="19" ry="5" fill="#000" stroke="#4a4a4a" stroke-width=".8"/>
-  <g transform="translate(25.5 8) scale(.3 .145)">
-    <polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0" fill="#ffe11a"/>
-    <polygon points="110,258 95,285 75,600 165,240" fill="#f2c200"/>
-  </g>
+  <ellipse cx="58" cy="90" rx="30" ry="9" fill="url(#scorch)"/>
+  <ellipse cx="58" cy="90" rx="19" ry="5" fill="#000" stroke="#4a4a4a" stroke-width=".8"/>
+  <g clip-path="url(#edge)"><g transform="translate(50 0) scale(.21 .15)">
+    <polygon points="100,0 200,0 95,245 130,252 57,430 90,436 38,600 38,477 0,470 48,300 19,293" fill="#ffe11a"/>
+    <polygon points="57,430 38,477 38,600 90,436" fill="#f2c200"/>
+  </g></g>
 </svg>
