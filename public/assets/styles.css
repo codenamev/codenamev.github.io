@@ -199,7 +199,7 @@ a:hover { color: var(--bolt); }
 .manifest-row { border-bottom: 1px solid var(--ash); }
 .manifest-row a {
   position: relative;
-  --preview-rail: clamp(190px, 20vw, 260px);
+  --thumb: 8rem;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 7.5rem;
   gap: 0.5rem 2rem;
@@ -209,7 +209,7 @@ a:hover { color: var(--bolt); }
   transition: background-color 0.25s, padding 0.25s;
 }
 .manifest-row a:hover, .manifest-row a:focus-visible, .manifest-row a.eyes-target {
-  background: var(--char); padding-left: var(--preview-rail); color: inherit;
+  background: var(--char); color: inherit;
 }
 .manifest-row a:hover .manifest-name { color: var(--bolt); }
 .manifest-name { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 800; font-stretch: 80%; line-height: 1.05; letter-spacing: -0.01em; transition: color 0.2s; }
@@ -219,34 +219,41 @@ a:hover { color: var(--bolt); }
 .is-live .manifest-status { color: var(--white); }
 .is-live .manifest-status svg { fill: var(--bolt); stroke: none; filter: drop-shadow(0 0 4px var(--bolt-glow)); }
 
-/* Build-cached destination preview: hover, keyboard focus and gaze all use the same surface. */
+/* Hovered rows slide their text right without changing its width, so nothing rewraps. */
+:is(.manifest-row a, .post) > :not(.link-preview) { transition: translate 0.25s; }
+:is(.manifest-row a, .post):is(:hover, :focus-visible, .eyes-target) > :not(.link-preview) { translate: 0.75rem 0; }
+
+/* Build-cached destination preview: hover, keyboard focus and gaze all use the same surface.
+   It fills the row's height at the right end, in a gutter the row keeps at rest, so the row
+   never changes size when it appears. */
 .link-preview {
   position: absolute;
-  left: 0.75rem;
-  top: 50%;
+  right: 0.75rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
   z-index: 40;
-  width: calc(var(--preview-rail, clamp(190px, 20vw, 260px)) - 1.5rem);
-  aspect-ratio: 16 / 10;
-  padding: 0.35rem;
+  width: var(--thumb);
+  padding: 0.25rem;
   background: #090909;
   border: 1px solid rgba(255, 225, 26, 0.38);
   border-radius: 12px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72), 0 0 32px rgba(255, 225, 26, 0.08);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(calc(-50% + 10px));
+  transform: translateX(10px);
   transition: opacity 0.2s ease, transform 0.25s ease;
 }
-.link-preview img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.link-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 7px; }
 .eyes-on .link-preview { z-index: 1002; }
 a:hover > .link-preview, a:focus-visible > .link-preview, a.eyes-target > .link-preview {
   opacity: 1;
-  transform: translateY(-50%);
+  transform: none;
 }
 @media (max-width: 900px), (hover: none) {
   .link-preview { display: none; }
-  .manifest-row a:hover, .manifest-row a:focus-visible, .manifest-row a.eyes-target,
-  .post:hover, .post:focus-visible, .post.eyes-target { padding-left: 1rem; }
+}
+@media (min-width: 901px) and (hover: hover) {
+  :is(.manifest-row a, .post):has(> .link-preview) { padding-right: calc(var(--thumb) + 2.5rem); }
 }
 
 /* ---------- Open source ---------- */
@@ -400,7 +407,7 @@ a:hover > .link-preview, a:focus-visible > .link-preview, a.eyes-target > .link-
 .posts li { border-bottom: 1px solid var(--ash); }
 .post {
   position: relative;
-  --preview-rail: clamp(190px, 20vw, 260px);
+  --thumb: 9.5rem;
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);
   gap: 0.35rem 2rem;
@@ -409,10 +416,7 @@ a:hover > .link-preview, a:focus-visible > .link-preview, a.eyes-target > .link-
   transition: background-color 0.25s, padding 0.25s;
 }
 .post:hover, .post:focus-visible, .post.eyes-target {
-  background: var(--char); padding-left: var(--preview-rail); color: inherit;
-}
-@media (max-width: 900px), (hover: none) {
-  .post:hover, .post:focus-visible, .post.eyes-target { padding-left: 1rem; }
+  background: var(--char); color: inherit;
 }
 .post-meta { grid-row: span 2; color: var(--grey); font-size: 0.9rem; line-height: 1.4; padding-top: 0.45rem; font-variant-numeric: tabular-nums; }
 .post-title { font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 700; font-stretch: 90%; line-height: 1.1; letter-spacing: -0.01em; max-width: 30ch; transition: color 0.2s; }

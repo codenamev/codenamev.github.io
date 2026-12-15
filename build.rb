@@ -120,14 +120,19 @@ def cache_preview(page_url, image_uri, allow_gif: true)
   "/assets/previews/#{name}"
 end
 
+# The first <meta> content among names (name= or property=), in document order.
+def meta_content(html, names)
+  html.scan(/<meta\b[^>]*>/i).filter_map do |tag|
+    attrs = tag.scan(/([:\w-]+)\s*=\s*(["'])(.*?)\2/m).to_h { |name, _, value| [name.downcase, CGI.unescapeHTML(value)] }
+    attrs["content"] if names.include?(attrs["property"] || attrs["name"])
+  end.first
+end
+
 def discover_preview(page_url)
   page = preview_response(page_url)
   return unless page.is_a?(Net::HTTPSuccess) && page.body.bytesize < 3_000_000
 
-  image_url = page.body.scan(/<meta\b[^>]*>/i).filter_map do |tag|
-    attrs = tag.scan(/([:\w-]+)\s*=\s*(["'])(.*?)\2/m).to_h { |name, _, value| [name.downcase, CGI.unescapeHTML(value)] }
-    attrs["content"] if %w[og:image og:image:url twitter:image twitter:image:src].include?(attrs["property"] || attrs["name"])
-  end.first
+  image_url = meta_content(page.body, %w[og:image og:image:url twitter:image twitter:image:src])
   cache_preview(page_url, URI.join(page_url, image_url).to_s) if image_url
 rescue StandardError => e
   warn "  preview for #{page_url} unavailable (#{e.class})"
@@ -224,6 +229,37 @@ template = ERB.new(File.read(File.join(ROOT, "src/index.html.erb")), trim_mode: 
 html = template.result_with_hash(data: DATA, year: Time.now.year)
 File.write(File.join(ROOT, "public/index.html"), html)
 puts "Wrote public/index.html"
+
+# Destination text for the observer. Browsers can't read other sites (CORS), so the build reads each
+# linked page once and serves its text as a static file; the visitor's browser summarizes and voices it
+# on-device. A page that can't be read keeps its last good copy.
+PAGES_FILE = File.join(ROOT, "public/assets/eyes/pages.json")
+
+def page_text(url)
+  page = preview_response(url)
+  return unless page.is_a?(Net::HTTPSuccess) && page["content-type"].to_s.include?("html") && page.body.bytesize < 3_000_000
+
+  html = page.body.dup.force_encoding(Encoding::UTF_8).scrub
+  squish = ->(text) { CGI.unescapeHTML(text.to_s.gsub(/<[^>]+>/, " ")).gsub(/[[:space:]]+/, " ").strip }
+  body = html[%r{<article\b.*?</article>}im] || html[%r{<main\b.*?</main>}im] || html[%r{<body\b.*</body>}im] || html
+  body = body.gsub(%r{<(script|style|noscript|svg|nav|header|footer|form|template)\b.*?</\1>}im, " ")
+  { "title" => squish.(html[%r{<title[^>]*>(.*?)</title>}im, 1]),
+    "description" => squish.(meta_content(html, %w[description og:description twitter:description])),
+    "text" => squish.(body)[0, 4000] }
+rescue StandardError => e
+  warn "  page text for #{url} unavailable (#{e.class})"
+  nil
+end
+
+pages = File.exist?(PAGES_FILE) ? JSON.parse(File.read(PAGES_FILE)) : {}
+links = html.scan(/<a\b[^>]*?\bhref="(https?:[^"]+)"/).flatten.map { |href| CGI.unescapeHTML(href) }.uniq
+unless OFFLINE
+  links.each_slice(8) do |batch|
+    batch.map { |url| Thread.new { [url, page_text(url)] } }.map(&:value).each { |url, text| pages[url] = text if text }
+  end
+end
+File.write(PAGES_FILE, JSON.pretty_generate(pages.slice(*links)) + "\n")
+puts "Wrote public/assets/eyes/pages.json (#{pages.slice(*links).size} of #{links.size} links)"
 
 site_url = DATA.dig("site", "url")
 File.write(File.join(ROOT, "public/sitemap.xml"), <<~XML)

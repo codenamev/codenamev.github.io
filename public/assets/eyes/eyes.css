@@ -37,6 +37,25 @@
 .eyes-bot.loading .antenna { animation: eyes-flicker 0.5s steps(2) infinite; }
 @keyframes eyes-flicker { 50% { opacity: 0.35; } }
 
+/* Learning: the eyes fill with light from the bottom as the voice downloads, and the pupils
+   scan left to right, line by line, like it's reading. The level comes from eyes.js. */
+.eyes-bot .eye-base circle { fill: #2b291c; }
+.eyes-bot .fill-level { transition: transform 0.4s ease-out; }
+.eyes-bot.learning .eye-glow { clip-path: url(#eb-fill); }
+.eyes-bot.learning .pupil { animation: eyes-read 1.6s ease-in-out infinite; }
+.eyes-bot.learning .antenna { animation: eyes-flicker 1.2s steps(2) infinite; }
+@keyframes eyes-read {
+  0% { transform: translate(-3.5px, -1px); }
+  40% { transform: translate(3.5px, -1px); }
+  50% { transform: translate(-3.5px, 1.5px); }
+  90% { transform: translate(3.5px, 1.5px); }
+  100% { transform: translate(-3.5px, -1px); }
+}
+.eyes-percent { font-variant-numeric: tabular-nums; color: var(--bolt); }
+@media (prefers-reduced-motion: reduce) {
+  .eyes-bot.learning .pupil, .eyes-bot.learning .antenna { animation: none; }
+}
+
 /* The controls next to the bot while its eyes are open. */
 .eyes-controls {
   position: fixed;
@@ -59,6 +78,7 @@
   padding: 0.5rem 0.8rem;
   cursor: pointer;
 }
+.eyes-controls button[hidden] { display: none; }
 .eyes-controls button:hover, .eyes-controls button:focus-visible, .eyes-controls button.eyes-target { color: var(--bolt); border-color: rgba(255, 225, 26, 0.5); outline: none; }
 .eyes-calibrating .eyes-controls .eyes-recal { display: none; }
 
@@ -125,6 +145,10 @@
 .eyes-note-copy span { color: #666662; transition: color 0.12s, text-shadow 0.12s; }
 .eyes-note-copy span.spoken { color: var(--white); }
 .eyes-note-copy span.current { color: var(--bolt); text-shadow: 0 0 12px rgba(255, 225, 26, 0.4); }
+/* While the browser reads the page: three dim dots, breathing. */
+.eyes-note-thinking::before { content: "· · ·"; color: #666662; letter-spacing: 0.2em; animation: eyes-think 1.2s ease-in-out infinite; }
+@keyframes eyes-think { 50% { color: var(--bolt); } }
+@media (prefers-reduced-motion: reduce) { .eyes-note-thinking::before { animation: none; } }
 .eyes-note div { display: flex; gap: 0.55rem; justify-content: flex-end; }
 .eyes-note a, .eyes-note button { border-radius: 999px; padding: 0.62rem 0.9rem; font: 700 0.82rem/1 Archivo, system-ui, sans-serif; cursor: pointer; }
 .eyes-note a { color: #000; background: var(--bolt); text-decoration: none; }

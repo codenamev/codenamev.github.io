@@ -23,7 +23,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 for old in OUT.glob("*.mp3"):
     old.unlink()
 pipeline = KPipeline(lang_code=VOICE[0], repo_id="hexgrad/Kokoro-82M")
-manifest = {"voice": VOICE, "lines": {}}
+manifest = {"voice": VOICE, "speed": SPEED, "lines": {}}  # the browser voices link summaries to match
 
 PAUSE = 0.2  # seconds of extra silence for each " | ", on top of the natural gap
 

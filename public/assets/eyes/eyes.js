@@ -3,11 +3,18 @@
 // Face tracking runs in the browser; no video or gaze data leaves the device.
 
 const VENDOR = "/assets/eyes/vendor/";
+// Site storage can be blocked (cookie settings, sandboxed frames). The owl works without it; it
+// just forgets between visits.
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch {} },
+  remove(key) { try { localStorage.removeItem(key); } catch {} },
+};
 const root = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hero = () => window.codenamevHero;
 
-const LINES = Object.fromEntries(["hello", "askCamera", "blocked", "follow", "retry", "ready", "noCamera", "broken", "readyPointer", "welcomeBack", "goodnight", "peek"].map((k) => [k, k]));
+const LINES = Object.fromEntries(["hello", "askCamera", "blocked", "follow", "retry", "ready", "noCamera", "broken", "readyPointer", "welcomeBack", "goodnight", "peek", "askLearn", "learned", "cantLearn"].map((k) => [k, k]));
 
 const DWELL_MS = { camera: 1100, pointer: 900 }; // after the gaze settles
 const SETTLE_MS = 300;
@@ -26,6 +33,7 @@ const BOT_SVG = `
   <defs>
     <linearGradient id="eb-head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#060606"/></linearGradient>
     <filter id="eb-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="eb-fill"><rect class="fill-level" x="50" y="93" width="100" height="40"/></clipPath>
   </defs>
   <g class="bot">
     <g class="antenna" transform="translate(92.5 9) scale(.1 .075)">
@@ -36,7 +44,11 @@ const BOT_SVG = `
       <path d="M38 34q-12 6-14 32 0 30 36 34 36-4 36-34-2-26-14-32-12-4-22 8-10-12-22-8z" fill="url(#eb-head)" stroke="#3a3a3a" stroke-width="1.2"/>
     </g>
     <path class="lid" d="M68 107 Q80 115 92 107 M108 107 Q120 115 132 107" fill="none" stroke="#6a6a64" stroke-width="3" stroke-linecap="round"/>
-    <g class="eye" filter="url(#eb-glow)">
+    <g class="eye eye-base">
+      <circle cx="80.5" cy="107" r="13.5"/>
+      <circle cx="119.5" cy="107" r="13.5"/>
+    </g>
+    <g class="eye eye-glow" filter="url(#eb-glow)">
       <circle cx="80.5" cy="107" r="13.5" fill="#ffe11a"/>
       <circle cx="119.5" cy="107" r="13.5" fill="#ffe11a"/>
     </g>
@@ -55,6 +67,7 @@ function el(tag, attrs = {}, html = "") {
 
 const bot = el("button", { class: "eyes-bot", type: "button", "aria-label": "Turn on the observer" }, BOT_SVG);
 const controls = el("div", { class: "eyes-controls" }, `
+  <button type="button" class="eyes-learn" hidden>Learn to read</button>
   <button type="button" class="eyes-mute">Mute</button>
   <button type="button" class="eyes-off">Turn off</button>`);
 const light = el("div", { class: "eyes-light", "aria-hidden": "true" });
@@ -80,7 +93,7 @@ let voice = null;
 const voiceReady = fetch(VOICE + "voice.json").then((r) => r.json()).then((v) => { voice = v; }).catch(() => null);
 const clip = new Audio();
 clip.preload = "auto";
-let audioMuted = localStorage.getItem("eyes-muted") === "1";
+let audioMuted = store.get("eyes-muted") === "1";
 let speechToken = 0;
 const muteButton = controls.querySelector(".eyes-mute");
 muteButton.textContent = audioMuted ? "Unmute" : "Mute";
@@ -348,12 +361,12 @@ const CAL_KEY = "eyes-calibration-v3";
 const CAL_TTL = 30 * 60 * 1000;
 
 function saveCalibration() {
-  if (model) localStorage.setItem(CAL_KEY, JSON.stringify({ ...model, at: Date.now(), W: innerWidth, H: innerHeight }));
+  if (model) store.set(CAL_KEY, JSON.stringify({ ...model, at: Date.now(), W: innerWidth, H: innerHeight }));
 }
 
 function loadCalibration() {
   try {
-    const c = JSON.parse(localStorage.getItem(CAL_KEY));
+    const c = JSON.parse(store.get(CAL_KEY));
     if (!c || Date.now() - c.at > CAL_TTL) return null;
     if (Math.abs(c.W - innerWidth) / c.W > 0.15 || Math.abs(c.H - innerHeight) / c.H > 0.15) return null;
     return c;
@@ -444,6 +457,8 @@ function finishCalibration() {
 const TARGETS = "a[href]";
 
 function nearestTarget(x, y) {
+  // Over the note, the owl, its controls or its choices, the visitor is using the owl, not the page.
+  if (document.elementFromPoint(x, y)?.closest(".eyes-note, .eyes-controls, .eyes-bot, .eyes-choices")) return null;
   const snap = SNAP_PX[mode];
   let best = null, bestD = Infinity;
   document.querySelectorAll(TARGETS).forEach((node) => {
@@ -494,72 +509,423 @@ function linkSummary(node) {
   } catch { return `${label}. There is more on the other side.`; }
 }
 
+// Only this site's own pages: prefetching another site would tell it where the visitor's attention
+// rests before any click.
 function prefetch(node) {
   if (!node.href || node.dataset.eyesPrefetched) return;
+  const url = new URL(node.href, location.href);
+  if (url.origin !== location.origin || url.pathname + url.search === location.pathname + location.search) return;
   node.dataset.eyesPrefetched = "true";
   const hint = el("link", { rel: "prefetch", href: node.href, as: "document" });
   document.head.appendChild(hint);
 }
 
-function explain(node) {
+// ---------- Link briefs: summarized and voiced in the visitor's browser ----------
+// GitHub Pages serves only static files, so all of the language work happens here, on the device:
+// the build caches each destination's text (pages.json, since browsers can't read other sites),
+// Chrome's built-in Summarizer condenses it, and Kokoro in a worker speaks it in the bot's voice.
+// Nothing about a visitor's attention leaves the page.
+
+const MAX_WORDS = 28;
+let pages = null;
+const pagesReady = () => (pages ||= fetch("/assets/eyes/pages.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+
+// Chrome's on-device model is a multi-gigabyte download, so the owl never starts it: it uses the
+// summarizer only when Chrome already has the model. Otherwise briefs use the page's own description.
+let summarizer = null, summarizerModel = null;
+function startSummarizer() {
+  if (summarizer || !("Summarizer" in self)) return;
+  const options = { type: "tldr", format: "plain-text", length: "short" };
+  summarizer = Summarizer.availability(options).then((availability) => {
+    if (availability !== "available") return null;
+    return Summarizer.create({
+      ...options,
+      sharedContext: "A small bot on Valentino Stoll's personal site reads this aloud to a visitor resting on a link. Say plainly and specifically what is on the page.",
+    });
+  }).then((model) => {
+    summarizerModel = model;
+    if (model) briefs.clear(); // rewrite the stand-in briefs now that the summarizer can
+    return model;
+  }).catch(() => null);
+}
+
+// Site chrome that says nothing about the destination.
+const BOILERPLATE = [
+  /Contribute to [\w./-]+ development by creating an account on GitHub\.?/g,
+  /\s+-\s+[\w-]+\/[\w.-]+$/g,
+  /\d+\+? connections on LinkedIn\.?|View [^.]+ profile on LinkedIn[^.]*\.|(Experience|Location):[^·]*·?/g,
+  /Click to read [^.]+\.|Launched [^.]+ ago\./g,
+  /https?:\/\/\S+/g, /[*#_`>]+/g, /\p{Extended_Pictographic}/gu,
+];
+// A note is at most two sentences and MAX_WORDS words: short enough to say before the visitor moves on.
+function speakable(text) {
+  let clean = text || "";
+  BOILERPLATE.forEach((pattern) => { clean = clean.replace(pattern, " "); });
+  clean = clean.replace(/\s+/g, " ").trim().replace(/^[\s·-]+|[\s·-]+$/g, "");
+  if (clean.split(" ").length < 6) return "";
+  const kept = [];
+  for (const sentence of clean.split(/(?<=[.!?…])\s+/)) {
+    if (kept.length === 2 || [...kept, sentence].join(" ").split(" ").length > MAX_WORDS) break;
+    kept.push(sentence);
+  }
+  if (kept.length) return kept.join(" ");
+  return `${clean.split(" ").slice(0, MAX_WORDS).join(" ").replace(/[,;:]$/, "")}…`;
+}
+
+const briefs = new Map(); // href -> Promise<text>
+function brief(node) {
+  const href = node.getAttribute("href") || "";
+  if (!briefs.has(href)) briefs.set(href, writeBrief(node, href));
+  return briefs.get(href);
+}
+async function writeBrief(node, href) {
+  const page = href.startsWith("#") ? null : (await pagesReady())[href];
+  let summary = "";
+  const model = page?.text && summarizerModel;
+  if (model) {
+    try {
+      summary = await model.summarize(`${page.title}\n${page.description}\n\n${page.text}`, {
+        context: `The link reads "${linkLabel(node)}".`,
+      });
+    } catch { briefs.delete(href); } // try again next time; describe it from what we have now
+    if (/^model not available/i.test(summary)) summary = ""; // Chromium ships a stub without the model
+  }
+  return speakable(summary) || speakable(page?.description) || linkSummary(node);
+}
+
+// ---------- Learning: the owl's on-device models, only after the visitor says yes ----------
+// Nothing downloads before the owl is clicked and asks. While it learns, its eyes fill with light
+// from the bottom up and its pupils scan like it's reading. The answer is remembered.
+
+const LEARN_KEY = "eyes-learn"; // "yes" or "no"
+const canLearn = "Worker" in self && typeof WebAssembly === "object";
+const learnButton = controls.querySelector(".eyes-learn");
+learnButton.hidden = !canLearn || store.get(LEARN_KEY) !== "no";
+const fillLevel = bot.querySelector(".fill-level");
+let learning = null, learnAnnounced = false, voiceLearned = false, voiceProgress = 0;
+
+function showLearning() {
+  if (!bot.classList.contains("learning")) return;
+  const done = voiceProgress;
+  fillLevel.style.transform = `translateY(${(28 * (1 - done)).toFixed(1)}px)`;
+  if (!learnAnnounced || state === "off") return;
+  speechToken++; // the caption is ours while learning
+  clip.pause();
+  bot.classList.remove("talking");
+  caption.innerHTML = `<span class="on">Learning to read</span> <span class="on eyes-percent">${Math.floor(done * 100)}%</span>`;
+  root.classList.add("eyes-speaking");
+  placeCone();
+}
+
+function learn(announce) {
+  if (learning || !canLearn) return learning;
+  store.set(LEARN_KEY, "yes");
+  learnButton.hidden = true;
+  learnAnnounced = announce;
+  bot.classList.add("learning");
+  bot.setAttribute("aria-busy", "true");
+  startSummarizer();
+  showLearning();
+  learning = new Promise((resolve, reject) => {
+    voiceLearnSettle = (error) => (error ? reject(new Error(error)) : resolve());
+    ensureVoiceWorker();
+    voiceReady.then(() => voiceWorker.postMessage({ type: "learn", voice: voice?.voice || "am_michael", speed: voice?.speed || 0.95 }));
+  }).then(() => { voiceLearned = true; warmSoon(); }, (error) => console.warn("eyes: couldn't learn the voice", error)).then(() => {
+    bot.classList.remove("learning");
+    bot.removeAttribute("aria-busy");
+    fillLevel.style.transform = "";
+    if (!voiceLearned) {
+      learning = null;
+      store.remove(LEARN_KEY);
+      learnButton.hidden = false;
+    }
+    if (announce && state !== "off") say(voiceLearned ? LINES.learned : LINES.cantLearn);
+    else if (announce) root.classList.remove("eyes-speaking");
+  });
+  return learning;
+}
+
+async function askToLearn() {
+  state = "choosing";
+  say(LINES.askLearn);
+  const pick = await showChoices([
+    { id: "learn", label: "Yes, learn (about 115 MB, once)", primary: true },
+    { id: "later", label: "Not now" },
+  ]);
+  if (state !== "choosing") return;
+  if (pick !== "learn") {
+    store.set(LEARN_KEY, "no");
+    learnButton.hidden = false;
+    return usePointer(LINES.readyPointer);
+  }
+  learn(true);
+  return usePointer(false); // browse while it learns
+}
+
+learnButton.addEventListener("click", () => { learn(true); });
+
+// Kokoro runs in a worker, a sentence at a time. Only the newest note matters: asking for another
+// cancels the one in progress, so sweeping across links never leaves a backlog to synthesize.
+// A speech is { text, chunks: [{ text, samples, rate }], done, failed }, filled as sentences arrive.
+let voiceWorker = null, voiceLearnSettle = null, voiceCurrent = null, voiceNext = null, voiceId = 0;
+const speeches = new Map(); // text -> speech, kept for replays once complete
+const unspeakable = new Set(); // texts the voice failed on; a hover may still retry them
+
+function ensureVoiceWorker() {
+  if (voiceWorker) return;
+  voiceWorker = new Worker("/assets/eyes/voice-worker.js", { type: "module" });
+  voiceWorker.onerror = voiceWorker.onmessageerror = (event) => {
+    event.preventDefault?.();
+    voiceWorkerFailed(event.message || "voice worker failed");
+  };
+  voiceWorker.onmessage = ({ data }) => {
+    if (data.type === "progress") { voiceProgress = Math.max(voiceProgress, data.value); return showLearning(); }
+    if (data.type === "learned") return voiceLearnSettle?.(data.error);
+    const current = voiceCurrent;
+    if (!current || current.id !== data.id) return;
+    // The cancel was taken back too late, after the worker had already stopped: start it again,
+    // first in line, keeping the same speech so whoever is waiting on it still hears it.
+    if (data.type === "spoken" && data.error?.includes("cancelled") && !current.cancelled) {
+      current.chunks = [];
+      if (voiceNext) { settleSpeech(voiceNext, true); voiceNext.listeners.forEach((listener) => listener()); }
+      voiceNext = current;
+      voiceCurrent = null;
+      return pumpVoice();
+    }
+    if (data.type === "chunk") current.chunks.push(data);
+    else settleSpeech(current, !!data.error);
+    if (data.error && !current.cancelled) unspeakable.add(current.text); // warming skips it from now on
+    current.listeners.forEach((listener) => listener());
+    if (data.type === "spoken") { voiceCurrent = null; pumpVoice(); warmSoon(); }
+  };
+}
+
+function settleSpeech(speech, failed) {
+  speech.done = true;
+  speech.failed = failed;
+  if (failed && speeches.get(speech.text) === speech) speeches.delete(speech.text); // try again next time
+}
+
+// The worker couldn't load or crashed: let go of it, end anything waiting on it, and offer
+// "Learn to read" again instead of leaving the owl stuck mid-lesson.
+function voiceWorkerFailed(reason) {
+  voiceWorker?.terminate();
+  voiceWorker = null;
+  voiceLearnSettle?.(reason);
+  voiceLearnSettle = null;
+  for (const pending of [voiceCurrent, voiceNext]) {
+    if (!pending) continue;
+    settleSpeech(pending, true);
+    pending.listeners.forEach((listener) => listener());
+  }
+  voiceCurrent = voiceNext = null;
+  if (voiceLearned) {
+    voiceLearned = false;
+    learning = null;
+    learnButton.hidden = !canLearn;
+  }
+}
+
+// A hover always wins: it cancels whatever is in progress. Background warming (below) only runs
+// when the voice is idle and never cancels anything.
+const SPEECH_CACHE = 40; // ~1 MB of audio each
+function speech(text, { background = false } = {}) {
+  if (!voiceLearned) return null;
+  let wanted = speeches.get(text);
+  if (wanted) return wanted;
+  // Back on a link whose speech was just cancelled but is still synthesizing: take the cancel back
+  // rather than throwing that work away (the worker only stops between sentences).
+  if (!background && voiceCurrent?.cancelled && voiceCurrent.text === text) {
+    voiceCurrent.cancelled = false;
+    voiceWorker.postMessage({ type: "uncancel", id: voiceCurrent.id });
+    speeches.set(text, voiceCurrent);
+    if (voiceNext) { settleSpeech(voiceNext, true); voiceNext.listeners.forEach((listener) => listener()); voiceNext = null; }
+    return voiceCurrent;
+  }
+  if (background && (voiceCurrent || voiceNext)) return null;
+  wanted = { text, chunks: [], done: false, failed: false, listeners: new Set(), id: 0 };
+  speeches.set(text, wanted);
+  for (const [key, old] of speeches) { // forget the oldest finished notes
+    if (speeches.size <= SPEECH_CACHE) break;
+    if (old.done) speeches.delete(key);
+  }
+  if (voiceNext) { settleSpeech(voiceNext, true); voiceNext.listeners.forEach((listener) => listener()); }
+  voiceNext = wanted;
+  if (voiceCurrent && !voiceCurrent.cancelled) {
+    voiceCurrent.cancelled = true;
+    voiceWorker.postMessage({ type: "cancel", id: voiceCurrent.id });
+    if (speeches.get(voiceCurrent.text) === voiceCurrent) speeches.delete(voiceCurrent.text);
+  }
+  pumpVoice();
+  return wanted;
+}
+
+// While the visitor is idle, prepare notes for the links on screen, nearest the pointer first, so
+// most hovers speak right away. Only after the visitor chose to learn, only while the owl is awake,
+// unmuted and the tab is visible, and one note at a time.
+let warmTimer = 0;
+function warmSoon(delay = 600) {
+  clearTimeout(warmTimer);
+  warmTimer = setTimeout(warmNext, delay);
+}
+async function warmNext() {
+  if (!voiceLearned || audioMuted || state === "off" || document.hidden || voiceCurrent || voiceNext) return;
+  const links = [...document.querySelectorAll(TARGETS)].filter((node) => {
+    if (node.closest(".eyes-choices, .eyes-note, .eyes-controls")) return false;
+    const r = node.getBoundingClientRect();
+    return r.width && r.height && r.bottom > 0 && r.top < innerHeight;
+  }).sort((a, b) => distanceToPointer(a) - distanceToPointer(b));
+  for (const node of links) {
+    const text = await brief(node);
+    if (speeches.get(text)?.done || unspeakable.has(text)) continue;
+    if (voiceCurrent || voiceNext) return; // a hover got there first
+    speech(text, { background: true });
+    return;
+  }
+}
+function distanceToPointer(node) {
+  const r = node.getBoundingClientRect();
+  return Math.hypot(Math.max(r.left - pointer.x, 0, pointer.x - r.right), Math.max(r.top - pointer.y, 0, pointer.y - r.bottom));
+}
+addEventListener("scroll", () => warmSoon(900), { passive: true });
+document.addEventListener("visibilitychange", () => warmSoon());
+
+function pumpVoice() {
+  if (voiceCurrent || !voiceNext) return;
+  voiceCurrent = voiceNext;
+  voiceNext = null;
+  voiceCurrent.id = ++voiceId;
+  voiceWorker.postMessage({ type: "speak", id: voiceCurrent.id, text: voiceCurrent.text, voice: voice?.voice || "am_michael", speed: voice?.speed || 0.95 });
+}
+
+let audioContext = null, summarySources = [], summarySpeechToken = 0;
+function stopSummaryAudio() {
+  summarySources.forEach((source) => { try { source.stop(); } catch {} });
+  summarySources = [];
+}
+
+// Begin the brief and its voice while the visitor is still settling on a link.
+function prepare(node) {
+  if (!node) return;
+  // While a note is open its own voice comes first: crossing other links only drafts their briefs.
+  brief(node).then((text) => {
+    if (!audioMuted && voiceLearned && !root.classList.contains("eyes-explaining")) speech(text);
+  });
+}
+
+async function explain(node) {
   const href = node.getAttribute("href") || "";
   const external = !href.startsWith("#") && new URL(node.href, location.href).origin !== location.origin;
-  const summary = linkSummary(node);
+  const token = ++summarySpeechToken;
+  stopSummaryAudio();
   note.innerHTML = `
     <p class="eyes-note-kicker">You stayed here</p>
     <h2>${escapeHtml(linkLabel(node))}</h2>
     <p class="eyes-note-copy"></p>
     <div><a href="${escapeHtml(node.href)}"${external ? ' target="_blank" rel="noopener"' : ""}>Open when ready</a><button type="button">Not now</button></div>`;
   root.classList.add("eyes-explaining");
-  dictateSummary(summary, note.querySelector(".eyes-note-copy"));
   note.querySelector("button").addEventListener("click", hideNote, { once: true });
+  const copy = note.querySelector(".eyes-note-copy");
+  copy.classList.add("eyes-note-thinking");
+  const summary = await brief(node);
+  if (token !== summarySpeechToken) return;
+  dictateSummary(summary, copy, token);
 }
 
-let summarySpeechToken = 0;
-function dictateSummary(text, paragraph) {
-  const token = ++summarySpeechToken;
-  const words = [...text.matchAll(/\S+/g)].map((match) => ({ text: match[0], at: match.index }));
-  paragraph.innerHTML = words.map((word) => `<span>${escapeHtml(word.text)}</span>`).join(" ");
-  const spans = [...paragraph.children];
-  let boundarySeen = false;
-  const mark = (index) => spans.forEach((span, i) => {
+// Lights each word as the bot says it. Synthesis runs on one thread and can be slower than speech,
+// so the owl waits for the whole note (breathing dots meanwhile) and then says it without pauses.
+// Notes warmed in the background are ready at once. Muted, or if the voice fails, the words light
+// at a reading pace in silence: never in a different voice.
+const VOICE_WAIT_MS = 30000; // a safety net, not a deadline
+async function dictateSummary(text, paragraph, token) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const light = (index) => spans.forEach((span, i) => {
     span.classList.toggle("spoken", i <= index);
     span.classList.toggle("current", i === index);
   });
+  const finish = () => spans.forEach((span) => { span.classList.add("spoken"); span.classList.remove("current"); });
 
-  window.speechSynthesis?.cancel();
-  const began = performance.now();
-  const pace = Math.max(150, Math.min(260, 2400 / Math.max(1, words.length)));
-  const animate = () => {
+  let spoken = !audioMuted && voiceLearned ? speech(text) : null;
+  if (spoken && !spoken.done) {
+    await new Promise((resolve) => {
+      const ready = () => { if (spoken.done) { spoken.listeners.delete(ready); resolve(); } };
+      spoken.listeners.add(ready);
+      setTimeout(() => { spoken.listeners.delete(ready); resolve(); }, VOICE_WAIT_MS);
+    });
     if (token !== summarySpeechToken) return;
-    if (!boundarySeen) mark(Math.min(words.length - 1, Math.floor((performance.now() - began) / pace)));
-    if (spans.at(-1)?.classList.contains("spoken")) return;
-    requestAnimationFrame(animate);
-  };
-  requestAnimationFrame(animate);
+  }
+  paragraph.classList.remove("eyes-note-thinking");
+  paragraph.innerHTML = words.map((word) => `<span>${escapeHtml(word)}</span>`).join(" ");
+  const spans = [...paragraph.children];
+  if (!spoken?.done || spoken.failed || !spoken.chunks.length || audioMuted) {
+    const pace = Math.max(0.15, Math.min(0.26, 2.4 / Math.max(1, words.length)));
+    const began = performance.now();
+    const step = () => {
+      if (token !== summarySpeechToken) return;
+      const index = Math.floor((performance.now() - began) / 1000 / pace);
+      if (index >= words.length) return finish();
+      light(index);
+      requestAnimationFrame(step);
+    };
+    return requestAnimationFrame(step);
+  }
 
-  if (audioMuted || !("speechSynthesis" in window)) return;
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.rate = 0.95;
-  utterance.onboundary = (event) => {
-    if (token !== summarySpeechToken || event.name !== "word") return;
-    boundarySeen = true;
-    let index = words.findLastIndex((word) => word.at <= event.charIndex);
-    mark(Math.max(0, index));
+  // Schedule each sentence right after the last, and time its words against its own clip.
+  audioContext ||= new AudioContext();
+  audioContext.resume?.();
+  const t0 = audioContext.currentTime + 0.05;
+  let cursor = t0, scheduled = 0, wordIndex = 0;
+  const starts = [];
+  const schedule = () => {
+    if (token !== summarySpeechToken) return spoken.listeners.delete(schedule);
+    while (scheduled < spoken.chunks.length) {
+      const chunk = spoken.chunks[scheduled++];
+      const buffer = audioContext.createBuffer(1, chunk.samples.length, chunk.rate);
+      buffer.copyToChannel(chunk.samples, 0);
+      const source = audioContext.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audioContext.destination);
+      cursor = Math.max(cursor, audioContext.currentTime + 0.02);
+      source.start(cursor);
+      summarySources.push(source);
+      const chunkWords = chunk.text.split(/\s+/).filter(Boolean);
+      estimateWordStarts(chunkWords, buffer.duration).forEach((start) => { starts[wordIndex++] = cursor - t0 + start; });
+      cursor += buffer.duration;
+    }
   };
-  utterance.onend = () => { if (token === summarySpeechToken) mark(words.length - 1); };
-  window.speechSynthesis.speak(utterance);
+  schedule();
+  spoken.listeners.add(schedule);
+  const step = () => {
+    if (token !== summarySpeechToken) return spoken.listeners.delete(schedule);
+    const t = audioContext.currentTime - t0;
+    light(starts.findLastIndex((start) => start !== undefined && start <= t + 0.05));
+    const over = spoken.done && t >= cursor - t0;
+    if (!over && t < 120) return requestAnimationFrame(step);
+    spoken.listeners.delete(schedule);
+    finish();
+  };
+  requestAnimationFrame(step);
+}
+
+// Kokoro in the browser has no word timestamps, so spread the words over the clip by their length,
+// with a beat for punctuation and a little lead-in and tail.
+function estimateWordStarts(words, duration) {
+  const weight = (word) => word.length + 2 + (/[.!?…]$/.test(word) ? 6 : /[,;:]$/.test(word) ? 3 : 0);
+  const total = words.reduce((sum, word) => sum + weight(word), 0);
+  const lead = Math.min(0.15, duration * 0.05), span = Math.max(0.1, duration - lead - 0.25);
+  let at = 0;
+  return words.map((word) => { const start = lead + (at / total) * span; at += weight(word); return start; });
 }
 
 function escapeHtml(value) {
   const span = document.createElement("span");
   span.textContent = value;
-  return span.innerHTML;
+  return span.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;"); // safe inside attributes too
 }
 
 function hideNote() {
   summarySpeechToken++;
-  window.speechSynthesis?.cancel();
+  stopSummaryAudio();
   root.classList.remove("eyes-explaining");
 }
 
@@ -572,6 +938,7 @@ function setTarget(node) {
   candidate = null;
   target?.classList.add("eyes-target");
   window.codenamevLoadPreview?.(target);
+  prepare(target);
   view.charge = 0;
 }
 
@@ -788,6 +1155,7 @@ const fail = (name) => Object.assign(new Error(name), { name });
 
 async function wake() {
   if (state !== "off") return;
+  audioContext ||= new AudioContext(); // inside the click, so the owl may speak later
   state = "waking";
   bot.classList.remove("dozing", "peek");
   bot.classList.add("awake");
@@ -796,7 +1164,12 @@ async function wake() {
   burst(...antennaTip(), 42);
   scheduleBlink();
   run();
-  return usePointer(LINES.readyPointer);
+  // Learning downloads models, so the owl asks first. A remembered yes starts it again inside this
+  // click (from the browser's cache after the first time); a no is honored until "Learn to read".
+  const answer = store.get(LEARN_KEY);
+  if (answer === "yes" && canLearn) learn(false);
+  if (answer || !canLearn) return usePointer(LINES.readyPointer);
+  return askToLearn();
 }
 
 // Ask before the browser does, the way video-call sites prime the camera prompt.
@@ -846,7 +1219,7 @@ async function useCamera(prompting) {
   bot.classList.remove("loading");
   if (state === "off") return;
   mode = "camera";
-  localStorage.setItem("eyes-mode", "camera");
+  store.set("eyes-mode", "camera");
   try { await enterCalibration(LINES.follow); }
   catch { return state === "off" ? undefined : usePointer(LINES.broken); }
   if (state === "off") return;
@@ -857,11 +1230,11 @@ async function useCamera(prompting) {
 async function usePointer(line) {
   stopCamera();
   mode = "pointer";
-  localStorage.setItem("eyes-mode", "pointer");
+  store.set("eyes-mode", "pointer");
   resetFilters();
   root.classList.add("eyes-dark");
   state = "browsing";
-  await say(line || LINES.readyPointer);
+  if (line !== false) await say(line || LINES.readyPointer);
 }
 
 async function enterCalibration(line) {
@@ -890,7 +1263,7 @@ async function resume(saved) {
   catch (error) {
     console.warn("eyes: resume failed", error);
     bot.classList.remove("loading");
-    localStorage.removeItem(CAL_KEY);
+    store.remove(CAL_KEY);
     if (state === "off") return;
     state = "off";
     return wake();
@@ -923,6 +1296,10 @@ function sleep(line) {
   bot.classList.remove("awake", "away", "loading", "blink");
   pupil.style.transform = "";
   clearTimeout(blinkTimer);
+  speechToken++; // ends any line in progress
+  clip.pause();
+  bot.classList.remove("talking");
+  root.classList.remove("eyes-speaking", "eyes-choosing");
   markDozing();
   if (line) say(line);
 }
@@ -944,9 +1321,9 @@ bot.addEventListener("click", () => (state === "off" ? wake() : sleep(null)));
 controls.querySelector(".eyes-off").addEventListener("click", () => sleep(null));
 muteButton.addEventListener("click", () => {
   audioMuted = !audioMuted;
-  localStorage.setItem("eyes-muted", audioMuted ? "1" : "0");
+  store.set("eyes-muted", audioMuted ? "1" : "0");
   muteButton.textContent = audioMuted ? "Unmute" : "Mute";
-  if (audioMuted) { clip.pause(); window.speechSynthesis?.cancel(); }
+  if (audioMuted) { clip.pause(); stopSummaryAudio(); } else warmSoon();
 });
 addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;

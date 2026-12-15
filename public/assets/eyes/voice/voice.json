@@ -1,5 +1,6 @@
 {
   "voice": "am_michael",
+  "speed": 0.95,
   "lines": {
     "hello": {
       "text": "Want to see what holds your attention? I only look. I never record.",
@@ -534,6 +535,191 @@
         {
           "text": "Goodnight.",
           "start": 0.4
+        }
+      ]
+    },
+    "askLearn": {
+      "text": "Want me to read what's behind these links? I'd learn right here, on your device. It's a one-time download.",
+      "src": "askLearn.mp3",
+      "duration": 9.275,
+      "words": [
+        {
+          "text": "Want",
+          "start": 0.4
+        },
+        {
+          "text": "me",
+          "start": 0.588
+        },
+        {
+          "text": "to",
+          "start": 0.7
+        },
+        {
+          "text": "read",
+          "start": 0.838
+        },
+        {
+          "text": "what's",
+          "start": 1.25
+        },
+        {
+          "text": "behind",
+          "start": 1.5
+        },
+        {
+          "text": "these",
+          "start": 1.925
+        },
+        {
+          "text": "links?",
+          "start": 2.163
+        },
+        {
+          "text": "I'd",
+          "start": 3.8
+        },
+        {
+          "text": "learn",
+          "start": 4.0
+        },
+        {
+          "text": "right",
+          "start": 4.275
+        },
+        {
+          "text": "here,",
+          "start": 4.55
+        },
+        {
+          "text": "on",
+          "start": 5.0
+        },
+        {
+          "text": "your",
+          "start": 5.163
+        },
+        {
+          "text": "device.",
+          "start": 5.275
+        },
+        {
+          "text": "It's",
+          "start": 7.025
+        },
+        {
+          "text": "a",
+          "start": 7.213
+        },
+        {
+          "text": "one-time",
+          "start": 7.312
+        },
+        {
+          "text": "download.",
+          "start": 8.013
+        }
+      ]
+    },
+    "learned": {
+      "text": "All set. Rest on a link and I'll tell you what's there.",
+      "src": "learned.mp3",
+      "duration": 5.275,
+      "words": [
+        {
+          "text": "All",
+          "start": 0.425
+        },
+        {
+          "text": "set.",
+          "start": 0.675
+        },
+        {
+          "text": "Rest",
+          "start": 2.25
+        },
+        {
+          "text": "on",
+          "start": 2.562
+        },
+        {
+          "text": "a",
+          "start": 2.7
+        },
+        {
+          "text": "link",
+          "start": 2.8
+        },
+        {
+          "text": "and",
+          "start": 3.287
+        },
+        {
+          "text": "I'll",
+          "start": 3.412
+        },
+        {
+          "text": "tell",
+          "start": 3.612
+        },
+        {
+          "text": "you",
+          "start": 3.875
+        },
+        {
+          "text": "what's",
+          "start": 4.025
+        },
+        {
+          "text": "there.",
+          "start": 4.3
+        }
+      ]
+    },
+    "cantLearn": {
+      "text": "I couldn't learn that here. I'll keep my notes short.",
+      "src": "cantLearn.mp3",
+      "duration": 4.9,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.375
+        },
+        {
+          "text": "couldn't",
+          "start": 0.5
+        },
+        {
+          "text": "learn",
+          "start": 0.825
+        },
+        {
+          "text": "that",
+          "start": 1.15
+        },
+        {
+          "text": "here.",
+          "start": 1.425
+        },
+        {
+          "text": "I'll",
+          "start": 2.95
+        },
+        {
+          "text": "keep",
+          "start": 3.125
+        },
+        {
+          "text": "my",
+          "start": 3.375
+        },
+        {
+          "text": "notes",
+          "start": 3.55
+        },
+        {
+          "text": "short.",
+          "start": 3.9
         }
       ]
     }
