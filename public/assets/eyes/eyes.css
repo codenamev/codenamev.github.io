@@ -24,7 +24,6 @@
 
 .eyes-bot .eye { transform-box: fill-box; transform-origin: center; transform: scaleY(0.06); opacity: 0; transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.2s; }
 .eyes-bot.awake .eye { transform: scaleY(1); opacity: 1; }
-.eyes-bot.awake.away .eye { transform: scaleY(0.45); }
 .eyes-bot.awake.blink .eye { transform: scaleY(0.08); transition-duration: 0.07s; }
 .eyes-bot .lid, .eyes-bot .glow-off { transition: opacity 0.3s; }
 .eyes-bot.awake .lid, .eyes-bot.awake .glow-off { opacity: 0; }
@@ -34,7 +33,6 @@
 .eyes-bot .mouth { transform-box: fill-box; transform-origin: center; }
 .eyes-bot.talking .mouth { animation: eyes-talk 0.32s ease-in-out infinite alternate; }
 @keyframes eyes-talk { to { transform: scale(0.8, 1.35); } }
-.eyes-bot.loading .antenna { animation: eyes-flicker 0.5s steps(2) infinite; }
 @keyframes eyes-flicker { 50% { opacity: 0.35; } }
 
 /* Learning: the eyes fill with light from the bottom as the voice downloads, and the pupils
@@ -80,7 +78,6 @@
 }
 .eyes-controls button[hidden] { display: none; }
 .eyes-controls button:hover, .eyes-controls button:focus-visible, .eyes-controls button.eyes-target { color: var(--bolt); border-color: rgba(255, 225, 26, 0.5); outline: none; }
-.eyes-calibrating .eyes-controls .eyes-recal { display: none; }
 
 /* The light. Everything outside it goes dark. */
 .eyes-light {
@@ -175,8 +172,6 @@
 .eyes-caption span { color: rgba(244, 244, 239, 0.16); transition: color 0.15s, text-shadow 0.15s; }
 .eyes-caption span.on { color: var(--bolt); text-shadow: 0 0 14px rgba(255, 225, 26, 0.55); }
 
-.eyes-video { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-
 @media (max-width: 640px) {
   .eyes-bot { right: 14px; bottom: 14px; width: 60px; height: 60px; }
   .eyes-controls { right: 14px; bottom: 86px; }
@@ -184,7 +179,7 @@
   .eyes-note { right: 14px; bottom: 150px; }
 }
 
-/* Dozing: a fresh calibration is waiting, so the antenna glows to say one click brings the eyes back. */
+/* Dozing: the antenna glows to say one click brings the eyes back. */
 .eyes-bot.dozing:not(.awake) .antenna .glow-on { opacity: 1; animation: eyes-ready 2.8s ease-in-out infinite; }
 @keyframes eyes-ready { 50% { opacity: 0.3; } }
 .eyes-bot.peek:not(.awake) .eye { opacity: 1; transform: scaleY(0.3); }

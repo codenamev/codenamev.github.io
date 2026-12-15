@@ -2,18 +2,8 @@
   "voice": "am_michael",
   "speed": 0.95,
   "lines": {
-    "hello": "Want to see what holds your attention? | I only look. I never record.",
-    "askCamera": "Your browser is asking to use your camera. | Choose Allow.",
-    "blocked": "Your camera is blocked for this site. | Allow it from the camera icon in the address bar, then try again.",
-    "follow": "Follow the light.",
-    "retry": "Let's try that again. | Follow the light.",
-    "ready": "Got it. | Look around. Stay on a link and I'll tell you what's there.",
-    "noCamera": "No camera? No problem. | I'll follow your pointer instead.",
-    "broken": "My eyes don't work here. | I'll follow your pointer instead.",
     "readyPointer": "Point around. Stay on a link and I'll tell you what's there.",
-    "welcomeBack": "Welcome back.",
     "popupBlocked": "Your browser stopped the new tab. | Click the link to open it.",
-    "goodnight": "Goodnight.",
     "askLearn": "Want me to read what's behind these links? | I'd learn right here, on your device. | It's a one-time download.",
     "learned": "All set. | Rest on a link and I'll tell you what's there.",
     "cantLearn": "I couldn't learn that here. | I'll keep my notes short."
