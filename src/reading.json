@@ -1,58 +1,58 @@
 [
   {
-    "title": "Critical Thinking in an Era of AI Agents: Maintaining Ownership and Verification",
-    "url": "https://x.com/addyosmani/status/2117512471930167377?s=20",
-    "date": "2026-12-02",
-    "by": "Addy Osmani (@addyosmani)",
+    "title": "How Fortune 500 Companies Can Overcome InfoSec Barriers to Enterprise AI Agent Deployment",
+    "url": "https://x.com/mardehaym/status/2130668540495864295?s=20",
+    "date": "2026-12-10",
+    "by": "Mark Ajzenstadt (@mardehaym)",
     "source": "X"
   },
   {
-    "title": "Alexey Fateev's 74 KB Bare-Metal Hypervisor with Live Kernel Panic Patch and High-Performance LLM OS",
-    "url": "https://x.com/superalesha/status/2126420450737610808?s=20",
-    "date": "2026-12-02",
-    "by": "Alexey Fateev (@superalesha)",
+    "title": "How to Build a $20K/month AI Agency in 2027: A Practical Step-by-Step Guide",
+    "url": "https://x.com/lukepierceops/status/2128603032682217738?s=20",
+    "date": "2026-12-10",
+    "by": "Luke Pierce (@lukepierceops)",
     "source": "X"
   },
   {
-    "title": "CloseTheLid: Seamless Cloud VM Session Handover for MacBooks",
-    "url": "https://x.com/milindlabs/status/2126793927043019037?s=20",
-    "date": "2026-12-02",
-    "by": "Milind S (@milindlabs)",
+    "title": "Make no mistakes: Autonomous companies in the wild",
+    "url": "https://cofounder.co/research/autonomous-companies",
+    "date": "2026-12-09",
+    "by": "Spencer Sunwoo Hong, Sagar Chethan Kumar",
+    "source": "Cofounder"
+  },
+  {
+    "title": "Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity",
+    "url": "https://arxiv.org/pdf/2609.26891",
+    "date": "2026-12-09",
+    "by": "Zhening Li, Joshua Liu, Mateja Vukelic, Nicole Shen, Supriya Lall, Amitayush Thakur, Alex Zhang, Omar Khattab, Jonathan Light, Armando Solar-Lezama",
+    "source": "arXiv"
+  },
+  {
+    "title": "Unhobbling agent harnesses",
+    "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+    "date": "2026-12-08",
+    "by": "Lance Martin",
+    "source": "claude.dev Blog"
+  },
+  {
+    "title": "Demystifying evals for AI agents",
+    "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "date": "2026-12-08",
+    "by": "Engineering Team",
+    "source": "Anthropic"
+  },
+  {
+    "title": "Rethinking the 'Software Factory': Concrete Improvements for Agent-Based Software Development",
+    "url": "https://x.com/poteto/status/2130046873268334977?a=MjjZ7e762q8h6yG7AFU&s=12",
+    "date": "2026-12-08",
+    "by": "lauren (@poteto)",
     "source": "X"
   },
   {
-    "title": "Will We All Go Together When We Go? Intelligence, consciousness, altruism, rationality, and the difference between AI safety and AI doom.",
-    "url": "https://quillette.com/2026/11/23/will-we-all-go-together-when-we-go-ai-alignment-scott-alexander-doomerism/",
-    "date": "2026-12-02",
-    "by": "Steven Pinker",
-    "source": "Quillette"
-  },
-  {
-    "title": "Introducing the Claude Security Plugin Beta",
-    "url": "https://x.com/ClaudeDevs/status/2127487264725094540?s=20",
-    "date": "2026-12-02",
-    "by": "ClaudeDevs (@ClaudeDevs)",
-    "source": "X"
-  },
-  {
-    "title": "Amazon Introduces Ergo: A 1.1 Trillion Parameter Open AI Model",
-    "url": "https://x.com/JeffBezos/status/2127828099622695164?s=20",
-    "date": "2026-12-02",
-    "by": "Jeff Bezos (@JeffBezos)",
-    "source": "X"
-  },
-  {
-    "title": "Anthropic Releases Theoretical Papers on Lattice Cryptography and Post-Quantum Security",
-    "url": "https://x.com/anthropicai/status/2127538548119339339?a=DKrMxRdrigLw68TZ7_w&s=46",
-    "date": "2026-12-01",
-    "by": "Anthropic (@AnthropicAI)",
-    "source": "X"
-  },
-  {
-    "title": "Harness Engineering: How to Fix Your Agent Without Changing the Model",
-    "url": "https://x.com/0xtrackmind/status/2124105677748527453?a=8RvP4xratESf53k3Ono&s=46",
-    "date": "2026-11-30",
-    "by": "Trackmind (@0xTrackmind)",
-    "source": "X"
+    "title": "MCP Filesystem Tools",
+    "url": "https://github.com/openai/mcpfs",
+    "date": "2026-12-06",
+    "by": "OpenAI",
+    "source": "GitHub"
   }
 ]

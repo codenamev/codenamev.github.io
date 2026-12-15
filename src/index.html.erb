@@ -52,6 +52,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Cinzel:wght@600&display=swap">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/eyes/eyes.css">
   <script>
     // Dark until the strike. If strike.js never runs, turn the lights on anyway.
     document.documentElement.classList.add("js");
@@ -137,6 +138,7 @@
 <% data["products"].each do |p| -%>
         <li class="manifest-row is-<%= h p["status"] %>">
           <a href="<%= h p["url"] %>">
+<%= p["preview"] ? %(            <span class="link-preview" aria-hidden="true"><img data-src="#{h p["preview"]}" alt=""></span>\n) : "" -%>
             <span class="manifest-name"><%= h p["name"] %></span>
             <span class="manifest-summary"><%= h p["summary"] %></span>
             <span class="manifest-status"><svg viewBox="0 0 200 600" aria-hidden="true"><polygon points="125,0 40,300 95,285 75,600 165,240 110,258 185,0"/></svg><%= p["status"] == "live" ? "Live" : "In progress" %></span>
@@ -255,5 +257,6 @@
   </footer>
 
   <script src="/assets/strike.js" defer></script>
+  <script type="module" src="/assets/eyes/eyes.js"></script>
 </body>
 </html>

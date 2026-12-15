@@ -23,6 +23,18 @@ ruby build.rb            # refreshes GitHub stars, the latest 3 Substack posts a
 ruby build.rb --offline  # uses what is saved in projects.yml and src/reading.json
 ```
 
+## Observer voice
+
+The owl's lines are pre-recorded with Kokoro from `src/eyes-lines.json` (needs `uv` and `ffmpeg`; commit what it writes):
+
+```
+uv run --python 3.12 --with "kokoro>=0.9.4" --with soundfile --with "misaki[en]" python tools/voice.py
+```
+
+Link summaries need no tooling: `build.rb` caches each linked page's text in `public/assets/eyes/pages.json`,
+and the visitor's browser summarizes it (Chrome's built-in Summarizer) and speaks it with the same Kokoro
+voice (`kokoro-js` from jsDelivr, pinned in `public/assets/eyes/voice-worker.js`; bump the version there to update).
+
 ## Preview
 
 ```

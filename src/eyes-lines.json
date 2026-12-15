@@ -1,0 +1,11 @@
+{
+  "voice": "am_michael",
+  "speed": 0.95,
+  "lines": {
+    "readyPointer": "Point around. Stay on a link and I'll tell you what's there.",
+    "popupBlocked": "Your browser stopped the new tab. | Click the link to open it.",
+    "askLearn": "Want me to read what's behind these links? | I'd learn right here, on your device. | It's a one-time download.",
+    "learned": "All set. | Rest on a link and I'll tell you what's there.",
+    "cantLearn": "I couldn't learn that here. | I'll keep my notes short."
+  }
+}
