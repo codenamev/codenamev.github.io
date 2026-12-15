@@ -330,7 +330,8 @@ const pagesReady = () => (pages ||= fetch("/assets/eyes/pages.json").then((r) =>
 let summarizer = null, summarizerModel = null;
 function startSummarizer() {
   if (summarizer || !("Summarizer" in self)) return;
-  const options = { type: "tldr", format: "plain-text", length: "short" };
+  // The owl speaks English, and the linked pages are English: saying so lets Chrome check the output.
+  const options = { type: "tldr", format: "plain-text", length: "short", expectedInputLanguages: ["en"], expectedContextLanguages: ["en"], outputLanguage: "en" };
   summarizer = Summarizer.availability(options).then((availability) => {
     if (availability !== "available") return null;
     return Summarizer.create({
