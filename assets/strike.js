@@ -20,9 +20,9 @@
   document.addEventListener("focusin", (event) => window.codenamevLoadPreview(event.target.closest("a")), true);
 
   // The bolt, in its 200x600 viewBox (same as the inline SVG).
-  const BOLT = [[125, 0], [40, 300], [95, 285], [75, 600], [165, 240], [110, 258], [185, 0]];
+  const BOLT = [[100, 0], [200, 0], [95, 245], [130, 252], [57, 430], [90, 436], [38, 600], [38, 477], [0, 470], [48, 300], [19, 293]];
   const BEVEL = [[110, 258], [95, 285], [75, 600], [165, 240]];
-  const TIP_X = 75 / 200;
+  const TIP_X = 38 / 200;
   const YELLOW = "255, 225, 26";
 
   let W = 0, H = 0, dpr = 1;

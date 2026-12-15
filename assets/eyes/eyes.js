@@ -24,7 +24,7 @@ const TARGET_GRACE_MS = 140;
 
 // ---------- The bot ----------
 
-const BOLT = "125,0 40,300 95,285 75,600 165,240 110,258 185,0";
+const BOLT = "100,0 200,0 95,245 130,252 57,430 90,436 38,600 38,477 0,470 48,300 19,293";
 const BOT_SVG = `
 <svg viewBox="0 0 200 200" aria-hidden="true">
   <defs>
@@ -33,9 +33,9 @@ const BOT_SVG = `
     <clipPath id="eb-fill"><rect class="fill-level" x="50" y="93" width="100" height="40"/></clipPath>
   </defs>
   <g class="bot">
-    <g class="antenna" transform="translate(92.5 9) scale(.1 .075)">
+    <g class="antenna" transform="translate(90 9) scale(.1 .075)">
       <polygon class="glow-off" points="${BOLT}" fill="#5a5a52"/>
-      <g class="glow-on" filter="url(#eb-glow)"><polygon points="${BOLT}" fill="#ffe11a"/><polygon points="110,258 95,285 75,600 165,240" fill="#f2c200"/></g>
+      <g class="glow-on" filter="url(#eb-glow)"><polygon points="${BOLT}" fill="#ffe11a"/><polygon points="57,430 38,477 38,600 90,436" fill="#f2c200"/></g>
     </g>
     <g transform="translate(10 20) scale(1.5)">
       <path d="M38 34q-12 6-14 32 0 30 36 34 36-4 36-34-2-26-14-32-12-4-22 8-10-12-22-8z" fill="url(#eb-head)" stroke="#3a3a3a" stroke-width="1.2"/>
@@ -892,7 +892,7 @@ function scheduleBlink() {
 
 function antennaTip() {
   const r = bot.getBoundingClientRect();
-  return [r.left + (108 / 200) * r.width, r.top + (10 / 200) * r.height];
+  return [r.left + (105 / 200) * r.width, r.top + (10 / 200) * r.height];
 }
 
 async function wake() {
