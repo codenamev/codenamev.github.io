@@ -4,7 +4,8 @@
 // The model comes from Hugging Face (~92 MB at q8) and the ONNX runtime from jsDelivr (~21 MB),
 // once; the browser caches both.
 
-import { KokoroTTS } from "./vendor/kokoro/kokoro.web.js";
+// Pinned: to update, bump the version (https://www.npmjs.com/package/kokoro-js).
+import { KokoroTTS } from "https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js";
 
 const MODEL = "onnx-community/Kokoro-82M-v1.0-ONNX";
 let tts = null;

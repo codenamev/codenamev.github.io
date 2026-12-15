@@ -33,7 +33,7 @@ uv run --python 3.12 --with "kokoro>=0.9.4" --with soundfile --with "misaki[en]"
 
 Link summaries need no tooling: `build.rb` caches each linked page's text in `public/assets/eyes/pages.json`,
 and the visitor's browser summarizes it (Chrome's built-in Summarizer) and speaks it with the same Kokoro
-voice (`kokoro-js`, vendored in `public/assets/eyes/vendor/kokoro/`).
+voice (`kokoro-js` from jsDelivr, pinned in `public/assets/eyes/voice-worker.js`; bump the version there to update).
 
 ## Preview
 
