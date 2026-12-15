@@ -1,0 +1,222 @@
+/* Turn on the eyes: a quiet observer that illuminates attention. */
+
+.eyes-bot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1006;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.eyes-bot:focus-visible { outline: 2px solid var(--bolt); outline-offset: 5px; }
+.eyes-bot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.eyes-bot .bot { transform-origin: 50% 90%; transform-box: fill-box; transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.eyes-bot:not(.awake) .bot { animation: eyes-breathe 4.2s ease-in-out infinite; }
+.eyes-bot:not(.awake):hover .bot { transform: rotate(-6deg); }
+@keyframes eyes-breathe { 50% { transform: scale(1.02, 0.98); } }
+
+.eyes-bot .eye { transform-box: fill-box; transform-origin: center; transform: scaleY(0.06); opacity: 0; transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.2s; }
+.eyes-bot.awake .eye { transform: scaleY(1); opacity: 1; }
+.eyes-bot.awake.blink .eye { transform: scaleY(0.08); transition-duration: 0.07s; }
+.eyes-bot .lid, .eyes-bot .glow-off { transition: opacity 0.3s; }
+.eyes-bot.awake .lid, .eyes-bot.awake .glow-off { opacity: 0; }
+.eyes-bot .glow-on { opacity: 0; transition: opacity 0.4s; }
+.eyes-bot.awake .glow-on { opacity: 1; }
+.eyes-bot .pupil { transform-box: fill-box; transform-origin: center; transition: transform 0.12s linear; }
+.eyes-bot .mouth { transform-box: fill-box; transform-origin: center; }
+.eyes-bot.talking .mouth { animation: eyes-talk 0.32s ease-in-out infinite alternate; }
+@keyframes eyes-talk { to { transform: scale(0.8, 1.35); } }
+@keyframes eyes-flicker { 50% { opacity: 0.35; } }
+
+/* Learning: the eyes fill with light from the bottom as the voice downloads, and the pupils
+   scan left to right, line by line, like it's reading. The level comes from eyes.js. */
+.eyes-bot .eye-base circle { fill: #2b291c; }
+.eyes-bot .fill-level { transition: transform 0.4s ease-out; }
+.eyes-bot.learning .eye-glow { clip-path: url(#eb-fill); }
+.eyes-bot.learning .pupil { animation: eyes-read 1.6s ease-in-out infinite; }
+.eyes-bot.learning .antenna { animation: eyes-flicker 1.2s steps(2) infinite; }
+@keyframes eyes-read {
+  0% { transform: translate(-3.5px, -1px); }
+  40% { transform: translate(3.5px, -1px); }
+  50% { transform: translate(-3.5px, 1.5px); }
+  90% { transform: translate(3.5px, 1.5px); }
+  100% { transform: translate(-3.5px, -1px); }
+}
+.eyes-percent { font-variant-numeric: tabular-nums; color: var(--bolt); }
+@media (prefers-reduced-motion: reduce) {
+  .eyes-bot.learning .pupil, .eyes-bot.learning .antenna { animation: none; }
+}
+
+/* The controls next to the bot while its eyes are open. */
+.eyes-controls {
+  position: fixed;
+  right: 110px;
+  bottom: 40px;
+  z-index: 1006;
+  display: flex;
+  gap: 0.4rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.eyes-on .eyes-controls { opacity: 1; pointer-events: auto; }
+.eyes-controls button {
+  font: 600 0.8rem/1 Archivo, system-ui, sans-serif;
+  color: var(--grey);
+  background: rgba(19, 19, 19, 0.9);
+  border: 1px solid #2a2a2a;
+  border-radius: 999px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
+.eyes-controls button[hidden] { display: none; }
+.eyes-controls button:hover, .eyes-controls button:focus-visible, .eyes-controls button.eyes-target { color: var(--bolt); border-color: rgba(255, 225, 26, 0.5); outline: none; }
+
+/* The light. Everything outside it goes dark. */
+.eyes-light {
+  --x: 50vw; --y: 50vh; --r: 260px; --dark: 0.9; --tint: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  background: radial-gradient(circle var(--r) at var(--x) var(--y),
+    rgba(255, 236, 150, var(--tint)) 0%,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, calc(var(--dark) * 0.62)) 72%,
+    rgba(0, 0, 0, var(--dark)) 100%);
+}
+.eyes-dark .eyes-light { opacity: 1; }
+
+.eyes-fx { position: fixed; inset: 0; z-index: 1001; width: 100%; height: 100%; pointer-events: none; }
+
+/* A waterline at the edge that brightens as the page scrolls. */
+.eyes-wave {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 1002;
+  height: 18vh;
+  pointer-events: none;
+  opacity: 0;
+}
+.eyes-wave.bottom { bottom: 0; background: linear-gradient(to top, rgba(255, 225, 26, 0.32), rgba(255, 225, 26, 0.06) 30%, transparent); }
+.eyes-wave.top { top: 0; background: linear-gradient(to bottom, rgba(255, 225, 26, 0.32), rgba(255, 225, 26, 0.06) 30%, transparent); }
+
+.eyes-target {
+  border-radius: 6px;
+  box-shadow: 0 0 0 5px rgba(255, 225, 26, 0.08), 0 0 24px rgba(255, 225, 26, 0.16);
+  transition: box-shadow 0.35s ease;
+}
+
+/* A dwell offers context. It never follows the link without a real click. */
+.eyes-note {
+  position: fixed;
+  right: 112px;
+  bottom: 98px;
+  z-index: 1005;
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.1rem 1.2rem;
+  color: var(--white);
+  background: rgba(8, 8, 8, 0.94);
+  border: 1px solid rgba(255, 225, 26, 0.34);
+  border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.eyes-explaining .eyes-note { opacity: 1; pointer-events: auto; transform: none; }
+.eyes-note-kicker { margin: 0 0 0.35rem; color: var(--bolt); font: 700 0.72rem/1 Archivo, system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+.eyes-note h2 { margin: 0; font: 750 1.25rem/1.15 Archivo, system-ui, sans-serif; font-stretch: 112%; }
+.eyes-note > p:not(.eyes-note-kicker) { margin: 0.65rem 0 1rem; color: var(--grey); font: 450 0.98rem/1.45 Archivo, system-ui, sans-serif; }
+.eyes-note-copy span { color: #666662; transition: color 0.12s, text-shadow 0.12s; }
+.eyes-note-copy span.spoken { color: var(--white); }
+.eyes-note-copy span.current { color: var(--bolt); text-shadow: 0 0 12px rgba(255, 225, 26, 0.4); }
+/* While the browser reads the page: three dim dots, breathing. */
+.eyes-note-thinking::before { content: "· · ·"; color: #666662; letter-spacing: 0.2em; animation: eyes-think 1.2s ease-in-out infinite; }
+@keyframes eyes-think { 50% { color: var(--bolt); } }
+@media (prefers-reduced-motion: reduce) { .eyes-note-thinking::before { animation: none; } }
+.eyes-note div { display: flex; gap: 0.55rem; justify-content: flex-end; }
+.eyes-note a, .eyes-note button { border-radius: 999px; padding: 0.62rem 0.9rem; font: 700 0.82rem/1 Archivo, system-ui, sans-serif; cursor: pointer; }
+.eyes-note a { color: #000; background: var(--bolt); text-decoration: none; }
+.eyes-note button { color: var(--grey); background: transparent; border: 1px solid #3b3b38; }
+.eyes-note a:focus-visible, .eyes-note button:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+
+/* What the bot says, projected from its eyes. */
+.eyes-cone { position: fixed; inset: 0; z-index: 1003; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
+.eyes-caption {
+  position: fixed;
+  right: 112px;
+  bottom: 104px;
+  z-index: 1004;
+  max-width: min(22ch, 62vw);
+  margin: 0;
+  font: 700 clamp(1.1rem, 2vw, 1.5rem)/1.22 Archivo, system-ui, sans-serif;
+  font-stretch: 112%;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.eyes-speaking .eyes-caption, .eyes-speaking .eyes-cone { opacity: 1; }
+.eyes-caption span { color: rgba(244, 244, 239, 0.16); transition: color 0.15s, text-shadow 0.15s; }
+.eyes-caption span.on { color: var(--bolt); text-shadow: 0 0 14px rgba(255, 225, 26, 0.55); }
+
+@media (max-width: 640px) {
+  .eyes-bot { right: 14px; bottom: 14px; width: 60px; height: 60px; }
+  .eyes-controls { right: 14px; bottom: 86px; }
+  .eyes-caption { right: 20px; bottom: 136px; }
+  .eyes-note { right: 14px; bottom: 150px; }
+}
+
+/* Dozing: the antenna glows to say one click brings the eyes back. */
+.eyes-bot.dozing:not(.awake) .antenna .glow-on { opacity: 1; animation: eyes-ready 2.8s ease-in-out infinite; }
+@keyframes eyes-ready { 50% { opacity: 0.3; } }
+.eyes-bot.peek:not(.awake) .eye { opacity: 1; transform: scaleY(0.3); }
+.eyes-bot.peek:not(.awake) .lid { opacity: 0; }
+
+/* Choices under the caption: a real click, never a dwell. */
+.eyes-choices {
+  position: fixed;
+  right: 112px;
+  bottom: 96px;
+  z-index: 1006;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  max-width: min(30rem, 70vw);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.eyes-choosing .eyes-choices { opacity: 1; pointer-events: auto; transform: none; }
+.eyes-choosing .eyes-caption { bottom: 150px; }
+.eyes-choices button, .eyes-choices a {
+  font: 700 0.95rem/1 Archivo, system-ui, sans-serif;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 225, 26, 0.55);
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--bolt);
+  cursor: pointer;
+  text-decoration: none;
+}
+.eyes-choices .primary { background: var(--bolt); color: #000; border-color: var(--bolt); box-shadow: 0 0 24px rgba(255, 225, 26, 0.35); }
+.eyes-choices button:focus-visible, .eyes-choices a:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .eyes-choices { right: 14px; bottom: 150px; }
+  .eyes-choosing .eyes-caption { bottom: 210px; }
+}
